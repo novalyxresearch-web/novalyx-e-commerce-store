@@ -1,6 +1,124 @@
 {
-  "updated": "2026-11-16",
+  "updated": "2026-11-23",
   "entries": [
+    {
+      "id": "2026-11-23-survodutide-bioequivalence-registry",
+      "date": "2026-11-23",
+      "products": [
+        "survodutide"
+      ],
+      "sources": [
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT07940244"
+        }
+      ],
+      "title": {
+        "fr": "Survodutide : essai de bioéquivalence de deux formulations enregistré",
+        "en": "Survodutide: bioequivalence trial of two formulations registered",
+        "de": "Survodutid: Bioäquivalenzstudie zu zwei Formulierungen registriert",
+        "nl": "Survodutide: bio-equivalentiestudie van twee formuleringen geregistreerd"
+      },
+      "summary": {
+        "fr": "Un essai de phase 1 ouvert, randomisé, croisé, promu par Boehringer Ingelheim, prévoit d'inclure 80 adultes en bonne santé en surpoids ou obèses afin de comparer la pharmacocinétique à l'état d'équilibre de deux formulations sous-cutanées de survodutide (critères principaux : AUC et Cmax). Un seul centre en Allemagne. Statut : pas encore en recrutement. Aucun résultat n'est disponible.",
+        "en": "An open-label, randomised, crossover phase 1 trial sponsored by Boehringer Ingelheim plans to enrol 80 healthy adults with overweight or obesity to compare the steady-state pharmacokinetics of two subcutaneous survodutide formulations (primary outcomes: AUC and Cmax). Single site in Germany. Status: not yet recruiting. No results are available.",
+        "de": "Eine offene, randomisierte Crossover-Phase-1-Studie von Boehringer Ingelheim plant den Einschluss von 80 gesunden Erwachsenen mit Übergewicht oder Adipositas, um die Steady-State-Pharmakokinetik zweier subkutaner Survodutid-Formulierungen zu vergleichen (primäre Endpunkte: AUC und Cmax). Ein Prüfzentrum in Deutschland. Status: Rekrutierung noch nicht begonnen. Ergebnisse liegen nicht vor.",
+        "nl": "Een open-label, gerandomiseerde cross-over fase 1-studie van Boehringer Ingelheim wil 80 gezonde volwassenen met overgewicht of obesitas includeren om de steady-state-farmacokinetiek van twee subcutane survodutide-formuleringen te vergelijken (primaire eindpunten: AUC en Cmax). Eén centrum in Duitsland. Status: werving nog niet gestart. Er zijn geen resultaten beschikbaar."
+      }
+    },
+    {
+      "id": "2026-11-21-survodutide-nit-posthoc",
+      "date": "2026-11-21",
+      "products": [
+        "survodutide"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43067363/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.cgh.2026.10.038"
+        }
+      ],
+      "title": {
+        "fr": "Survodutide : analyse post-hoc de tests non invasifs dans l'essai de phase 2 MASH",
+        "en": "Survodutide: post-hoc analysis of non-invasive tests in the phase 2 MASH trial",
+        "de": "Survodutid: Post-hoc-Analyse nicht-invasiver Tests in der Phase-2-MASH-Studie",
+        "nl": "Survodutide: post-hoc-analyse van niet-invasieve tests in de fase 2 MASH-studie"
+      },
+      "summary": {
+        "fr": "Analyse exploratoire post-hoc de l'essai de phase 2 (295 participants, fibrose F1-F3 ; sous-groupe F2-F3, n = 118) : elle examine dans quelle mesure l'évolution de tests non invasifs (IRM-PDFF, ELF, FAST, etc.) à 48 semaines est associée aux résultats histologiques sur biopsie. Les auteurs soulignent la nécessité de jeux de données plus grands. Étude financée et co-rédigée par Boehringer Ingelheim.",
+        "en": "Exploratory post-hoc analysis of the phase 2 trial (295 participants with F1-F3 fibrosis; F2-F3 subgroup, n = 118) examining how changes in non-invasive tests (MRI-PDFF, ELF, FAST, etc.) at 48 weeks relate to biopsy-based histology outcomes. The authors note that larger datasets are needed. Study funded and co-authored by Boehringer Ingelheim.",
+        "de": "Explorative Post-hoc-Analyse der Phase-2-Studie (295 Teilnehmende mit F1-F3-Fibrose; Untergruppe F2-F3, n = 118): untersucht, wie Veränderungen nicht-invasiver Tests (MRT-PDFF, ELF, FAST u. a.) nach 48 Wochen mit biopsiebasierten histologischen Ergebnissen zusammenhängen. Die Autoren betonen, dass größere Datensätze nötig sind. Von Boehringer Ingelheim finanziert und mitverfasst.",
+        "nl": "Exploratieve post-hoc-analyse van de fase 2-studie (295 deelnemers met F1-F3-fibrose; subgroep F2-F3, n = 118) naar het verband tussen veranderingen in niet-invasieve tests (MRI-PDFF, ELF, FAST e.a.) na 48 weken en op biopsie gebaseerde histologische uitkomsten. De auteurs wijzen op de behoefte aan grotere datasets. Gefinancierd en mede-geschreven door Boehringer Ingelheim."
+      }
+    },
+    {
+      "id": "2026-11-20-ll37-phage-efaecium",
+      "date": "2026-11-20",
+      "products": [
+        "ll37"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43061252/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1093/jacamr/dlag237"
+        }
+      ],
+      "title": {
+        "fr": "LL-37 et bactériophage : étude in vitro sur des souches d'Enterococcus faecium multirésistantes",
+        "en": "LL-37 and bacteriophage: in vitro study on multidrug-resistant Enterococcus faecium",
+        "de": "LL-37 und Bakteriophage: In-vitro-Studie an multiresistenten Enterococcus-faecium-Stämmen",
+        "nl": "LL-37 en bacteriofaag: in-vitrostudie bij multiresistente Enterococcus faecium-stammen"
+      },
+      "summary": {
+        "fr": "Étude de laboratoire (in vitro, préclinique) sur deux isolats multirésistants d'E. faecium : elle compare des combinaisons de bactériophage, de daptomycine, d'ampicilline et de LL-37 par des tests de survie, de suppression de croissance et de bactéricidie dans le temps. Les auteurs rapportent que LL-37 accélère l'action du phage sur l'un des isolats. Aucune donnée clinique.",
+        "en": "Laboratory (in vitro, preclinical) study on two multidrug-resistant E. faecium isolates comparing combinations of bacteriophage, daptomycin, ampicillin and LL-37 in survival, growth-suppression and time-kill assays. The authors report that LL-37 sped up phage activity in one of the isolates. No clinical data.",
+        "de": "Laborstudie (in vitro, präklinisch) an zwei multiresistenten E.-faecium-Isolaten: Verglichen werden Kombinationen aus Bakteriophage, Daptomycin, Ampicillin und LL-37 in Überlebens-, Wachstumshemmungs- und Zeit-Kill-Assays. Die Autoren berichten, dass LL-37 bei einem Isolat die Phagenwirkung beschleunigte. Keine klinischen Daten.",
+        "nl": "Laboratoriumstudie (in vitro, preklinisch) met twee multiresistente E. faecium-isolaten waarin combinaties van bacteriofaag, daptomycine, ampicilline en LL-37 worden vergeleken in overlevings-, groeiremmings- en time-kill-assays. De auteurs melden dat LL-37 bij één isolaat de werking van de faag versnelde. Geen klinische gegevens."
+      }
+    },
+    {
+      "id": "2026-11-14-redefine9",
+      "date": "2026-11-14",
+      "products": [
+        "cagrilintide",
+        "semaglutide",
+        "novalyxformula07cagrisema"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43033821/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/S2213-8587(26)00275-5"
+        },
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT06388187"
+        }
+      ],
+      "title": {
+        "fr": "CagriSema : résultats de l'essai de phase 3b REDEFINE 9 (doses de 1,7 mg et 1,0 mg)",
+        "en": "CagriSema: results of the phase 3b REDEFINE 9 trial (1.7 mg and 1.0 mg dose levels)",
+        "de": "CagriSema: Ergebnisse der Phase-3b-Studie REDEFINE 9 (Dosisstufen 1,7 mg und 1,0 mg)",
+        "nl": "CagriSema: resultaten van de fase 3b-studie REDEFINE 9 (doseringen 1,7 mg en 1,0 mg)"
+      },
+      "summary": {
+        "fr": "Essai multicentrique randomisé en double aveugle contre placebo publié dans The Lancet Diabetes & Endocrinology : 309 adultes en surpoids ou obèses, sans diabète, suivis 68 semaines. Les auteurs rapportent une variation relative du poids corporel d'environ -21 % avec l'association cagrilintide-sémaglutide contre -2 % avec le placebo ; les événements indésirables étaient surtout digestifs, légers à modérés. Étude financée par Novo Nordisk.",
+        "en": "Multicentre, randomised, double-blind, placebo-controlled trial published in The Lancet Diabetes & Endocrinology: 309 adults with overweight or obesity and no diabetes, followed for 68 weeks. The authors report a relative body-weight change of about -21% with cagrilintide-semaglutide versus -2% with placebo; adverse events were mostly gastrointestinal and mild to moderate. Funded by Novo Nordisk.",
+        "de": "Multizentrische, randomisierte, doppelblinde, placebokontrollierte Studie in The Lancet Diabetes & Endocrinology: 309 Erwachsene mit Übergewicht oder Adipositas ohne Diabetes, 68 Wochen Beobachtung. Die Autoren berichten eine relative Körpergewichtsveränderung von etwa -21 % unter Cagrilintid-Semaglutid gegenüber -2 % unter Placebo; die unerwünschten Ereignisse waren überwiegend gastrointestinal und leicht bis mäßig. Finanziert von Novo Nordisk.",
+        "nl": "Multicentrische, gerandomiseerde, dubbelblinde, placebogecontroleerde studie gepubliceerd in The Lancet Diabetes & Endocrinology: 309 volwassenen met overgewicht of obesitas zonder diabetes, 68 weken gevolgd. De auteurs melden een relatieve verandering van het lichaamsgewicht van ongeveer -21 % met cagrilintide-semaglutide tegenover -2 % met placebo; bijwerkingen waren vooral maag-darmklachten, licht tot matig. Gefinancierd door Novo Nordisk."
+      }
+    },
     {
       "id": "2026-11-16-mazdutide-t1d-registry",
       "date": "2026-11-16",

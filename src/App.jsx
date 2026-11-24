@@ -2867,6 +2867,10 @@ const GuideBox = ({ lang }) => {
   );
 };
 
+/* « Me prévenir » proposé uniquement sur ces formats (les autres affichent juste « À venir », sans formulaire). */
+const NOTIFY_FORMATS = { glp3rt: ["5mg"] };
+const NOTIFY_ON = (p, size) => (NOTIFY_FORMATS[p.id] || []).includes(size);
+
 /* ─── « ME PRÉVENIR » : e-mail laissé sur un produit à venir (envoyé à /api/alert) ─── */
 const NotifyBox = ({ p, v, FR, lang }) => {
   const [email, setEmail] = useState("");
@@ -3048,8 +3052,13 @@ const ProductModal = ({ p, cur, onAdd, onOpenCart, onClose, lang }) => {
                     <button className="btn btn-ink" onClick={() => addAll(true)}>{FR ? "Acheter" : "Buy"}</button>
                   </div>
                 </>
-              ) : (
+              ) : NOTIFY_ON(p, v.size) ? (
                 <NotifyBox p={p} v={v} FR={FR} lang={lang} />
+              ) : (
+                <div style={{ flex: 1, minWidth: 0, background: "#FBEDEC", border: "1px solid rgba(127,47,81,.35)", borderRadius: 14, padding: "16px 16px 14px", textAlign: "left" }} role="status">
+                  <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: ".08em", color: "#7F2F51" }}>{soonLabel(p, FR).toUpperCase()}</div>
+                  <div style={{ fontSize: 14, lineHeight: 1.55, marginTop: 4, color: "#4A2A38" }}>{FR ? "Ce format n'est pas encore disponible. Il arrivera dans un prochain lot, analysé par un laboratoire indépendant." : "This format is not available yet. It will come in a future batch, analysed by an independent laboratory."}</div>
+                </div>
               )}
             </div>
             {CONFIG.BTC_ON && can && (

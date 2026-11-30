@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Carnet de Labo : lire un certificat d'analyse, comprendre l'HPLC, conserver des peptides lyophilisés, la qualité de l'eau bactériostatique. Édité par Novalyx Research.">
+<meta property="og:title" content="Carnet de Labo">
+<meta property="og:description" content="Analyses, méthodes et qualité des peptides de recherche. Édité par Novalyx Research.">
+<meta property="og:type" content="website">
+<title>Carnet de Labo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: sticky header · featured story on a dark lab-green panel · filterable card grid · each article its own view with progress bar and related reads */
+:root{
+  --bg:#F3F6F5; --paper:#FFFFFF; --ink:#0F1F1C; --ink2:#4A5C58; --line:#D5E0DC;
+  --accent:#1F5F55; --pop:#2E8C7A; --soft:#C9E4DC; --chip:#E6F0ED;
+  --panel:#123B34; --panelInk:#E8F3EF; --panelInk2:#A9CBC1; --glow:#7FD1BC;
+  --f:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1311; --paper:#121D1A; --ink:#E4EEEB; --ink2:#A3B6B0; --line:#22332E;
+  --accent:#8FD0BF; --pop:#5FB8A3; --soft:#1F5F55; --chip:#172924;
+  --panel:#0F2E28; --panelInk:#E8F3EF; --panelInk2:#9DC2B7; --glow:#7FD1BC; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1311; --paper:#121D1A; --ink:#E4EEEB; --ink2:#A3B6B0; --line:#22332E;
+  --accent:#8FD0BF; --pop:#5FB8A3; --soft:#1F5F55; --chip:#172924;
+  --panel:#0F2E28; --panelInk:#E8F3EF; --panelInk2:#9DC2B7; --glow:#7FD1BC; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.7;margin:0;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.narrow{max-width:700px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pop);outline-offset:3px;border-radius:6px}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.022em;margin:0}
+.mono{font-family:var(--m);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:17px;letter-spacing:-.01em}
+.brand svg{flex:none}
+.brand em{font-style:italic;font-weight:600;color:var(--accent)}
+nav{display:flex;gap:4px}
+nav a{font-size:14px;font-weight:500;color:var(--ink2);text-decoration:none;padding:7px 12px;border-radius:99px}
+nav a:hover,nav a[aria-current="page"]{background:var(--chip);color:var(--ink)}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--pop);width:0}
+
+.intro{padding-block:44px 26px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.intro h1{font-size:clamp(30px,5.2vw,46px);line-height:1.08;font-weight:700;max-width:620px}
+.intro h1 em{font-style:italic;font-weight:600;color:var(--accent)}
+.intro p{margin:0;color:var(--ink2);max-width:330px;font-size:15px}
+.feat{display:grid;grid-template-columns:1fr;border-radius:22px;overflow:hidden;background:var(--panel);color:var(--panelInk);text-decoration:none;margin-bottom:44px}
+@media(min-width:820px){.feat{grid-template-columns:1.05fr 1fr}}
+.feat-art{min-height:220px;position:relative;background:radial-gradient(120% 90% at 20% 0%,#1C5A4F 0%,transparent 60%),var(--panel)}
+.feat-art svg{position:absolute;inset:0;width:100%;height:100%}
+.feat-txt{padding:30px 28px 32px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.feat-txt .mono{color:var(--glow)}
+.feat-txt h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;font-weight:600}
+.feat-txt p{margin:0;color:var(--panelInk2);font-size:15px}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;font-size:14px;color:#0F2E28;background:var(--glow);padding:10px 16px;border-radius:99px;width:max-content;transition:transform .2s}
+.feat:hover .go{transform:translateX(3px)}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{font:500 13px var(--f);color:var(--ink2);background:transparent;border:1px solid var(--line);padding:7px 14px;border-radius:99px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;padding-bottom:56px}
+.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--pop)}
+.thumb{aspect-ratio:16/9;max-width:100%;background:var(--chip);display:block}
+.thumb svg{width:100%;height:100%;display:block}
+.card-b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{display:flex;gap:10px;align-items:center;color:var(--ink2)}
+.meta .tag{color:var(--accent)}
+.card h3{font-size:19px;line-height:1.3;font-weight:600}
+.card p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6}
+
+article{padding-block:34px 40px}
+.back{font-size:14px;font-weight:500;text-decoration:none;display:inline-flex;gap:6px;margin-bottom:26px}
+article h1{font-size:clamp(30px,5.6vw,44px);line-height:1.1;font-weight:700;margin:12px 0 14px}
+.lede{font-size:19px;line-height:1.6;color:var(--ink2);margin:0 0 24px}
+.byline{display:flex;gap:14px;flex-wrap:wrap;color:var(--ink2);padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tldr{background:var(--chip);border-radius:16px;padding:18px 20px;margin:26px 0}
+.tldr .mono{color:var(--accent);display:block;margin-bottom:8px}
+.tldr ul{margin:0;padding-left:18px}
+.tldr li{margin:4px 0;font-size:15px}
+article h2{font-size:23px;font-weight:600;margin:42px 0 10px}
+article p,article li{font-size:17px}
+article ul,article ol{padding-left:22px}
+article li{margin:7px 0}
+blockquote{margin:34px 0;padding:4px 0 4px 20px;border-left:3px solid var(--pop);font-size:21px;line-height:1.45;font-weight:500;font-style:italic;color:var(--ink)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:28px 0}
+.box h3{font-size:15px;font-weight:600;margin-bottom:8px;color:var(--accent)}
+.box p,.box li{font-size:15.5px;margin:0}
+.box ul{margin:0}
+.tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+th{font-family:var(--m);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+td:first-child{font-weight:600;white-space:nowrap}
+.cta{margin-top:40px;padding:26px;border-radius:18px;background:var(--panel);color:var(--panelInk)}
+.cta strong{display:block;font-size:19px;margin-bottom:6px}
+.cta p{margin:0 0 14px;color:var(--panelInk2);font-size:15px}
+.cta a{display:inline-block;background:var(--glow);color:#0F2E28;font-weight:600;font-size:14px;text-decoration:none;padding:11px 18px;border-radius:99px}
+.cta small{display:block;margin-top:12px;color:var(--panelInk2);font-size:12px}
+.related{border-top:1px solid var(--line);padding-block:30px 56px}
+.related .mono{color:var(--ink2);display:block;margin-bottom:14px}
+.related .grid{padding-bottom:0}
+
+footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13px}
+footer .wrap{padding-block:28px 44px;display:grid;gap:10px}
+footer p{margin:0;max-width:640px}
+@media (prefers-reduced-motion:no-preference){.view{animation:in .4s ease-out}@keyframes in{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion:reduce){.card,.go{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" aria-label="Carnet de Labo, accueil">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--accent)"/><path d="M11 6.5h6M12.2 6.5v6.2L7.8 20a1.6 1.6 0 0 0 1.4 2.4h9.6a1.6 1.6 0 0 0 1.4-2.4l-4.4-7.3V6.5" fill="none" stroke="var(--bg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.6 17.5h8.8" stroke="var(--bg)" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span>Carnet <em>de Labo</em></span>
+  </a>
+  <nav><a href="#" data-nav="v-home">Articles</a><a href="#apropos" data-nav="v-apropos">À propos</a></nav>
+</div><div class="bar" id="bar"></div></header>
+
+<main>
+<section class="view" id="v-home"><div class="wrap">
+  <div class="intro">
+    <h1>Ce que disent vraiment <em>les analyses.</em></h1>
+    <p>Des articles courts et vérifiables sur les peptides de recherche : lire un rapport, conserver un lot, repérer ce qui cloche.</p>
+  </div>
+
+  <a class="feat" href="#coa">
+    <div class="feat-art"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#2C6A5F" stroke-width="1">
+        <line x1="40" y1="290" x2="570" y2="290"/><line x1="40" y1="60" x2="40" y2="290"/>
+        <line x1="40" y1="230" x2="570" y2="230" stroke-dasharray="2 6"/><line x1="40" y1="170" x2="570" y2="170" stroke-dasharray="2 6"/><line x1="40" y1="110" x2="570" y2="110" stroke-dasharray="2 6"/>
+      </g>
+      <path d="M40 286 L120 285 Q140 284 150 270 Q156 262 162 284 L230 286 Q250 285 262 278 Q268 274 274 285 L300 286 Q318 286 326 250 Q334 130 342 76 Q348 52 354 76 Q362 130 370 250 Q378 286 396 286 L460 285 Q474 284 480 268 Q486 258 492 284 L570 286" fill="none" stroke="#7FD1BC" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M326 286 Q334 130 342 76 Q348 52 354 76 Q362 130 370 286Z" fill="#7FD1BC" opacity=".16"/>
+      <text x="40" y="316" fill="#9DC2B7" font-family="IBM Plex Mono,monospace" font-size="12">0 min</text>
+      <text x="520" y="316" fill="#9DC2B7" font-family="IBM Plex Mono,monospace" font-size="12">20 min</text>
+      <text x="364" y="66" fill="#E8F3EF" font-family="IBM Plex Mono,monospace" font-size="13">pic principal</text>
+    </svg></div>
+    <div class="feat-txt">
+      <span class="mono">À la une · Méthode · 6 min</span>
+      <h2>Comment lire un certificat d'analyse (COA)</h2>
+      <p>Identité, pureté, quantité, endotoxines : ce que chaque ligne veut dire, et les quatre signaux qui doivent vous alerter.</p>
+      <span class="go">Lire l'article →</span>
+    </div>
+  </a>
+
+  <div class="filters" role="group" aria-label="Filtrer par rubrique">
+    <button type="button" data-f="all" aria-pressed="true">Tous</button>
+    <button type="button" data-f="Méthode" aria-pressed="false">Méthode</button>
+    <button type="button" data-f="Laboratoire" aria-pressed="false">Laboratoire</button>
+    <button type="button" data-f="Marché" aria-pressed="false">Marché</button>
+    <button type="button" data-f="Bases" aria-pressed="false">Bases</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="view" id="v-coa" hidden><div class="wrap narrow"><article>
+  <a class="back" href="#">← Tous les articles</a>
+  <span class="mono" style="color:var(--accent)">Méthode</span>
+  <h1>Comment lire un certificat d'analyse (COA)</h1>
+  <p class="lede">Un COA est la carte d'identité d'un lot. Bien lu, il vous dit en deux minutes si le flacon contient ce qui est écrit dessus.</p>
+  <div class="byline mono"><span>Carnet de Labo</span><span>6 min de lecture</span></div>
+  <div class="tldr"><span class="mono">À retenir</span><ul>
+    <li>Identité, pureté et quantité sont le minimum d'un COA sérieux.</li>
+    <li>Le numéro de lot du rapport doit être celui de votre flacon.</li>
+    <li>Un laboratoire indépendant et vérifiable vaut plus qu'un document du fabricant.</li>
+  </ul></div>
+
+  <h2>Les cinq lignes qui comptent</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Mesure</th><th>Ce qu'elle vérifie</th><th>Ce qu'il faut regarder</th></tr>
+    <tr><td>Identité</td><td>Que la molécule est la bonne, par spectrométrie de masse.</td><td>La masse mesurée correspond à la masse théorique.</td></tr>
+    <tr><td>Pureté</td><td>La part de la molécule recherchée, par HPLC.</td><td>Un pourcentage. Plus il est haut, moins il y a d'impuretés.</td></tr>
+    <tr><td>Quantité</td><td>Les milligrammes réellement présents dans le flacon.</td><td>Une valeur proche de celle de l'étiquette.</td></tr>
+    <tr><td>Endotoxines</td><td>Les résidus bactériens, par test LAL.</td><td>Un résultat en UE, le plus bas possible.</td></tr>
+    <tr><td>Métaux lourds</td><td>Plomb, mercure, arsenic, etc.</td><td>Des valeurs sous les seuils du laboratoire.</td></tr>
+  </table></div>
+  <p>Tous les COA ne contiennent pas les cinq. Les endotoxines et les métaux lourds sont des analyses supplémentaires, plus coûteuses. Leur présence montre un vendeur qui va plus loin que le minimum.</p>
+
+  <blockquote>Un COA sans numéro de lot ne prouve rien sur votre flacon.</blockquote>
+
+  <h2>Les trois vérifications à faire</h2>
+  <ol>
+    <li><strong>Le numéro de lot.</strong> Le même sur le rapport et sur le flacon.</li>
+    <li><strong>Le laboratoire.</strong> Nommé, indépendant du vendeur, et facile à retrouver.</li>
+    <li><strong>La clé de vérification.</strong> Certains laboratoires, comme Janoshik Analytical, fournissent une clé qui permet de retrouver le rapport original sur leur propre site. Si elle existe, utilisez-la.</li>
+  </ol>
+
+  <div class="box"><h3>Les signaux d'alerte</h3><ul>
+    <li>Le même COA affiché pour tous les lots, ou pour plusieurs molécules.</li>
+    <li>Aucun nom de laboratoire, ou un laboratoire introuvable.</li>
+    <li>Une date d'analyse très ancienne par rapport au lot vendu.</li>
+    <li>Une image floue, impossible à vérifier.</li>
+  </ul></div>
+
+  <div class="cta">
+    <strong>Le guide complet</strong>
+    <p>Un guide PDF qui décortique un vrai COA, ligne par ligne.</p>
+    <a href="https://novalyxresearch.com/guide-lire-un-coa.pdf" target="_blank" rel="noopener">Ouvrir le guide</a>
+    <small>Guide publié par Novalyx Research, éditeur de ce carnet.</small>
+  </div>
+</article></div><div class="wrap narrow related" data-related="coa"></div></section>
+
+<section class="view" id="v-hplc" hidden><div class="wrap narrow"><article>
+  <a class="back" href="#">← Tous les articles</a>
+  <span class="mono" style="color:var(--accent)">Méthode</span>
+  <h1>L'HPLC expliquée simplement</h1>
+  <p class="lede">C'est la technique derrière le « 99 % de pureté » affiché partout. Voici ce qu'elle mesure, et ce qu'elle ne mesure pas.</p>
+  <div class="byline mono"><span>Carnet de Labo</span><span>5 min de lecture</span></div>
+
+  <h2>Le principe</h2>
+  <p>HPLC veut dire chromatographie liquide haute performance. On dissout un petit échantillon, puis on le pousse sous haute pression à travers une colonne remplie de fines particules. Chaque composé traverse la colonne à sa propre vitesse, selon son affinité avec ces particules. À la sortie, un détecteur UV enregistre ce qui passe, minute par minute.</p>
+
+  <h2>Lire le chromatogramme</h2>
+  <p>Le résultat est une courbe. Chaque pic correspond à un composé. Le pic le plus grand est, en principe, la molécule recherchée. Les petits pics autour sont des impuretés : fragments, résidus de synthèse, produits de dégradation.</p>
+  <p>La pureté se calcule en comparant la surface du pic principal à la surface de tous les pics. Un résultat de 99 % signifie que le pic principal représente 99 % du signal détecté.</p>
+
+  <blockquote>L'HPLC dit combien il y a d'un composé. Elle ne dit pas, à elle seule, quel est ce composé.</blockquote>
+
+  <h2>Sa limite</h2>
+  <p>Un échantillon peut être « pur à 99 % » et contenir la mauvaise molécule. C'est pour cela qu'un COA sérieux associe l'HPLC à une spectrométrie de masse, qui confirme l'identité en mesurant la masse de la molécule.</p>
+
+  <div class="box"><h3>En résumé</h3><ul>
+    <li><strong>HPLC</strong> : la pureté.</li>
+    <li><strong>Spectrométrie de masse</strong> : l'identité.</li>
+    <li><strong>Les deux ensemble</strong> : un résultat qui veut dire quelque chose.</li>
+  </ul></div>
+</article></div><div class="wrap narrow related" data-related="hplc"></div></section>
+
+<section class="view" id="v-eau" hidden><div class="wrap narrow"><article>
+  <a class="back" href="#">← Tous les articles</a>
+  <span class="mono" style="color:var(--accent)">Marché</span>
+  <h1>Eau bactériostatique : pourquoi presque personne ne publie d'analyse</h1>
+  <p class="lede">Les peptides sont souvent vendus avec un COA. L'eau bactériostatique, presque jamais. Pourtant, c'est elle qui sert à préparer les solutions au laboratoire.</p>
+  <div class="byline mono"><span>Carnet de Labo</span><span>4 min de lecture</span></div>
+
+  <h2>Ce que c'est</h2>
+  <p>De l'eau stérile à laquelle on ajoute 0,9 % d'alcool benzylique. Cet alcool freine la croissance des bactéries, ce qui permet d'ouvrir le flacon plusieurs fois au cours d'une série d'expériences.</p>
+
+  <h2>Ce qu'il faudrait vérifier</h2>
+  <ul>
+    <li><strong>L'identité et la concentration</strong> en alcool benzylique : est-ce bien 0,9 % ?</li>
+    <li><strong>Les endotoxines</strong> : l'eau est-elle exempte de résidus bactériens ?</li>
+    <li><strong>La stérilité</strong> : le flacon est-il réellement stérile ?</li>
+  </ul>
+
+  <h2>Pourquoi c'est si rare</h2>
+  <p>Ces analyses coûtent plusieurs centaines d'euros par lot, pour un produit vendu quelques euros le flacon. Pour beaucoup de vendeurs, le calcul ne tient pas. Résultat : en France, la plupart des eaux bactériostatiques sont vendues sans aucun rapport d'analyse.</p>
+
+  <blockquote>Le produit le moins cher du panier est souvent le seul qu'on ne vérifie jamais.</blockquote>
+
+  <div class="box"><h3>Ce qu'il faut demander</h3>
+    <p>Avant d'acheter, demandez le rapport d'analyse du lot : laboratoire nommé, numéro de lot, endotoxines et stérilité. Un vendeur sérieux peut le montrer.</p>
+  </div>
+</article></div><div class="wrap narrow related" data-related="eau"></div></section>
+
+<section class="view" id="v-conservation" hidden><div class="wrap narrow"><article>
+  <a class="back" href="#">← Tous les articles</a>
+  <span class="mono" style="color:var(--accent)">Laboratoire</span>
+  <h1>Peptides lyophilisés : bien les conserver au laboratoire</h1>
+  <p class="lede">Un peptide bien analysé peut se dégrader s'il est mal stocké. Quelques règles simples suffisent à protéger un lot.</p>
+  <div class="byline mono"><span>Carnet de Labo</span><span>4 min de lecture</span></div>
+
+  <h2>Pourquoi lyophilisé</h2>
+  <p>La lyophilisation retire l'eau d'un produit par congélation puis sublimation. Il reste une poudre sèche, bien plus stable que la même molécule en solution. C'est pour cela que les peptides de recherche sont livrés sous cette forme.</p>
+
+  <h2>Les règles de base</h2>
+  <ul>
+    <li><strong>Au froid.</strong> Réfrigérateur (2 à 8 °C) pour un stockage court, congélateur (−20 °C) pour un stockage long.</li>
+    <li><strong>Au sec.</strong> Flacons fermés et bien scellés.</li>
+    <li><strong>À l'abri de la lumière.</strong> Une boîte opaque ou l'emballage d'origine.</li>
+    <li><strong>Sans cycles répétés.</strong> Évitez de congeler et décongeler plusieurs fois le même flacon.</li>
+  </ul>
+
+  <div class="box"><h3>L'erreur la plus courante</h3>
+    <p>Ouvrir un flacon qui sort du froid. De la condensation se forme et apporte de l'humidité dans la poudre. Laissez-le revenir à température ambiante, fermé, avant de l'ouvrir.</p>
+  </div>
+
+  <h2>À la réception</h2>
+  <p>Vérifiez que le flacon est intact et scellé, notez le numéro de lot et comparez-le au COA publié. Puis rangez-le directement au froid.</p>
+</article></div><div class="wrap narrow related" data-related="conservation"></div></section>
+
+<section class="view" id="v-peptide" hidden><div class="wrap narrow"><article>
+  <a class="back" href="#">← Tous les articles</a>
+  <span class="mono" style="color:var(--accent)">Bases</span>
+  <h1>Qu'est-ce qu'un peptide ?</h1>
+  <p class="lede">Le mot est partout. La définition, elle, tient en une phrase.</p>
+  <div class="byline mono"><span>Carnet de Labo</span><span>3 min de lecture</span></div>
+
+  <h2>Une courte chaîne</h2>
+  <p>Un peptide est une chaîne d'acides aminés reliés entre eux par des liaisons peptidiques. On parle en général de peptide jusqu'à une cinquantaine d'acides aminés. Au-delà, on parle plutôt de protéine.</p>
+  <p>Certains sont minuscules : le GHK, par exemple, ne compte que trois acides aminés (glycine, histidine, lysine).</p>
+
+  <h2>Comment on les fabrique</h2>
+  <p>Les peptides de recherche sont en général produits par synthèse en phase solide. On accroche le premier acide aminé à un support, puis on ajoute les suivants un par un, dans l'ordre voulu. La méthode a été mise au point par Bruce Merrifield, qui a reçu le prix Nobel de chimie en 1984.</p>
+
+  <blockquote>Une seule erreur dans l'ordre de la chaîne, et ce n'est plus la même molécule.</blockquote>
+
+  <h2>Pourquoi l'analyse compte</h2>
+  <p>À chaque étape de synthèse, une petite part des chaînes peut rester incomplète. C'est ce qui crée des impuretés, et c'est ce que l'HPLC et la spectrométrie de masse permettent de repérer.</p>
+</article></div><div class="wrap narrow related" data-related="peptide"></div></section>
+
+<section class="view" id="v-apropos" hidden><div class="wrap narrow"><article>
+  <a class="back" href="#">← Tous les articles</a>
+  <span class="mono" style="color:var(--accent)">À propos</span>
+  <h1>Qui écrit ce carnet</h1>
+  <p class="lede">Carnet de Labo est édité par Novalyx Research, une boutique française de peptides destinés à la recherche en laboratoire.</p>
+  <p>Nous écrivons sur ce que nous connaissons : les analyses, la conservation, la qualité des produits et la façon de les vérifier. Quand un article parle de Novalyx, il le dit. Les liens vers la boutique sont signalés comme tels.</p>
+  <p>Aucun article ne donne de dosage ni de conseil d'utilisation sur l'humain. Les produits évoqués sont destinés exclusivement à la recherche.</p>
+  <div class="cta">
+    <strong>L'éditeur</strong>
+    <p>Novalyx Research · Île-de-France</p>
+    <a href="https://novalyxresearch.com" target="_blank" rel="noopener">novalyxresearch.com</a>
+  </div>
+</article></div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong style="color:var(--ink)">Carnet de Labo</strong> est édité par Novalyx Research. <a href="#apropos">En savoir plus</a></p>
+  <p>Les produits évoqués sont destinés exclusivement à la recherche en laboratoire, et non à l'usage humain ou vétérinaire. Ces articles ont une visée informative et ne constituent pas un avis médical.</p>
+</div></footer>
+
+<script>
+(function(){
+  var C={a:"var(--accent)",p:"var(--pop)",s:"var(--soft)",i:"var(--ink2)"};
+  var art={
+    coa:'<svg viewBox="0 0 320 180" aria-hidden="true"><rect x="96" y="22" width="128" height="148" rx="10" fill="var(--paper)" stroke="'+C.s+'"/><rect x="112" y="40" width="64" height="8" rx="4" fill="'+C.a+'"/><rect x="112" y="60" width="96" height="5" rx="2.5" fill="'+C.s+'"/><rect x="112" y="74" width="80" height="5" rx="2.5" fill="'+C.s+'"/><path d="M112 140 L140 140 Q150 140 154 112 Q158 92 162 112 Q166 140 176 140 L208 140" fill="none" stroke="'+C.p+'" stroke-width="3" stroke-linecap="round"/><circle cx="214" cy="40" r="16" fill="'+C.p+'"/><path d="M206 40l6 6 10-11" fill="none" stroke="var(--paper)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    hplc:'<svg viewBox="0 0 320 180" aria-hidden="true"><line x1="40" y1="148" x2="290" y2="148" stroke="'+C.s+'" stroke-width="2"/><path d="M40 146 L90 145 Q98 144 102 132 Q106 124 110 145 L150 146 Q160 146 164 110 Q170 40 176 36 Q182 40 188 110 Q192 146 202 146 L240 145 Q246 144 250 136 Q254 130 258 145 L290 146" fill="none" stroke="'+C.a+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M164 146 Q170 40 176 36 Q182 40 188 146Z" fill="'+C.p+'" opacity=".22"/></svg>',
+    eau:'<svg viewBox="0 0 320 180" aria-hidden="true"><defs><linearGradient id="vg" x1="0" x2="1"><stop offset="0" stop-color="#9FC9BE" stop-opacity=".55"/><stop offset=".18" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset=".4" stop-color="#DDEDE8" stop-opacity=".35"/><stop offset=".85" stop-color="#9FC9BE" stop-opacity=".45"/><stop offset="1" stop-color="#5E9C8E" stop-opacity=".7"/></linearGradient><linearGradient id="vm" x1="0" x2="1"><stop offset="0" stop-color="#8E9A97"/><stop offset=".25" stop-color="#F4F7F6"/><stop offset=".55" stop-color="#B9C3C0"/><stop offset=".8" stop-color="#E3E8E6"/><stop offset="1" stop-color="#7C8885"/></linearGradient><linearGradient id="vc" x1="0" x2="1"><stop offset="0" stop-color="#174A41"/><stop offset=".3" stop-color="#2E8C7A"/><stop offset=".6" stop-color="#1F5F55"/><stop offset="1" stop-color="#123B34"/></linearGradient><linearGradient id="vl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE6DA" stop-opacity=".75"/><stop offset="1" stop-color="#7FC7B3" stop-opacity=".85"/></linearGradient><radialGradient id="vs" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0F1F1C" stop-opacity=".28"/><stop offset="1" stop-color="#0F1F1C" stop-opacity="0"/></radialGradient></defs><ellipse cx="160" cy="166" rx="46" ry="6" fill="url(#vs)"/><path d="M146 50 h28 v8 q0 6 8 10 q10 5 10 16 v68 q0 12 -12 12 h-40 q-12 0 -12 -12 v-68 q0 -11 10 -16 q8 -4 8 -10z" fill="url(#vg)" stroke="#6FA99A" stroke-width="1.2"/><path d="M129 104 q31 5 62 0 v48 q0 10 -10 10 h-42 q-10 0 -10 -10z" fill="url(#vl)"/><path d="M129 104 q31 5 62 0" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.4"/><rect x="128" y="112" width="64" height="30" fill="#FFFFFF" fill-opacity=".92"/><rect x="136" y="119" width="30" height="4" rx="2" fill="#1F5F55"/><rect x="136" y="127" width="44" height="3" rx="1.5" fill="#9FC9BE"/><rect x="136" y="133" width="22" height="3" rx="1.5" fill="#9FC9BE"/><path d="M136 74 q-2 4 -2 12 v62" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M184 82 v66" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><rect x="141" y="36" width="38" height="16" rx="2.5" fill="url(#vm)"/><path d="M141 44 h38" stroke="#7C8885" stroke-opacity=".5"/><rect x="139" y="22" width="42" height="15" rx="4" fill="url(#vc)"/><rect x="143" y="24" width="10" height="3" rx="1.5" fill="#FFFFFF" fill-opacity=".35"/></svg>',
+    conservation:'<svg viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="'+C.a+'" stroke-width="2.4" stroke-linecap="round"><path d="M160 34v112M112 62l96 56M112 118l96-56"/><path d="M152 42l8 8 8-8M152 138l8-8 8 8M118 72l11-3-3-11M202 108l-11 3 3 11M118 108l11 3-3 11M202 72l-11-3 3-11"/></g><text x="160" y="170" text-anchor="middle" fill="'+C.i+'" font-family="IBM Plex Mono,monospace" font-size="12">−20 °C</text></svg>',
+    peptide:'<svg viewBox="0 0 320 180" aria-hidden="true"><path d="M50 110 Q90 60 130 100 T210 92 T280 70" fill="none" stroke="'+C.s+'" stroke-width="3"/><circle cx="50" cy="110" r="13" fill="'+C.a+'"/><circle cx="92" cy="80" r="13" fill="'+C.p+'"/><circle cx="130" cy="100" r="13" fill="'+C.a+'"/><circle cx="170" cy="112" r="13" fill="'+C.s+'"/><circle cx="210" cy="92" r="13" fill="'+C.p+'"/><circle cx="246" cy="72" r="13" fill="'+C.a+'"/><circle cx="280" cy="70" r="13" fill="'+C.s+'"/></svg>'
+  };
+  var posts=[
+    {id:"coa",cat:"Méthode",t:"Comment lire un certificat d'analyse (COA)",d:"Identité, pureté, quantité, endotoxines : ce que chaque ligne veut dire.",min:6},
+    {id:"hplc",cat:"Méthode",t:"L'HPLC expliquée simplement",d:"La technique derrière le « 99 % de pureté », et sa principale limite.",min:5},
+    {id:"eau",cat:"Marché",t:"Eau bactériostatique : pourquoi presque personne ne publie d'analyse",d:"Un produit simple en apparence, rarement contrôlé.",min:4},
+    {id:"conservation",cat:"Laboratoire",t:"Peptides lyophilisés : bien les conserver au laboratoire",d:"Froid, sec, à l'abri de la lumière : les règles qui protègent un lot.",min:4},
+    {id:"peptide",cat:"Bases",t:"Qu'est-ce qu'un peptide ?",d:"Une définition en une phrase, et pourquoi l'ordre de la chaîne compte.",min:3}
+  ];
+  function card(p){return '<a class="card" href="#'+p.id+'"><span class="thumb">'+art[p.id]+'</span><span class="card-b"><span class="meta mono"><span class="tag">'+p.cat+'</span><span>'+p.min+' min</span></span><h3>'+p.t+'</h3><p>'+p.d+'</p></span></a>';}
+  var grid=document.getElementById("grid");
+  function fill(f){grid.innerHTML=posts.filter(function(p){return f==="all"?p.id!=="coa":p.cat===f}).map(card).join("");}
+  fill("all");
+  document.querySelectorAll(".filters button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll(".filters button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+      fill(b.dataset.f);
+    });
+  });
+  document.querySelectorAll("[data-related]").forEach(function(el){
+    var id=el.dataset.related, me=posts.filter(function(p){return p.id===id})[0];
+    var rel=posts.filter(function(p){return p.id!==id}).sort(function(a,b){return (b.cat===me.cat)-(a.cat===me.cat)}).slice(0,2);
+    el.innerHTML='<span class="mono">À lire ensuite</span><div class="grid">'+rel.map(card).join("")+'</div>';
+  });
+  var views={"":"v-home",coa:"v-coa",hplc:"v-hplc",eau:"v-eau",conservation:"v-conservation",peptide:"v-peptide",apropos:"v-apropos"};
+  var bar=document.getElementById("bar");
+  function onScroll(){
+    var a=document.querySelector(".view:not([hidden]) article");
+    if(!a||!document.getElementById("v-home").hidden){bar.style.width="0";return;}
+    var r=a.getBoundingClientRect(), total=a.offsetHeight-window.innerHeight;
+    var p=total>0?Math.min(1,Math.max(0,-r.top/total)):1;
+    bar.style.width=(p*100)+"%";
+  }
+  function show(){
+    var h=(location.hash||"").replace("#",""), id=views[h]||"v-home";
+    for(var k in views){document.getElementById(views[k]).hidden=(views[k]!==id);}
+    document.querySelectorAll("nav a").forEach(function(a){ if(a.dataset.nav===id) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+    window.scrollTo(0,0); onScroll();
+    document.title=id==="v-home"?"Carnet de Labo":document.querySelector("#"+id+" h1").textContent+" · Carnet de Labo";
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("hashchange",show); show();
+})();
+</script>
+
+</body>
+</html>

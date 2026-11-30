@@ -1,6 +1,192 @@
 {
-  "updated": "2026-11-23",
+  "updated": "2026-11-30",
   "entries": [
+    {
+      "id": "2026-11-26-retatrutide-t2d-meta",
+      "date": "2026-11-26",
+      "products": [
+        "retatrutide",
+        "glp3rt"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43098770/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1111/dom.71573"
+        }
+      ],
+      "title": {
+        "fr": "Rétatrutide : méta-analyse d'essais randomisés chez l'adulte avec diabète de type 2, surpoids ou obésité",
+        "en": "Retatrutide: meta-analysis of randomised trials in adults with type 2 diabetes, overweight or obesity",
+        "de": "Retatrutid: Metaanalyse randomisierter Studien bei Erwachsenen mit Typ-2-Diabetes, Übergewicht oder Adipositas",
+        "nl": "Retatrutide: meta-analyse van gerandomiseerde studies bij volwassenen met type 2-diabetes, overgewicht of obesitas"
+      },
+      "summary": {
+        "fr": "Cette revue systématique avec méta-analyse regroupe cinq essais contrôlés randomisés (2 323 participants) comparant le rétatrutide à un placebo. Elle examine le poids corporel, l'HbA1c, le tour de taille et les événements indésirables, notamment digestifs. Les auteurs soulignent que des essais plus vastes et plus longs restent nécessaires. Publication indépendante de tout fabricant.",
+        "en": "This systematic review and meta-analysis pools five randomised controlled trials (2,323 participants) comparing retatrutide with placebo. It examines body weight, HbA1c, waist circumference and adverse events, including gastrointestinal ones. The authors note that larger and longer trials are still needed. Independent publication, not manufacturer-led.",
+        "de": "Diese systematische Übersichtsarbeit mit Metaanalyse fasst fünf randomisierte kontrollierte Studien (2.323 Teilnehmende) zusammen, die Retatrutid mit Placebo vergleichen. Untersucht werden Körpergewicht, HbA1c, Taillenumfang und unerwünschte Ereignisse, darunter gastrointestinale. Die Autoren betonen, dass größere und längere Studien weiterhin nötig sind. Unabhängige Publikation, nicht herstellergeführt.",
+        "nl": "Deze systematische review met meta-analyse bundelt vijf gerandomiseerde gecontroleerde studies (2.323 deelnemers) waarin retatrutide met placebo wordt vergeleken. Onderzocht worden lichaamsgewicht, HbA1c, tailleomvang en bijwerkingen, waaronder maag-darmklachten. De auteurs benadrukken dat grotere en langere studies nodig blijven. Onafhankelijke publicatie, niet door een fabrikant geleid."
+      }
+    },
+    {
+      "id": "2026-11-25-cagrisema-redefine2-cgm",
+      "date": "2026-11-25",
+      "products": [
+        "cagrilintide",
+        "semaglutide",
+        "novalyxformula07cagrisema"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43085379/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/S2213-8587(26)00249-4"
+        },
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT05394519"
+        }
+      ],
+      "title": {
+        "fr": "CagriSema : sous-étude de surveillance continue du glucose dans l'essai REDEFINE 2",
+        "en": "CagriSema: continuous glucose monitoring substudy of the REDEFINE 2 trial",
+        "de": "CagriSema: Substudie mit kontinuierlicher Glukosemessung in der REDEFINE-2-Studie",
+        "nl": "CagriSema: substudie met continue glucosemonitoring in de REDEFINE 2-studie"
+      },
+      "summary": {
+        "fr": "Analyse exploratoire d'un sous-groupe de 199 participants américains de l'essai de phase 3a REDEFINE 2 (adultes avec surpoids ou obésité et diabète de type 2), équipés d'un capteur de glucose en continu afin d'étudier le temps passé dans la plage cible. Les auteurs la décrivent comme génératrice d'hypothèses. Financement : Novo Nordisk, fabricant de la combinaison cagrilintide/sémaglutide.",
+        "en": "Exploratory analysis of a 199-participant US subgroup of the phase 3a REDEFINE 2 trial (adults with overweight or obesity and type 2 diabetes) who wore continuous glucose monitors to assess time spent in the target glucose range. The authors describe it as hypothesis-generating. Funded by Novo Nordisk, the manufacturer of the cagrilintide/semaglutide combination.",
+        "de": "Explorative Analyse einer US-Untergruppe von 199 Teilnehmenden der Phase-3a-Studie REDEFINE 2 (Erwachsene mit Übergewicht oder Adipositas und Typ-2-Diabetes), die einen kontinuierlichen Glukosesensor trugen, um die Zeit im Zielbereich zu untersuchen. Die Autoren bezeichnen sie als hypothesengenerierend. Finanziert von Novo Nordisk, dem Hersteller der Kombination aus Cagrilintid und Semaglutid.",
+        "nl": "Verkennende analyse van een Amerikaanse subgroep van 199 deelnemers uit de fase 3a-studie REDEFINE 2 (volwassenen met overgewicht of obesitas en type 2-diabetes) die een continue glucosesensor droegen om de tijd binnen het streefbereik te onderzoeken. De auteurs noemen haar hypotheses genererend. Gefinancierd door Novo Nordisk, fabrikant van de combinatie cagrilintide/semaglutide."
+      }
+    },
+    {
+      "id": "2026-11-23-survodutide-china-phase1",
+      "date": "2026-11-23",
+      "products": [
+        "survodutide"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43074490/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1111/dom.71591"
+        },
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT06492135"
+        }
+      ],
+      "title": {
+        "fr": "Survodutide : étude de phase 1 chez des participants chinois en surpoids ou obèses",
+        "en": "Survodutide: phase 1 study in Chinese participants with overweight or obesity",
+        "de": "Survodutid: Phase-1-Studie bei chinesischen Teilnehmenden mit Übergewicht oder Adipositas",
+        "nl": "Survodutide: fase 1-studie bij Chinese deelnemers met overgewicht of obesitas"
+      },
+      "summary": {
+        "fr": "Essai de phase 1 ouvert, non randomisé, mené auprès de 30 adultes chinois, qui décrit la pharmacocinétique (ASC et Cmax), la sécurité et la tolérance du survodutide sur 30 semaines, ainsi que l'évolution du poids. Les événements indésirables les plus fréquents étaient digestifs. Des auteurs sont affiliés à Boehringer Ingelheim, fabricant du survodutide.",
+        "en": "Open-label, non-randomised phase 1 trial in 30 Chinese adults describing the pharmacokinetics (AUC and Cmax), safety and tolerability of survodutide over 30 weeks, along with body-weight change. The most frequent adverse events were gastrointestinal. Some authors are affiliated with Boehringer Ingelheim, the manufacturer of survodutide.",
+        "de": "Offene, nicht randomisierte Phase-1-Studie mit 30 chinesischen Erwachsenen, die Pharmakokinetik (AUC und Cmax), Sicherheit und Verträglichkeit von Survodutid über 30 Wochen sowie die Gewichtsveränderung beschreibt. Die häufigsten unerwünschten Ereignisse betrafen den Magen-Darm-Trakt. Einige Autoren sind bei Boehringer Ingelheim, dem Hersteller von Survodutid, angestellt.",
+        "nl": "Open-label, niet-gerandomiseerde fase 1-studie bij 30 Chinese volwassenen die de farmacokinetiek (AUC en Cmax), veiligheid en verdraagbaarheid van survodutide over 30 weken beschrijft, evenals de gewichtsverandering. De meest voorkomende bijwerkingen betroffen het maag-darmkanaal. Enkele auteurs zijn verbonden aan Boehringer Ingelheim, de fabrikant van survodutide."
+      }
+    },
+    {
+      "id": "2026-11-26-survodutide-hamster-preclinical",
+      "date": "2026-11-26",
+      "products": [
+        "survodutide"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43098871/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1111/dom.71597"
+        }
+      ],
+      "title": {
+        "fr": "Survodutide : étude préclinique cardiométabolique chez le hamster obèse",
+        "en": "Survodutide: preclinical cardiometabolic study in obese hamsters",
+        "de": "Survodutid: präklinische kardiometabolische Studie an adipösen Hamstern",
+        "nl": "Survodutide: preklinische cardiometabolische studie bij obese hamsters"
+      },
+      "summary": {
+        "fr": "Étude préclinique chez le hamster doré (régime obésogène) explorant, jusqu'à 7 semaines, les effets du survodutide sur le poids, la composition corporelle, les lipides plasmatiques, la résistance à l'insuline et des paramètres cardiaques. Résultats obtenus chez l'animal uniquement, non transposables à l'humain. Travail cofinancé et co-rédigé par Boehringer Ingelheim, fabricant du survodutide.",
+        "en": "Preclinical study in golden Syrian hamsters on an obesogenic diet, exploring over up to 7 weeks the effects of survodutide on body weight, body composition, plasma lipids, insulin resistance and cardiac parameters. Animal data only, not transferable to humans. Co-authored by Boehringer Ingelheim, the manufacturer of survodutide.",
+        "de": "Präklinische Studie an Goldhamstern unter adipogener Diät, die über bis zu 7 Wochen die Wirkungen von Survodutid auf Körpergewicht, Körperzusammensetzung, Plasmalipide, Insulinresistenz und Herzparameter untersucht. Ausschließlich Tierdaten, nicht auf den Menschen übertragbar. Mitverfasst von Boehringer Ingelheim, dem Hersteller von Survodutid.",
+        "nl": "Preklinische studie bij Syrische goudhamsters op een obesogeen dieet, waarin gedurende maximaal 7 weken de effecten van survodutide op lichaamsgewicht, lichaamssamenstelling, plasmalipiden, insulineresistentie en hartparameters worden onderzocht. Uitsluitend dierlijke gegevens, niet overdraagbaar op mensen. Mede geschreven door Boehringer Ingelheim, fabrikant van survodutide."
+      }
+    },
+    {
+      "id": "2026-11-18-ghkcu-alginate-in-vitro",
+      "date": "2026-11-18",
+      "products": [
+        "ghk"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43083215/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.3390/membranes16110392"
+        }
+      ],
+      "title": {
+        "fr": "GHK-Cu : revêtement d'alginate caractérisé in vitro pour pansements",
+        "en": "GHK-Cu: alginate coating characterised in vitro for wound dressings",
+        "de": "GHK-Cu: In-vitro-Charakterisierung einer Alginatbeschichtung für Wundauflagen",
+        "nl": "GHK-Cu: in vitro gekarakteriseerde alginaatcoating voor wondverbanden"
+      },
+      "summary": {
+        "fr": "Étude in vitro (préclinique) d'une couche d'alginate incorporant du GHK-Cu, évaluée sur une lignée de fibroblastes dermiques humains : morphologie de surface, activité antibactérienne, cytocompatibilité et expression de protéines de surface (CD90, CD44, CD26). Les auteurs indiquent que des études ex vivo ou in vivo restent nécessaires.",
+        "en": "In vitro (preclinical) study of an alginate layer incorporating GHK-Cu, assessed on a human dermal fibroblast cell line: surface morphology, antibacterial activity, cytocompatibility and expression of surface proteins (CD90, CD44, CD26). The authors state that ex vivo or in vivo studies are still required.",
+        "de": "In-vitro-Studie (präklinisch) zu einer GHK-Cu-haltigen Alginatschicht, untersucht an einer humanen dermalen Fibroblastenlinie: Oberflächenmorphologie, antibakterielle Aktivität, Zytokompatibilität und Expression von Oberflächenproteinen (CD90, CD44, CD26). Die Autoren weisen darauf hin, dass Ex-vivo- oder In-vivo-Studien noch erforderlich sind.",
+        "nl": "In-vitrostudie (preklinisch) van een alginaatlaag met GHK-Cu, beoordeeld op een menselijke dermale fibroblastlijn: oppervlaktemorfologie, antibacteriële activiteit, cytocompatibiliteit en expressie van oppervlakte-eiwitten (CD90, CD44, CD26). De auteurs geven aan dat ex vivo- of in vivo-studies nog nodig zijn."
+      }
+    },
+    {
+      "id": "2026-11-30-semaglutide-registry",
+      "date": "2026-11-30",
+      "products": [
+        "semaglutide",
+        "slupp322"
+      ],
+      "sources": [
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT07958028"
+        },
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT07961226"
+        }
+      ],
+      "title": {
+        "fr": "Sémaglutide : deux nouveaux essais enregistrés (Covid long et liposarcome)",
+        "en": "Semaglutide: two newly registered trials (long COVID and liposarcoma)",
+        "de": "Semaglutid: zwei neu registrierte Studien (Long COVID und Liposarkom)",
+        "nl": "Semaglutide: twee nieuw geregistreerde studies (long covid en liposarcoom)"
+      },
+      "summary": {
+        "fr": "Deux fiches récemment publiées : un essai de phase 2b randomisé en double aveugle contre placebo (NIAID, 774 participants prévus, 12–70 ans, Covid long) et une étude pilote ouverte de phase précoce (Dana-Farber Cancer Institute, 20 participants prévus, liposarcome dédifférencié, critère principal biologique sur biopsies tumorales). Les deux sont « pas encore en recrutement ». Aucun résultat disponible.",
+        "en": "Two recently posted records: a randomised, double-blind, placebo-controlled phase 2b trial (NIAID, 774 participants planned, ages 12–70, long COVID) and an open-label early-phase pilot study (Dana-Farber Cancer Institute, 20 participants planned, dedifferentiated liposarcoma, biological primary outcome measured on tumour biopsies). Both are listed as not yet recruiting. No results are available.",
+        "de": "Zwei kürzlich veröffentlichte Registereinträge: eine randomisierte, doppelblinde, placebokontrollierte Phase-2b-Studie (NIAID, geplant 774 Teilnehmende, 12–70 Jahre, Long COVID) und eine offene Pilotstudie in früher Phase (Dana-Farber Cancer Institute, geplant 20 Teilnehmende, dedifferenziertes Liposarkom, biologischer Primärendpunkt an Tumorbiopsien). Beide sind als noch nicht rekrutierend gelistet. Es liegen keine Ergebnisse vor.",
+        "nl": "Twee recent geplaatste registraties: een gerandomiseerde, dubbelblinde, placebogecontroleerde fase 2b-studie (NIAID, 774 geplande deelnemers, 12–70 jaar, long covid) en een open-label pilotstudie in een vroege fase (Dana-Farber Cancer Institute, 20 geplande deelnemers, gededifferentieerd liposarcoom, biologisch primair eindpunt op tumorbiopten). Beide staan als nog niet rekruterend vermeld. Er zijn geen resultaten beschikbaar."
+      }
+    },
     {
       "id": "2026-11-23-survodutide-bioequivalence-registry",
       "date": "2026-11-23",

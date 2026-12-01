@@ -109,6 +109,8 @@ const CONFIG = {
   THEME:                  "modern",
   /* Touche de rose poudré sur le thème moderne (fonds, étiquettes, ombres). false = retour au blanc et gris d'origine. */
   ROSE:                   true,
+  /* Style « Apple » par-dessus le thème moderne (verre dépoli, retour au toucher, coins ronds). false = style précédent. */
+  APPLE:                  true,
   // Identité de l'exploitant (mentions légales). Le virement bancaire a été retiré du site : plus d'IBAN ici.
   // Le titulaire légal (raison sociale d'un auto-entrepreneur = nom/prénom) doit être affiché
   // tel quel pour passer la vérification du bénéficiaire (VoP) des banques.
@@ -2038,6 +2040,68 @@ html,body{background:#fff}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}.btn:hover,.pcard:hover{transform:none}}
 `;
+/* ─── STYLE « APPLE » (si CONFIG.APPLE) : skill apple-design (Emil Kowalski, MIT).
+   Matériaux translucides, retour immédiat au toucher, coins plus ronds, typographie resserrée sur les grands
+   titres, ressorts sans rebond par défaut. Ne change aucune logique : uniquement l'apparence. ─── */
+const APPLE_CSS = `
+:root{--ease-spring:cubic-bezier(.2,.9,.25,1);--glass:rgba(250,237,235,.72);--glass-edge:rgba(255,255,255,.6)}
+/* Barre du haut : verre dépoli, le contenu défile dessous ; fondu au lieu d'une ligne dure */
+.nav{background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:0;box-shadow:inset 0 1px 0 var(--glass-edge)}
+.nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;background:linear-gradient(var(--glass),rgba(250,237,235,0));opacity:0;transition:opacity .25s ease}
+.nav.edge::after{opacity:1}
+.cart-btn{border-radius:999px;font-family:var(--sans);font-weight:600;letter-spacing:0;padding:9px 16px}
+.burger{border-radius:999px;background:rgba(127,47,81,.08)}
+/* Boutons : pilule, retour au toucher immédiat (au moment où le doigt se pose) */
+.btn,.qa-btn,.fchip{border-radius:999px}
+.btn:hover{transform:none}
+.btn,.qa-btn,.fchip,.cart-btn,.burger,.mi,.pcard,.hero-prod,.lang button,.nav-links button,.x,.link{-webkit-tap-highlight-color:transparent;transition:transform 220ms var(--ease-spring),background .2s,color .2s,border-color .2s,box-shadow .2s}
+.btn:active,.qa-btn:active,.fchip:active,.cart-btn:active,.burger:active,.mi:active,.hero-prod:active,.lang button:active,.nav-links button:active,.x:active{transform:scale(.97);transition:transform 100ms ease-out}
+.pcard:active{transform:scale(.98);transition:transform 100ms ease-out}
+/* Cartes : coins plus ronds, ombres douces, pas de « saut » au survol */
+.pcard{border-radius:24px}
+.pcard:hover{transform:none}
+.sheet{border-radius:28px;overflow:hidden}
+.sheet::before{width:4px;border-radius:0}
+.fact{border-radius:20px}
+.btc-callout,.help-cta{border-radius:28px}
+.pcard-vial img{border-radius:18px}
+/* Typographie : interlettrage selon la taille */
+.display{letter-spacing:-.038em;line-height:1.02}
+.h2{letter-spacing:-.028em;line-height:1.08}
+.h3,.pcard-name,.hero-prod-name{letter-spacing:-.018em}
+.lead{letter-spacing:-.005em}
+/* Accueil, mobile : le message d'abord, puis le produit analysé */
+@media (max-width:979px){.hero-grid > .sheet{order:0}}
+/* Méthode : chaque étape devient une carte */
+.steps{border-top:0;gap:12px}
+@media(min-width:800px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.step{background:#fff;border:0;border-radius:22px;padding:22px 20px 24px}
+.step-n{color:#E0457F;margin-bottom:10px}
+.step .h3{font-weight:600;font-size:clamp(18px,2.2vw,21px)}
+.step p{margin-bottom:0}
+/* Menu mobile : panneau de verre qui « se matérialise » depuis le bouton */
+.menu{background:rgba(250,237,235,.97);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);transform-origin:calc(100% - 36px) 30px;animation:materialize .32s var(--ease-spring)}
+.menu a,.menu .mi{border-bottom-color:rgba(127,47,81,.1);font-weight:500;letter-spacing:-.015em}
+@keyframes materialize{from{opacity:0;transform:scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+/* Panier : glisse depuis la droite ; fenêtres : montent du bas avec une poignée */
+.drawer{background:rgba(42,15,28,.38);animation:dim .3s ease}
+.drawer-in{animation:fromright .42s var(--ease-spring)}
+@media(min-width:440px){.drawer-in{border-radius:28px 0 0 28px}}
+@keyframes fromright{from{transform:translateX(100%)}to{transform:none}}
+@keyframes dim{from{opacity:0}to{opacity:1}}
+.modal{animation:fromdown .42s var(--ease-spring)}
+.grab-zone{display:none}
+@media (max-width:759px){.grab-zone{display:flex;justify-content:center;position:sticky;top:0;z-index:5;height:26px;margin-bottom:-26px;touch-action:none;cursor:grab}.grab{width:40px;height:5px;border-radius:3px;background:rgba(42,15,28,.18);margin-top:9px}}
+.added{border-radius:16px}
+@keyframes fromdown{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+/* Barre d'achat mobile : même matériau que la barre du haut */
+.mbar{background:rgba(250,237,235,.94)!important;backdrop-filter:blur(20px) saturate(180%)!important;-webkit-backdrop-filter:blur(20px) saturate(180%)!important;border-top:0!important;box-shadow:inset 0 1px 0 var(--glass-edge)}
+.rv{transform:translateY(14px);transition:opacity .5s ease,transform .6s var(--ease-spring)}
+/* Accessibilité : réglages de l'iPhone respectés */
+@media (prefers-reduced-motion: reduce){.menu,.drawer,.drawer-in,.modal{animation:none}.btn:active,.qa-btn:active,.fchip:active,.cart-btn:active,.burger:active,.mi:active,.hero-prod:active,.pcard:active{transform:none}}
+@media (prefers-reduced-transparency: reduce){.nav,.mbar,.menu{background:#FAEDEB!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+@media (prefers-contrast: more){.nav{background:#FAEDEB;border-bottom:1px solid #2A0F1C}.pcard,.step,.fact{outline:1px solid #6A6164}}
+`;
 /* ─── TOUCHE « ROSE POUDRÉ » (si CONFIG.ROSE) : le bleu nuit et le vert restent les couleurs principales,
    le rose ne touche que les fonds, les étiquettes, les bordures et les ombres. ─── */
 const ROSE_CSS = `
@@ -2478,6 +2542,41 @@ a{color:inherit}
 `;
 
 
+/* Fiche produit (mobile) : on la ferme en la tirant vers le bas, comme sur iPhone.
+   Suivi 1:1 du doigt, résistance vers le haut, et c'est l'élan du geste qui décide (projection). */
+const useSheetDrag = (onClose) => {
+  const sheet = useRef(null);
+  const st = useRef(null);
+  const onDown = (e) => {
+    const el = sheet.current; if (!el || e.button > 0) return;
+    e.currentTarget.setPointerCapture && e.currentTarget.setPointerCapture(e.pointerId);
+    el.style.transition = "none";
+    st.current = { y0: e.clientY, y: 0, h: [{ y: e.clientY, t: e.timeStamp }] };
+  };
+  const onMove = (e) => {
+    const s = st.current, el = sheet.current; if (!s || !el) return;
+    const d = e.clientY - s.y0;
+    s.y = d < 0 ? -(-d * el.offsetHeight * 0.55) / (el.offsetHeight + 0.55 * -d) : d;
+    s.h.push({ y: e.clientY, t: e.timeStamp }); if (s.h.length > 6) s.h.shift();
+    el.style.transform = "translateY(" + s.y + "px)";
+  };
+  const onUp = () => {
+    const s = st.current, el = sheet.current; st.current = null; if (!s || !el) return;
+    const a = s.h[0], b = s.h[s.h.length - 1];
+    const v = b.t > a.t ? (b.y - a.y) / (b.t - a.t) * 1000 : 0;
+    const landing = s.y + (v / 1000) * 0.99 / (1 - 0.99);
+    if (landing > el.offsetHeight * 0.35) {
+      el.style.transition = "transform 260ms cubic-bezier(.3,.7,.4,1)";
+      el.style.transform = "translateY(" + (el.offsetHeight + 40) + "px)";
+      setTimeout(onClose, 230);
+    } else {
+      el.style.transition = "transform 380ms cubic-bezier(.2,.9,.25,1)";
+      el.style.transform = "";
+    }
+  };
+  return { sheet, handle: { onPointerDown: onDown, onPointerMove: onMove, onPointerUp: onUp, onPointerCancel: onUp } };
+};
+
 /* ─── LOGO (reprend ton logo : nœuds + A vert) ───────────── */
 const Logo = ({ s = 34, light = false }) => {
   const node = light ? "#FFFFFF" : "#2A0F1C";
@@ -2543,9 +2642,11 @@ const Nav = ({ page, go, cur, setCur, cartCount, openCart, lang, setLang }) => {
   const [open, setOpen] = useState(false);
   const FR = lang === "FR";
   const nav = (p) => { setOpen(false); go(p); };
+  const [edge, setEdge] = useState(false);
+  useEffect(() => { const f = () => setEdge(window.scrollY > 4); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
   return (
     <>
-      <nav className="nav">
+      <nav className={"nav" + (edge ? " edge" : "")}>
         <div className="wrap nav-in">
           <div className="brand" onClick={() => nav("home")}>
             <Logo />
@@ -2946,9 +3047,11 @@ const ProductModal = ({ p, cur, onAdd, onOpenCart, onClose, lang }) => {
     window.addEventListener("keydown", k); document.body.style.overflow = "hidden";
     return () => { window.removeEventListener("keydown", k); document.body.style.overflow = ""; };
   }, [onClose]);
+  const drag = useSheetDrag(onClose);
   return (
     <div className="overlay" onClick={onClose}>
-      <div className="modal" onClick={e => e.stopPropagation()} role="dialog" aria-label={pn(p)}>
+      <div className="modal" ref={drag.sheet} onClick={e => e.stopPropagation()} role="dialog" aria-label={pn(p)}>
+        {CONFIG.APPLE && <div className="grab-zone" {...drag.handle} aria-hidden="true"><span className="grab" /></div>}
         <div className="modal-grid">
           <div className="modal-vial" style={{ flexDirection: "column", gap: 10 }}><button className="zoom-btn" onClick={() => setZoom(true)} aria-label={FR ? "Agrandir la photo" : "Enlarge the photo"}><ProductPhoto p={p} size={v.size} h={300} eager /><span className="zoom-hint" aria-hidden="true">⤢</span></button>{zoom && <PhotoZoom p={p} size={v.size} lang={lang} onClose={() => setZoom(false)} />}<div style={{ fontSize: 11.5, lineHeight: 1.45, color: "var(--mute)", textAlign: "center", maxWidth: 300 }}>{lang === "FR" ? "Visuel du produit. Le numéro de lot figure sur chaque flacon livré." : "Product visual. The batch number is printed on every vial shipped."}</div></div>
           <div className="modal-body">
@@ -5173,6 +5276,7 @@ export default function App() {
       <style>{CSS}</style>
       {CONFIG.THEME === "modern" && <style>{MODERN_CSS}</style>}
       {CONFIG.THEME === "modern" && CONFIG.ROSE && <style>{ROSE_CSS}</style>}
+      {CONFIG.THEME === "modern" && CONFIG.APPLE && <style>{APPLE_CSS}</style>}
       {hwOn() && <style>{HW_CSS}</style>}
       {hwOn() && <HalloweenBar lang={lang} />}
       {paidRef && (

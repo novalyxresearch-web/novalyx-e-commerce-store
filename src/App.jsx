@@ -2106,6 +2106,8 @@ const APPLE_CSS = `
 .foot h4{font-size:11.5px!important}
 .tag,.fact-k,.ticker-static,.foot-legal span{font-size:11.5px!important}
 .chip-coa,.chip-soon{font-size:11px!important}
+.pcard-top{flex-wrap:wrap;row-gap:8px}
+.chip-coa,.chip-soon{border-radius:999px;padding:4px 10px;letter-spacing:.05em;max-width:100%}
 .kitcap{font-size:11px!important}
 .pcard-lot{font-size:12px!important}
 .step-n{color:#B12E63!important}

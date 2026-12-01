@@ -2097,6 +2097,18 @@ const APPLE_CSS = `
 /* Barre d'achat mobile : même matériau que la barre du haut */
 .mbar{background:rgba(250,237,235,.94)!important;backdrop-filter:blur(20px) saturate(180%)!important;-webkit-backdrop-filter:blur(20px) saturate(180%)!important;border-top:0!important;box-shadow:inset 0 1px 0 var(--glass-edge)}
 .rv{transform:translateY(14px);transition:opacity .5s ease,transform .6s var(--ease-spring)}
+/* Qualité (checklist UI UX Pro Max) : zones tactiles de 44 px minimum, petits textes lisibles, contrastes */
+.foot-grid button,.foot-grid a{min-height:44px;display:flex;align-items:center;width:fit-content}
+.fchip,.cart-btn,.bot-fab{min-height:44px}
+.burger,.x{min-width:44px;min-height:44px}
+.link{display:inline-flex;align-items:center;min-height:44px;border-bottom:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.brand-sub{font-size:9.5px!important}
+.foot h4{font-size:11.5px!important}
+.tag,.fact-k,.ticker-static,.foot-legal span{font-size:11.5px!important}
+.chip-coa,.chip-soon{font-size:11px!important}
+.kitcap{font-size:11px!important}
+.pcard-lot{font-size:12px!important}
+.step-n{color:#B12E63!important}
 /* Accessibilité : réglages de l'iPhone respectés */
 @media (prefers-reduced-motion: reduce){.menu,.drawer,.drawer-in,.modal{animation:none}.btn:active,.qa-btn:active,.fchip:active,.cart-btn:active,.burger:active,.mi:active,.hero-prod:active,.pcard:active{transform:none}}
 @media (prefers-reduced-transparency: reduce){.nav,.mbar,.menu{background:#FAEDEB!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}

@@ -12,6 +12,18 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t" hidden>
+  <div class="gate-card">
+    <img src="img/aqualyx-lockup.png" alt="Aqualyx Lab Solutions" width="241" height="34">
+    <h2 id="gate-t">Site réservé à un usage de laboratoire</h2>
+    <p>Aqualyx vend des solutions pour la préparation de réactifs en laboratoire. Avant d'entrer, confirmez les trois points ci-dessous.</p>
+    <label class="gchk"><input type="checkbox" class="gc"><span>J'ai 18 ans ou plus.</span></label>
+    <label class="gchk"><input type="checkbox" class="gc"><span>Je suis un professionnel ou un chercheur (laboratoire, entreprise, établissement).</span></label>
+    <label class="gchk"><input type="checkbox" class="gc"><span>Ces produits serviront uniquement en laboratoire, jamais pour un usage humain ou vétérinaire.</span></label>
+    <button class="btn btn-p press" id="gate-go" type="button" disabled>Entrer sur le site</button>
+    <a class="gate-out" href="https://www.google.com/">Quitter</a>
+  </div>
+</div>
 <style>
 /* Layout: one deliberate dark world taken from the logo (deep navy + water blue).
    Translucent nav · hero with the logo · product (vial) with sheet · the five analyses · method · FAQ · footer */
@@ -105,6 +117,22 @@ button{font:inherit}
 .prod.soon{cursor:default}
 
 /* analyses */
+/* entry check (legal access, content stays in the page for search engines) */
+.gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow-y:auto;background:rgba(4,12,28,.78);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transition:opacity .28s ease}
+.gate.out{opacity:0;pointer-events:none}
+.gate-card{width:100%;max-width:440px;background:var(--card2);border:1px solid var(--line);border-radius:26px;padding:26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:gin .42s cubic-bezier(.2,.9,.25,1) both}
+@keyframes gin{from{opacity:0;transform:scale(.96) translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.gate-card img{height:30px;width:auto;display:block;margin-bottom:18px}
+.gate-card h2{font-size:1.5rem;font-weight:700;margin:0 0 8px}
+.gate-card p{margin:0 0 18px;color:var(--ink2);font-size:.9375rem;line-height:1.55}
+.gchk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;font-size:.9375rem;line-height:1.45}
+.gchk input,.consent input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--blue);cursor:pointer}
+.gate-card .btn{width:100%;margin-top:14px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.gate-out{display:block;text-align:center;margin-top:12px;color:var(--ink3);font-size:.875rem;min-height:44px;line-height:44px;text-decoration:none}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.875rem;color:var(--ink2);line-height:1.45;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.gate-card{animation:none}.gate{transition:none}}
+@media (prefers-reduced-transparency:reduce){.gate{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--card)}
 .tbl table{width:100%;border-collapse:collapse;font-size:.9375rem}
 .tbl th{text-align:left;font-weight:600;color:var(--ink2);font-size:.8125rem;padding:12px 16px;border-bottom:1px solid var(--line)}
@@ -307,6 +335,8 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
     <form class="notify" id="notify" novalidate>
       <label for="email">Être prévenu à la publication des analyses</label>
       <div class="row"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.com" aria-describedby="email-hint email-err"><button class="btn btn-p press" type="submit">Me prévenir</button></div>
+      <label class="consent"><input type="checkbox" id="consent" name="consent" value="1" aria-describedby="consent-err"><span>Je confirme avoir 18 ans ou plus et que ma demande concerne un usage en laboratoire uniquement.</span></label>
+      <span class="err" id="consent-err" role="alert" hidden>Cochez cette case pour continuer.</span>
       <span class="hint" id="email-hint">Un seul e-mail, le jour de la mise en vente. Adresse supprimée ensuite (<a href="#confidentialite" style="color:inherit">confidentialité</a>).</span>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <span class="err" id="email-err" role="alert" hidden>Cette adresse e-mail n'est pas valide.</span>
@@ -370,9 +400,11 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
   f.addEventListener("submit",function(e){e.preventDefault();if(busy)return;
     var valid=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim());
     err.hidden=valid;se.hidden=true;em.setAttribute("aria-invalid",String(!valid));
+    var cs=document.getElementById("consent"),ce=document.getElementById("consent-err");ce.hidden=cs.checked;
     if(!valid){em.focus();return;}
+    if(!cs.checked){cs.focus();return;}
     busy=true;btn.disabled=true;btn.textContent="Envoi…";
-    var body=new URLSearchParams({email:em.value.trim(),website:f.website.value,product:"bac-3ml"});
+    var body=new URLSearchParams({email:em.value.trim(),website:f.website.value,product:"bac-3ml",consent:"1"});
     fetch("notify.php",{method:"POST",body:body}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){
       if(!d||!d.ok)throw 0;ok.hidden=false;f.querySelector(".row").hidden=true;document.getElementById("email-hint").hidden=true;
     }).catch(function(){se.hidden=false;}).then(function(){busy=false;btn.disabled=false;btn.textContent="Me prévenir";});});
@@ -381,5 +413,19 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
 </script>
 <script>(function(){function o(){var id=location.hash.slice(1),d=id&&document.getElementById(id);if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView({block:"start"});}}addEventListener("hashchange",o);o();})();</script>
 
+<script>(function(){
+  var g=document.getElementById("gate"),ok=false;
+  try{ok=localStorage.getItem("aqx_gate")==="1";}catch(e){}
+  if(ok)return;
+  var main=[].filter.call(document.body.children,function(el){return el!==g&&el.tagName!=="SCRIPT";});
+  g.hidden=false;document.documentElement.style.overflow="hidden";main.forEach(function(el){el.setAttribute("inert","");});
+  var boxes=g.querySelectorAll(".gc"),go=document.getElementById("gate-go");
+  function upd(){go.disabled=![].every.call(boxes,function(b){return b.checked;});}
+  [].forEach.call(boxes,function(b){b.addEventListener("change",upd);});
+  setTimeout(function(){boxes[0].focus({preventScroll:true});},60);
+  go.addEventListener("click",function(){if(go.disabled)return;try{localStorage.setItem("aqx_gate","1");}catch(e){}
+    main.forEach(function(el){el.removeAttribute("inert");});document.documentElement.style.overflow="";
+    g.classList.add("out");setTimeout(function(){g.hidden=true;},300);});
+})();</script>
 </body>
 </html>

@@ -14,6 +14,7 @@ $email = trim((string)($_POST['email'] ?? ''));
 if (strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) out(false, 422);
 $product = preg_replace('/[^a-z0-9-]/', '', strtolower((string)($_POST['product'] ?? 'bac-3ml')));
 $product = substr($product, 0, 20);
+if (($_POST['consent'] ?? '') !== '1') out(false, 422);         // 18+ and lab-use declaration is required
 
 $dir = dirname(__DIR__) . '/aqualyx-data';                // one level above public_html
 if (!is_dir($dir) && !mkdir($dir, 0700, true)) out(false, 500);
@@ -33,8 +34,8 @@ if (is_file($file) && strpos(strtolower((string)file_get_contents($file)), ',' .
 
 $fh = fopen($file, 'ab'); if (!$fh) out(false, 500);
 flock($fh, LOCK_EX);
-if (ftell($fh) === 0 && filesize($file) === 0) fwrite($fh, "date,email,produit\n");
-fputcsv($fh, [gmdate('Y-m-d H:i'), $email, $product]);
+if (ftell($fh) === 0 && filesize($file) === 0) fwrite($fh, "date,email,produit,declaration_18_ans_usage_labo\n");
+fputcsv($fh, [gmdate('Y-m-d H:i'), $email, $product, 'oui']);
 flock($fh, LOCK_UN); fclose($fh);
 
 @mail('contact@aqualyxlab.com', 'Aqualyx : nouvelle inscription « Me prévenir »',

@@ -1071,8 +1071,8 @@ const PRODUCTS_ALL = [
     name: "KLOW",
     tag: "COMPLETE RESEARCH COMPLEX",
     category: "Signature Blends",
-    desc: "KLOW is our premium four-peptide research complex containing BPC-157 (10mg), GHK-Copper (50mg), TB-500 (10mg), and KPV (10mg) in a single lyophilized vial. The most comprehensive regenerative research blend in our catalog.",
-    desc_fr: "KLOW est notre complexe de recherche premium à quatre peptides contenant BPC-157 (10mg), GHK-Cuivre (50mg), TB-500 (10mg) et KPV (10mg) dans un seul flacon lyophilisé. Le mélange de recherche régénératif le plus complet de notre catalogue.",
+    desc: "KLOW is a four-peptide research complex containing BPC-157 (10mg), GHK-Copper (50mg), TB-500 (10mg), and KPV (10mg) in a single lyophilized vial.",
+    desc_fr: "KLOW est un complexe de recherche à quatre peptides : BPC-157 (10mg), GHK-Cuivre (50mg), TB-500 (10mg) et KPV (10mg), dans un seul flacon lyophilisé.",
     variants: [
       { size: "80mg total", price: 149.99 },
     ],
@@ -2116,6 +2116,11 @@ const APPLE_CSS = `
 @media (prefers-reduced-motion: reduce){.menu,.drawer,.drawer-in,.modal{animation:none}.btn:active,.qa-btn:active,.fchip:active,.cart-btn:active,.burger:active,.mi:active,.hero-prod:active,.pcard:active{transform:none}}
 @media (prefers-reduced-transparency: reduce){.nav,.mbar,.menu{background:#FAEDEB!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 @media (prefers-contrast: more){.nav{background:#FAEDEB;border-bottom:1px solid #2A0F1C}.pcard,.step,.fact{outline:1px solid #6A6164}}
+
+/* no-ai-look: one solid brand colour, no glows */
+.display em{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#7F2F51!important;-webkit-text-fill-color:#7F2F51!important}
+.hero::after{display:none!important}
+.hero{background:transparent!important}
 `;
 /* ─── TOUCHE « ROSE POUDRÉ » (si CONFIG.ROSE) : le bleu nuit et le vert restent les couleurs principales,
    le rose ne touche que les fonds, les étiquettes, les bordures et les ombres. ─── */
@@ -3482,7 +3487,7 @@ const Home = ({ go, cur, openProduct, lang }) => {
           <div className="hero-text">
             <div className="eyebrow" style={{ marginBottom: 22 }}>Novalyx Research — Paris</div>
             <h1 className="display">
-              {FR ? <>Des composés de recherche <em>analysés</em>, documentés, vérifiables.</> : <>Research compounds, <em>analysed</em>, documented, verifiable.</>}
+              {FR ? <>Des peptides de recherche dont vous pouvez <em>vérifier l'analyse</em> vous-même.</> : <>Research peptides whose <em>analysis</em> you can check yourself.</>}
             </h1>
             <p className="lead" style={{ marginTop: 26 }}>
               {FR ? "Peptides lyophilisés destinés aux laboratoires et aux chercheurs. Les analyses sont réalisées par un laboratoire indépendant et chaque rapport se vérifie publiquement, avec sa clé." : "Lyophilised peptides for laboratories and researchers. Analyses are performed by an independent laboratory, and every report can be verified publicly with its key."}
@@ -3927,7 +3932,7 @@ const AboutPage = ({ go, lang }) => {
       <div className="wrap">
         <div className="eyebrow" style={{ marginBottom: 14 }}>{FR ? "Méthode" : "Method"}</div>
         <h1 className="display" style={{ fontSize: "clamp(38px,6.5vw,72px)", maxWidth: 900 }}>
-          {FR ? <>La rigueur d'un laboratoire, <em>pas le bruit</em> d'une boutique.</> : <>The rigour of a laboratory, <em>not the noise</em> of a shop.</>}
+          {FR ? <>Une petite entreprise française qui publie <em>l'analyse de chaque lot</em>.</> : <>A small French company that publishes <em>the analysis of every batch</em>.</>}
         </h1>
         <div className="prose" style={{ marginTop: 44 }}>
           <p>{FR ? "Novalyx Research est une entreprise française, immatriculée à Paris. Elle fournit des peptides de recherche lyophilisés aux laboratoires, chercheurs et professionnels." : "Novalyx Research is a French company registered in Paris. It supplies lyophilised research peptides to laboratories, researchers and professionals."}</p>
@@ -5776,7 +5781,12 @@ const XL_DE = {
 "{N} is a {#}-amino acid mitochondrial-derived peptide, supplied for research into metabolic homeostasis, insulin sensitivity, and cellular stress response pathways.": "{N} ist ein mitochondrial kodiertes Peptid aus {#} Aminosäuren für die Forschung zu Stoffwechselhomöostase, Insulinsensitivität und zellulären Stressreaktionen.",
 "{N} is an {#}-amino acid peptide derived from erythropoietin, supplied for research into innate repair receptor signalling and neuroprotection.": "{N} ist ein von Erythropoetin abgeleitetes Peptid aus {#} Aminosäuren für die Forschung zur Signalübertragung über den angeborenen Reparaturrezeptor und zur Neuroprotektion.",
 "{N} is our flagship triple-peptide research blend containing {N} ({#}mg), {N} ({#}mg), and {N} ({#}mg) in a single lyophilized vial. Formulated for researchers investigating comprehensive regenerative signalling across multiple pathways simultaneously.": "{N} ist unsere Flaggschiff-Forschungsmischung aus drei Peptiden: {N} ({#}mg), {N} ({#}mg) und {N} ({#}mg) in einem einzigen lyophilisierten Fläschchen. Entwickelt für Forschende, die regenerative Signale über mehrere Wege gleichzeitig untersuchen.",
-"{N} is our premium four-peptide research complex containing {N} ({#}mg), {N} ({#}mg), {N} ({#}mg), and {N} ({#}mg) in a single lyophilized vial. The most comprehensive regenerative research blend in our catalog.": "{N} ist unser Premium-Forschungskomplex aus vier Peptiden: {N} ({#}mg), {N} ({#}mg), {N} ({#}mg) und {N} ({#}mg) in einem einzigen lyophilisierten Fläschchen. Die umfassendste regenerative Forschungsmischung unseres Katalogs.",
+"{N} is a four-peptide research complex containing {N} ({#}mg), {N} ({#}mg), {N} ({#}mg), and {N} ({#}mg) in a single lyophilized vial.": "{N} ist ein Forschungskomplex aus vier Peptiden: {N} ({#}mg), {N} ({#}mg), {N} ({#}mg) und {N} ({#}mg) in einem einzigen lyophilisierten Fläschchen.",
+"Research peptides whose": "Forschungspeptide, deren",
+"analysis": "Analyse",
+"you can check yourself.": "Sie selbst überprüfen können.",
+"A small French company that publishes": "Ein kleines französisches Unternehmen, das",
+"the analysis of every batch": "die Analyse jeder Charge veröffentlicht",
 "{N} is supplied exclusively for in-vitro laboratory research. Each vial contains a lyophilised compound. The Janoshik analysis report is published once the batch has been tested. Not a medicine, supplement, or cosmetic. Not for human or veterinary use.": "{N} wird ausschließlich für die In-vitro-Laborforschung geliefert. Jedes Fläschchen enthält eine lyophilisierte Verbindung. Der Janoshik-Analysebericht wird veröffentlicht, sobald die Charge getestet ist. Kein Arzneimittel, Nahrungsergänzungsmittel oder Kosmetikum. Nicht zur Anwendung am Menschen oder Tier.",
 "{N} is supplied exclusively for in-vitro laboratory research. Each vial contains a lyophilised peptide. The Janoshik analysis report is published once the batch has been tested. Not a medicine, supplement, or cosmetic. Not for human or veterinary use.": "{N} wird ausschließlich für die In-vitro-Laborforschung geliefert. Jedes Fläschchen enthält ein lyophilisiertes Peptid. Der Janoshik-Analysebericht wird veröffentlicht, sobald die Charge getestet ist. Kein Arzneimittel, Nahrungsergänzungsmittel oder Kosmetikum. Nicht zur Anwendung am Menschen oder Tier.",
 "{N} is supplied exclusively for in-vitro laboratory research. Each vial contains lyophilized compound. Not a medicine, supplement, or cosmetic. Not for human or veterinary use.": "{N} wird ausschließlich für die In-vitro-Laborforschung geliefert. Jedes Fläschchen enthält eine lyophilisierte Verbindung. Kein Arzneimittel, Nahrungsergänzungsmittel oder Kosmetikum. Nicht zur Anwendung am Menschen oder Tier.",
@@ -7072,7 +7082,12 @@ const XL_NL = {
 "{N} is a {#}-amino acid mitochondrial-derived peptide, supplied for research into metabolic homeostasis, insulin sensitivity, and cellular stress response pathways.": "{N} is een van mitochondriën afgeleid peptide van {#} aminozuren, geleverd voor onderzoek naar metabole homeostase, insulinegevoeligheid en routes van de cellulaire stressrespons.",
 "{N} is an {#}-amino acid peptide derived from erythropoietin, supplied for research into innate repair receptor signalling and neuroprotection.": "{N} is een peptide van {#} aminozuren afgeleid van erytropoëtine, geleverd voor onderzoek naar signalering via de aangeboren herstelreceptor en neuroprotectie.",
 "{N} is our flagship triple-peptide research blend containing {N} ({#}mg), {N} ({#}mg), and {N} ({#}mg) in a single lyophilized vial. Formulated for researchers investigating comprehensive regenerative signalling across multiple pathways simultaneously.": "{N} is ons belangrijkste onderzoeksmengsel van drie peptiden met {N} ({#}mg), {N} ({#}mg) en {N} ({#}mg) in één gelyofiliseerde flacon. Samengesteld voor onderzoekers die regeneratieve signalering via meerdere routes tegelijk bestuderen.",
-"{N} is our premium four-peptide research complex containing {N} ({#}mg), {N} ({#}mg), {N} ({#}mg), and {N} ({#}mg) in a single lyophilized vial. The most comprehensive regenerative research blend in our catalog.": "{N} is ons premium onderzoekscomplex van vier peptiden met {N} ({#}mg), {N} ({#}mg), {N} ({#}mg) en {N} ({#}mg) in één gelyofiliseerde flacon. Het meest complete regeneratieve onderzoeksmengsel van onze catalogus.",
+"{N} is a four-peptide research complex containing {N} ({#}mg), {N} ({#}mg), {N} ({#}mg), and {N} ({#}mg) in a single lyophilized vial.": "{N} is een onderzoekscomplex van vier peptiden met {N} ({#}mg), {N} ({#}mg), {N} ({#}mg) en {N} ({#}mg) in één gelyofiliseerde flacon.",
+"Research peptides whose": "Onderzoekspeptiden waarvan u de",
+"analysis": "analyse",
+"you can check yourself.": "zelf kunt controleren.",
+"A small French company that publishes": "Een klein Frans bedrijf dat",
+"the analysis of every batch": "de analyse van elke batch publiceert",
 "{N} is supplied exclusively for in-vitro laboratory research. Each vial contains a lyophilised compound. The Janoshik analysis report is published once the batch has been tested. Not a medicine, supplement, or cosmetic. Not for human or veterinary use.": "{N} wordt uitsluitend geleverd voor in-vitro laboratoriumonderzoek. Elke flacon bevat een gelyofiliseerde verbinding. Het Janoshik-analyserapport wordt gepubliceerd zodra de batch is getest. Geen geneesmiddel, supplement of cosmeticum. Niet voor gebruik bij mens of dier.",
 "{N} is supplied exclusively for in-vitro laboratory research. Each vial contains a lyophilised peptide. The Janoshik analysis report is published once the batch has been tested. Not a medicine, supplement, or cosmetic. Not for human or veterinary use.": "{N} wordt uitsluitend geleverd voor in-vitro laboratoriumonderzoek. Elke flacon bevat een gelyofiliseerd peptide. Het Janoshik-analyserapport wordt gepubliceerd zodra de batch is getest. Geen geneesmiddel, supplement of cosmeticum. Niet voor gebruik bij mens of dier.",
 "{N} is supplied exclusively for in-vitro laboratory research. Each vial contains lyophilized compound. Not a medicine, supplement, or cosmetic. Not for human or veterinary use.": "{N} wordt uitsluitend geleverd voor in-vitro laboratoriumonderzoek. Elke flacon bevat een gelyofiliseerde verbinding. Geen geneesmiddel, supplement of cosmeticum. Niet voor gebruik bij mens of dier.",

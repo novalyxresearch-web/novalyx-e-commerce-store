@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aqualyx Lab Solutions · Eau bactériostatique de laboratoire</title>
+<meta name="description" content="Eau bactériostatique 0,9 % d'alcool benzylique en kit de 10 flacons de 3 ml, pour usage en laboratoire. Chaque lot analysé par un laboratoire indépendant avant la vente.">
+<meta name="theme-color" content="#040C1C">
+<link rel="canonical" href="https://aqualyxlab.com/">
+<meta property="og:type" content="website"><meta property="og:title" content="Aqualyx Lab Solutions"><meta property="og:description" content="L'eau de laboratoire, analysée avant d'être vendue."><meta property="og:url" content="https://aqualyxlab.com/"><meta property="og:image" content="https://aqualyxlab.com/img/kit-3ml-web.jpg">
+<link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* Layout: one deliberate dark world taken from the logo (deep navy + water blue).
+   Translucent nav · hero with the logo · product (vial) with sheet · the five analyses · method · FAQ · footer */
+:root{
+  --bg:#040C1C; --bg2:#071630; --card:#0B1D3A; --card2:#0F2547; --line:rgba(150,190,255,.14);
+  --ink:#F2F7FF; --ink2:#A9BEDB; --ink3:#7F96B8;
+  --blue:#2F8CFF; --cyan:#45C8FF; --ok:#4BD6A0; --warn:#FFC857;
+  --glass:rgba(4,12,28,.66); --glassEdge:rgba(255,255,255,.08);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 48px rgba(0,0,0,.45);
+  --f:system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  --m:ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{letter-spacing:-.035em;line-height:1.04}
+h2{letter-spacing:-.026em;line-height:1.1}
+h3{letter-spacing:-.014em;line-height:1.25}
+.eyebrow{font-family:var(--m);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);font-weight:500}
+.grad{background:linear-gradient(90deg,#FFFFFF 0%,#9FD8FF 60%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+a{color:var(--cyan)}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:10px}
+.press{-webkit-tap-highlight-color:transparent;transition:transform 220ms cubic-bezier(.2,.9,.25,1),background .2s,border-color .2s}
+.press:active{transform:scale(.97);transition:transform 100ms ease-out}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 var(--glassEdge)}
+.nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;pointer-events:none;background:linear-gradient(rgba(4,12,28,.66),transparent);opacity:0;transition:opacity .25s}
+.nav.edge::after{opacity:1}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
+.brand img{height:30px;width:auto;display:block}
+.brand b{font-weight:700;letter-spacing:.18em;font-size:.9375rem}
+.brand small{display:block;font-size:.75rem;letter-spacing:.26em;color:var(--ink2);font-weight:500;margin-top:-2px}
+.links{display:flex;gap:2px}
+.links a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;font-weight:500;color:var(--ink2);text-decoration:none;padding:0 14px;border-radius:99px}
+.links a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.navr{display:flex;gap:8px}
+.icon-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:99px;border:0;background:rgba(255,255,255,.08);color:var(--ink);cursor:pointer}
+.icon-btn b{position:absolute;top:-2px;right:-2px;min-width:19px;height:19px;border-radius:10px;background:var(--blue);color:#fff;font-size:.6875rem;display:grid;place-items:center;padding:0 5px;transform:scale(0)}
+.menu-btn{display:none}
+@media(max-width:860px){.links{display:none}.menu-btn{display:grid}}
+.menu{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(100% + 8px);min-width:240px;padding:8px;border-radius:22px;background:var(--card2);box-shadow:var(--shadow);border:1px solid var(--line);display:grid;transform-origin:calc(100% - 74px) 0}
+.menu a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:500}
+.menu a:active{background:rgba(255,255,255,.06)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:48px 56px}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(60% 50% at 50% 30%,rgba(47,140,255,.28),transparent 70%),radial-gradient(40% 30% at 80% 0%,rgba(69,200,255,.16),transparent 70%);pointer-events:none}
+.hex{position:absolute;top:0;right:0;width:min(560px,62vw);height:auto;pointer-events:none;opacity:.9}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:28px;justify-items:center;text-align:center}
+.hero-logo{width:min(440px,82vw);height:auto;max-width:100%}
+.hero h1{font-size:clamp(2.1rem,6vw,3.9rem);font-weight:700;max-width:820px}
+.lead{font-size:1.0625rem;line-height:1.65;color:var(--ink2);max-width:600px;margin:0}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;border-radius:99px;padding:0 24px;font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer}
+.btn-p{background:var(--blue);color:#fff}
+.btn-s{background:rgba(255,255,255,.08);color:var(--ink)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pill{font-size:.8125rem;color:var(--ink2);border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+
+/* sections */
+.sec{padding-block:56px}
+.sechead{margin-bottom:24px;display:grid;gap:8px}
+.sechead h2{font-size:clamp(1.75rem,4vw,2.6rem);font-weight:700}
+.sechead p{margin:0;color:var(--ink2);max-width:620px}
+
+/* products */
+.products{display:grid;gap:16px}
+@media(min-width:860px){.products{grid-template-columns:1.4fr 1fr}}
+.prod{position:relative;display:grid;gap:0;border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,var(--card2),var(--card));overflow:hidden;text-align:left;color:inherit;padding:0;cursor:pointer}
+.prod{align-content:start}
+.prod .art{background:radial-gradient(70% 70% at 50% 45%,rgba(47,140,255,.25),transparent 70%);display:grid;place-items:center;min-height:240px;padding:20px}
+.prod .art svg{width:100%;max-width:260px;height:auto}
+.prod .art.photo{padding:0;min-height:0;background:#06142f}
+.prod .art.photo img{display:block;width:100%;height:auto;max-width:100%;object-fit:cover;aspect-ratio:1600/893}
+.sh-top .mini img{width:92px;height:92px;object-fit:cover;border-radius:20px;display:block}
+.prod .body{padding:22px 22px 24px;display:grid;gap:8px;align-content:start}
+.prod h3{font-size:1.375rem;font-weight:700}
+.prod .sub{color:var(--ink2);font-size:.9375rem}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:.8125rem;font-weight:600;width:max-content}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.status.soon .dot{background:var(--ink3)}
+.price{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.price small{font-size:.875rem;font-weight:500;color:var(--ink2);letter-spacing:0}
+.prod .more{color:var(--cyan);font-weight:600;font-size:.9375rem;margin-top:4px}
+.prod.soon{cursor:default}
+
+/* analyses */
+.tests{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.test{border:1px solid var(--line);border-radius:22px;padding:20px;background:var(--card)}
+.test svg{width:28px;height:28px;color:var(--cyan)}
+.test h3{font-size:1.0625rem;font-weight:600;margin:12px 0 4px}
+.test p{margin:0;color:var(--ink2);font-size:.9375rem;line-height:1.5}
+.note{margin-top:16px;color:var(--ink2);font-size:.9375rem;border-left:3px solid var(--blue);padding-left:14px;max-width:700px}
+
+/* steps */
+.steps{display:grid;gap:12px}
+@media(min-width:860px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{border-radius:22px;padding:22px;background:var(--card)}
+.step .k{font-family:var(--m);font-size:.8125rem;color:var(--cyan)}
+.step h3{font-size:1.0625rem;font-weight:600;margin:10px 0 6px}
+.step p{margin:0;color:var(--ink2);font-size:.9375rem;line-height:1.5}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:780px}
+details{border:1px solid var(--line);border-radius:18px;background:var(--card)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 20px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;transition:transform .3s cubic-bezier(.2,.9,.25,1)}
+details[open] summary svg{transform:rotate(45deg)}
+details p{margin:0;padding:0 20px 18px;color:var(--ink2)}
+
+footer{border-top:1px solid var(--line);color:var(--ink2);font-size:.875rem}
+footer .wrap{padding-block:32px calc(48px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+footer p{margin:0;max-width:720px}
+footer .legal{display:grid;gap:4px;margin-top:8px}
+footer .legal details{border-top:1px solid var(--line)}
+footer .legal summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink);font-weight:600}
+footer .legal summary::-webkit-details-marker{display:none}
+footer .legal p{margin:0 0 10px;line-height:1.55;overflow-wrap:anywhere}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 16px}
+footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height:44px}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,4,12,.6);opacity:0;z-index:50;pointer-events:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0 auto;max-width:560px;background:var(--card2);border-radius:28px 28px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5);padding:0 max(20px,env(safe-area-inset-left,0px)) 0;transform:translateY(110%);max-height:min(92vh,calc(100dvh - 24px));overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+.dz{touch-action:none;cursor:grab;padding-top:10px}
+.grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);margin:0 auto 16px}
+.sh-top{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center}
+.sh-top .mini{width:92px;height:92px;border-radius:20px;background:radial-gradient(70% 70% at 50% 45%,rgba(47,140,255,.3),var(--card));display:grid;place-items:center}
+.sh-top .mini svg{width:70px;height:auto}
+.sheet h3{font-size:1.375rem;font-weight:700}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:.875rem;margin:18px 0}
+.specs dt{color:var(--ink2)}.specs dd{margin:0;font-weight:500}
+.buy{position:sticky;bottom:0;background:var(--card2);padding:12px 0 calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+.notify{display:grid;gap:8px}
+.notify label{font-size:.875rem;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1 1 auto}
+.notify input{flex:999 1 190px;min-width:0;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 14px;font:inherit}
+.notify input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.hint{font-size:.8125rem;color:var(--ink2)}
+.err{font-size:.8125rem;color:#FF8A8A}
+.okmsg{font-size:.9375rem;color:var(--ok);font-weight:600}
+
+@media (prefers-reduced-motion:reduce){.press,.press:active{transition:none;transform:none}summary svg{transition:none}}
+@media (prefers-reduced-transparency:reduce){.nav{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-contrast:more){:root{--line:rgba(200,220,255,.5);--ink2:#D4E2F5}}
+</style>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="/" aria-label="Aqualyx Lab Solutions, accueil"><img src="img/aqualyx-lockup.png" alt="" width="241" height="34" style="height:34px;width:auto"></a>
+  <nav class="links" aria-label="Navigation principale"><a href="#produits">Produits</a><a href="#analyses">Analyses</a><a href="#methode">Méthode</a><a href="#faq">FAQ</a></nav>
+  <div class="navr">
+    <button class="icon-btn menu-btn press" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button>
+  </div>
+</div>
+<div class="menu" id="menu" hidden><a href="#produits">Produits</a><a href="#analyses">Analyses</a><a href="#methode">Méthode</a><a href="#faq">FAQ</a></div>
+</header>
+
+<main>
+<section class="hero"><img class="hex" src="img/aqualyx-hex.png" alt="" aria-hidden="true" width="581" height="390"><div class="wrap">
+  <img class="hero-logo" src="img/aqualyx-logo.png" alt="Aqualyx Lab Solutions" width="720" height="368">
+  <h1><span class="grad">L'eau de laboratoire,</span> analysée avant d'être vendue.</h1>
+  <p class="lead">Eau bactériostatique et solutions pour la préparation de réactifs en laboratoire. Chaque lot est analysé par un laboratoire indépendant, et le rapport est publié avant la mise en vente.</p>
+  <div class="ctas"><a class="btn btn-p press" href="#produits">Voir les produits</a><a class="btn btn-s press" href="#analyses">Les 5 analyses</a></div>
+  <div class="pills"><span class="pill">Kits de 10 flacons</span><span class="pill">Livraison offerte en France</span><span class="pill">Usage laboratoire uniquement</span></div>
+</div></section>
+
+<section class="sec" id="produits"><div class="wrap">
+  <div class="sechead"><div class="eyebrow">Produits</div><h2>Une gamme qui commence par l'essentiel.</h2><p>Un seul produit au lancement, contrôlé de bout en bout. D'autres solutions de laboratoire suivront.</p></div>
+  <div class="products">
+    <button class="prod main press" data-open="bac" aria-label="Eau bactériostatique 3 ml, voir le détail">
+      <span class="art photo"><img src="img/kit-3ml-web.jpg" alt="Kit de 10 flacons d'eau bactériostatique Aqualyx 3 ml" width="1600" height="893" loading="eager"></span>
+      <span class="body">
+        <span class="status"><span class="dot"></span>Lot en cours d'analyse</span>
+        <h3>Eau bactériostatique</h3>
+        <span class="sub">Eau stérile · 0,9 % d'alcool benzylique · flacons de 3 ml</span>
+        <span class="price">50 € <small>le kit de 10 · livraison offerte</small></span>
+        <span class="sub">soit 5 € le flacon</span>
+        <span class="more">Voir le détail →</span>
+      </span>
+    </button>
+    <div style="display:grid;gap:16px">
+    <div class="prod soon" aria-label="Eau bactériostatique 10 ml, bientôt">
+      <span class="art photo"><img src="img/kit-10ml-web.jpg" alt="Kit de 10 flacons d'eau bactériostatique Aqualyx 10 ml" width="1600" height="893" loading="lazy"></span>
+      <span class="body">
+        <span class="status soon"><span class="dot"></span>Bientôt</span>
+        <h3>Eau bactériostatique 10 ml</h3>
+        <span class="sub">Le grand format : 10 flacons de 10 ml, soit 100 ml.</span>
+        <span class="price">80 € <small>le kit de 10 · livraison offerte</small></span>
+        <span class="sub">soit 8 € le flacon · 0,80 € le ml</span>
+      </span>
+    </div>
+    <div class="prod soon" aria-label="Eau à l'acide acétique, bientôt">
+      <span class="art" aria-hidden="true" style="min-height:120px"><svg viewBox="0 0 220 260" style="max-width:160px;opacity:.55"><path d="M88 62h44v10q0 8 12 14q14 7 14 22v112q0 18-18 18H78q-18 0-18-18V108q0-15 14-22q12-6 12-14z" fill="none" stroke="#8FC2FF" stroke-width="2" stroke-dasharray="5 6"/><rect x="79" y="20" width="62" height="22" rx="6" fill="none" stroke="#8FC2FF" stroke-width="2" stroke-dasharray="5 6"/></svg></span>
+      <span class="body">
+        <span class="status soon"><span class="dot"></span>Bientôt</span>
+        <h3>Eau à l'acide acétique</h3>
+        <span class="sub">Solution d'eau acidifiée pour la préparation de réactifs. Même exigence : analyses publiées avant la vente.</span>
+      </span>
+    </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="analyses"><div class="wrap">
+  <div class="sechead"><div class="eyebrow">Analyses</div><h2>Cinq analyses par lot. <span class="grad">Toutes publiées.</span></h2><p>La plupart des eaux bactériostatiques sont vendues sans aucun rapport. Ici, aucun lot n'est mis en vente avant d'avoir passé ces cinq contrôles dans un laboratoire indépendant.</p></div>
+  <div class="tests">
+    <div class="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/></svg><h3>Identité</h3><p>Le conservateur est bien de l'alcool benzylique.</p></div>
+    <div class="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 20V10M12 20V4M17 20v-7"/></svg><h3>Concentration</h3><p>La teneur annoncée de 0,9 % est vérifiée.</p></div>
+    <div class="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><h3>Pureté</h3><p>Aucune contamination chimique détectable.</p></div>
+    <div class="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 10h.01M15 9h.01M12 15h.01M8 14h.01"/></svg><h3>Endotoxines</h3><p>Recherche des résidus bactériens par test LAL.</p></div>
+    <div class="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Stérilité</h3><p>Absence de micro-organismes vivants.</p></div>
+  </div>
+  <p class="note">Les rapports du premier lot seront publiés ici, avec leur numéro de lot, dès réception. Tant qu'ils ne sont pas publiés, le produit reste indisponible.</p>
+</div></section>
+
+<section class="sec" id="methode"><div class="wrap">
+  <div class="sechead"><div class="eyebrow">Méthode</div><h2>Du lot au laboratoire.</h2></div>
+  <div class="steps">
+    <div class="step"><div class="k">01</div><h3>Réception du lot</h3><p>Chaque production reçoit un numéro de lot unique, imprimé sur chaque flacon.</p></div>
+    <div class="step"><div class="k">02</div><h3>Échantillonnage</h3><p>Des flacons du lot partent au laboratoire indépendant pour les cinq analyses.</p></div>
+    <div class="step"><div class="k">03</div><h3>Publication</h3><p>Les rapports sont publiés sur le site, rattachés au numéro de lot.</p></div>
+    <div class="step"><div class="k">04</div><h3>Expédition</h3><p>Kit de 10 flacons scellés, envoi suivi, emballage neutre.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <div class="sechead"><div class="eyebrow">Questions</div><h2>Questions fréquentes</h2></div>
+  <div class="faq">
+    <details><summary>Qu'est-ce que l'eau bactériostatique ?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>De l'eau stérile contenant 0,9 % d'alcool benzylique. Ce conservateur freine la croissance bactérienne, ce qui permet d'utiliser un même flacon sur une série de manipulations en laboratoire.</p></details>
+    <details><summary>Pourquoi des flacons de 3 ml ?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Un petit volume limite le nombre d'ouvertures par flacon et réduit le gaspillage. Le kit de 10 couvre une longue série d'expériences.</p></details>
+    <details><summary>Quand le premier lot sera-t-il disponible ?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Dès que les cinq rapports d'analyse sont reçus et publiés. Laissez votre e-mail sur la fiche produit pour être prévenu.</p></details>
+    <details><summary>À qui s'adressent ces produits ?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Aux laboratoires et aux chercheurs. Les produits Aqualyx sont destinés exclusivement à un usage en laboratoire. Ils ne sont pas destinés à l'usage humain ou vétérinaire.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><b style="color:var(--ink)">Aqualyx Lab Solutions</b></p>
+  <p>Produits destinés exclusivement à un usage en laboratoire. Ni médicaments, ni dispositifs médicaux. Pas pour usage humain ou vétérinaire.</p>
+  <div class="fl"><a href="#mentions">Mentions légales</a><a href="#confidentialite">Confidentialité</a><a href="#contact">Contact</a></div>
+  <div class="legal">
+    <details id="mentions"><summary>Mentions légales</summary>
+      <p><b>Éditeur</b> : Jalloh Tchiermo, entrepreneur individuel (micro-entreprise), exerçant sous le nom commercial Aqualyx Lab Solutions. SIRET 898 509 369 00028. 44 rue Pasquier, 75008 Paris, France.</p>
+      <p><b>Directeur de la publication</b> : Jalloh Tchiermo.</p>
+      <p><b>Contact</b> : contact@aqualyxlab.com</p>
+      <p><b>Hébergeur</b> : Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Chypre. www.hostinger.com</p>
+    </details>
+    <details id="confidentialite"><summary>Confidentialité</summary>
+      <p>Le formulaire « Me prévenir » enregistre uniquement votre adresse e-mail et la date d'inscription. Elle sert à une seule chose : vous prévenir de la mise en vente du premier lot. Elle n'est ni vendue ni transmise à des tiers, et elle est supprimée après cet envoi.</p>
+      <p>Base légale : votre consentement. Vous pouvez demander l'accès à vos données ou leur suppression à tout moment en écrivant à contact@aqualyxlab.com. Vous pouvez aussi saisir la CNIL (www.cnil.fr).</p>
+      <p>Ce site n'utilise aucun cookie publicitaire ni outil de suivi.</p>
+    </details>
+    <details id="contact"><summary>Contact</summary>
+      <p>Pour toute question : <b>contact@aqualyxlab.com</b>. Réponse sous un jour ouvré.</p>
+    </details>
+  </div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title" hidden>
+  <div class="dz" id="dz"><div class="grab" aria-hidden="true"></div>
+    <div class="sh-top"><div class="mini" id="sh-mini"><img src="img/vial-3ml-web.jpg" alt="Flacon Aqualyx 3 ml" width="92" height="92"></div><div><span class="status"><span class="dot"></span>Lot en cours d'analyse</span><h3 id="sh-title">Eau bactériostatique</h3><div class="hint" style="font-size:.9375rem">Kit de 10 flacons de 3 ml · 50 € · livraison offerte</div></div></div>
+  </div>
+  <dl class="specs">
+    <dt>Composition</dt><dd>Eau stérile, alcool benzylique 0,9 %</dd>
+    <dt>Format</dt><dd>10 flacons de 3 ml, bouchon serti</dd>
+    <dt>Analyses</dt><dd>Identité, concentration, pureté, endotoxines, stérilité</dd>
+    <dt>Conservation</dt><dd>Température ambiante, à l'abri de la lumière</dd>
+    <dt>Usage</dt><dd>Laboratoire uniquement</dd>
+  </dl>
+  <div class="buy">
+    <form class="notify" id="notify" novalidate>
+      <label for="email">Être prévenu à la publication des analyses</label>
+      <div class="row"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.com" aria-describedby="email-hint email-err"><button class="btn btn-p press" type="submit">Me prévenir</button></div>
+      <span class="hint" id="email-hint">Un seul e-mail, le jour de la mise en vente. Adresse supprimée ensuite (<a href="#confidentialite" style="color:inherit">confidentialité</a>).</span>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <span class="err" id="email-err" role="alert" hidden>Cette adresse e-mail n'est pas valide.</span>
+      <span class="err" id="send-err" role="alert" hidden>L'envoi n'a pas abouti. Réessayez dans un instant.</span>
+      <span class="okmsg" id="ok" role="status" hidden>C'est noté, vous serez prévenu.</span>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  function Spring(apply){this.x=0;this.v=0;this.t=0;this.apply=apply;this.raf=0;}
+  Spring.prototype.set=function(x){cancelAnimationFrame(this.raf);this.raf=0;this.x=this.t=x;this.v=0;this.apply(x);};
+  Spring.prototype.to=function(t,o){o=o||{};var s=this,d=o.damping==null?1:o.damping,r=o.response||.4;
+    if(o.velocity!=null)s.v=o.velocity; s.t=t;
+    if(reduce.matches){s.set(t);o.done&&o.done();return;}
+    var k=Math.pow(2*Math.PI/r,2),c=4*Math.PI*d/r,last=performance.now();cancelAnimationFrame(s.raf);
+    (function step(now){var dt=Math.min(.032,(now-last)/1000);last=now;
+      for(var i=0;i<4;i++){var h=dt/4,a=-k*(s.x-s.t)-c*s.v;s.v+=a*h;s.x+=s.v*h;}
+      if(Math.abs(s.v)<12&&Math.abs(s.x-s.t)<.6){s.set(s.t);o.done&&o.done();return;}
+      s.apply(s.x);s.raf=requestAnimationFrame(step);})(last);};
+
+  var nav=document.getElementById("nav");
+  addEventListener("scroll",function(){nav.classList.toggle("edge",scrollY>4)},{passive:true});
+
+  /* menu: materializes from its button, leaves the same way */
+  var menu=document.getElementById("menu"),mb=document.getElementById("menuBtn");
+  var mS=new Spring(function(v){menu.style.transform="scale("+(.88+.12*v)+")";menu.style.opacity=String(Math.max(0,Math.min(1,v)));});
+  function menuOpen(o){mb.setAttribute("aria-expanded",o);
+    if(o){if(menu.hidden){menu.hidden=false;mS.set(0);}mS.to(1,{response:.3});}
+    else mS.to(0,{response:.25,done:function(){menu.hidden=true;}});}
+  mb.addEventListener("click",function(e){e.stopPropagation();menuOpen(mb.getAttribute("aria-expanded")!=="true");});
+  menu.addEventListener("click",function(){menuOpen(false);});
+  document.addEventListener("pointerdown",function(e){if(mb.getAttribute("aria-expanded")==="true"&&!menu.contains(e.target)&&!mb.contains(e.target))menuOpen(false);});
+
+  /* product sheet */
+  var sheet=document.getElementById("sheet"),scrim=document.getElementById("scrim"),dz=document.getElementById("dz"),H=0,last=null;
+  var y=new Spring(function(v){sheet.style.transform="translateY("+v+"px)";scrim.style.opacity=String(H?Math.max(0,Math.min(1,1-v/H)):0);});
+  function open(src){var was=sheet.hidden;last=src;sheet.hidden=false;H=sheet.offsetHeight+20;
+    document.documentElement.style.overflow="hidden";scrim.style.pointerEvents="auto";
+    if(was){sheet.scrollTop=0;y.set(H);}y.to(0,{response:.38});}
+  function close(v){scrim.style.pointerEvents="none";document.documentElement.style.overflow="";
+    y.to(H,{response:.32,velocity:v||0,done:function(){sheet.hidden=true;last&&last.focus({preventScroll:true});}});}
+  document.querySelector('[data-open="bac"]').addEventListener("click",function(){open(this);});
+  scrim.addEventListener("click",function(){close();});
+  addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(!sheet.hidden)close();if(mb.getAttribute("aria-expanded")==="true")menuOpen(false);});
+
+  /* drag the sheet down: 1:1, rubber-band upward, projection decides */
+  function rubber(o,dim){var c=.55;return (o*dim*c)/(dim+c*Math.abs(o));}
+  var g=null;
+  dz.addEventListener("pointerdown",function(e){dz.setPointerCapture(e.pointerId);cancelAnimationFrame(y.raf);y.raf=0;g={y0:e.clientY,start:y.x,h:[{y:e.clientY,t:e.timeStamp}]};});
+  dz.addEventListener("pointermove",function(e){if(!g)return;var d=g.start+(e.clientY-g.y0);g.h.push({y:e.clientY,t:e.timeStamp});if(g.h.length>6)g.h.shift();y.x=d<0?-rubber(-d,H):d;y.apply(y.x);});
+  function up(){if(!g)return;var a=g.h[0],b=g.h[g.h.length-1];g=null;var v=b.t>a.t?(b.y-a.y)/(b.t-a.t)*1000:0;
+    if(y.x+(v/1000)*.99/.01>H*.4)close(v);else y.to(0,{damping:.8,response:.35,velocity:v});}
+  dz.addEventListener("pointerup",up);dz.addEventListener("pointercancel",up);
+
+  /* notify form: inline validation next to the field */
+  var f=document.getElementById("notify"),em=document.getElementById("email"),err=document.getElementById("email-err"),ok=document.getElementById("ok");
+  var se=document.getElementById("send-err"),btn=f.querySelector('button[type="submit"]'),busy=false;
+  f.addEventListener("submit",function(e){e.preventDefault();if(busy)return;
+    var valid=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim());
+    err.hidden=valid;se.hidden=true;em.setAttribute("aria-invalid",String(!valid));
+    if(!valid){em.focus();return;}
+    busy=true;btn.disabled=true;btn.textContent="Envoi…";
+    var body=new URLSearchParams({email:em.value.trim(),website:f.website.value,product:"bac-3ml"});
+    fetch("notify.php",{method:"POST",body:body}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){
+      if(!d||!d.ok)throw 0;ok.hidden=false;f.querySelector(".row").hidden=true;document.getElementById("email-hint").hidden=true;
+    }).catch(function(){se.hidden=false;}).then(function(){busy=false;btn.disabled=false;btn.textContent="Me prévenir";});});
+  em.addEventListener("input",function(){if(!err.hidden&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())){err.hidden=true;em.removeAttribute("aria-invalid");}});
+})();
+</script>
+<script>(function(){function o(){var id=location.hash.slice(1),d=id&&document.getElementById(id);if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView({block:"start"});}}addEventListener("hashchange",o);o();})();</script>
+
+</body>
+</html>

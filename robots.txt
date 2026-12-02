@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aqualyxlab.com/sitemap.xml

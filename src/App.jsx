@@ -92,7 +92,8 @@ const CONFIG = {
   SIRET:                  "898 509 369 00028",
   VAT_STATUS:             "TVA non applicable, art. 293B du CGI",
   EMAIL:                  "contact@novalyxresearch.com",
-  ADDRESS:                "44 Rue Pasquier, 75008 Paris, France",
+  ADDRESS:                "44 Rue Pasquier, 75008 Paris, France", // legal notice only
+  CITY:                   "Paris, France",
   STRIPE_ENABLED:         true,
   SITE_URL:               "https://novalyxresearch.com/",
   // Paiement Bitcoin (BTCPay) : passe à true quand le serveur est synchronisé et testé.
@@ -2724,7 +2725,7 @@ const Footer = ({ go, lang, onCookies }) => {
               {FR ? "Composés destinés exclusivement à la recherche in-vitro en laboratoire. Ni médicaments, ni compléments alimentaires." : "Compounds supplied exclusively for in-vitro laboratory research. Not medicines or dietary supplements."}
             </p>
             <div className="mono muted" style={{ fontSize: 11.5, lineHeight: 1.9, marginTop: 18 }}>
-              <div>{CONFIG.BUSINESS_NAME} — {CONFIG.ADDRESS}</div>
+              <div>{CONFIG.BUSINESS_NAME} — {CONFIG.CITY}</div>
               <div>SIRET {CONFIG.SIRET}</div>
               <div>{CONFIG.VAT_STATUS}</div>
               <div>{CONFIG.EMAIL}</div>
@@ -4122,7 +4123,7 @@ const ContactPage = ({ lang }) => {
             </div>
           )}
           <div className="facts" style={{ maxWidth: 640 }}>
-            {[["Email", CONFIG.EMAIL], [FR ? "Réponse" : "Reply", FR ? "Sous 1 jour ouvré" : "Within 1 business day"], [FR ? "Adresse" : "Address", CONFIG.ADDRESS], ["SIRET", CONFIG.SIRET]].map(([k, v]) => (
+            {[["Email", CONFIG.EMAIL], [FR ? "Réponse" : "Reply", FR ? "Sous 1 jour ouvré" : "Within 1 business day"], [FR ? "Ville" : "City", CONFIG.CITY], ["SIRET", CONFIG.SIRET]].map(([k, v]) => (
               <div className={"fact" + (String(v).includes("@") ? " fact-wide" : "")} key={k}><div className="fact-k">{k}</div><div className="fact-v" style={{ wordBreak: "break-word" }}>{v}</div></div>
             ))}
           </div>
@@ -4854,8 +4855,8 @@ const botAnswer = (text, ctx) => {
     ? "Écrivez-nous à " + email + " : réponse sous un jour ouvré. Vous pouvez aussi utiliser la page Contact."
     : "Write to us at " + email + ": reply within one business day. You can also use the Contact page.";
   if (!p && qWho) return FR
-    ? CONFIG.BUSINESS_NAME + " est une entreprise française basée à Paris (SIRET " + CONFIG.SIRET + "), " + CONFIG.ADDRESS + ". Nous fournissons des composés de recherche lyophilisés aux laboratoires et professionnels. Contact : " + email + "."
-    : CONFIG.BUSINESS_NAME + " is a French company based in Paris (SIRET " + CONFIG.SIRET + "), " + CONFIG.ADDRESS + ". We supply lyophilised research compounds to laboratories and professionals. Contact: " + email + ".";
+    ? CONFIG.BUSINESS_NAME + " est une entreprise française basée à Paris (SIRET " + CONFIG.SIRET + "). Nous fournissons des composés de recherche lyophilisés aux laboratoires et professionnels. Contact : " + email + "."
+    : CONFIG.BUSINESS_NAME + " is a French company based in Paris (SIRET " + CONFIG.SIRET + "). We supply lyophilised research compounds to laboratories and professionals. Contact: " + email + ".";
   if (!p && qLegal) return FR
     ? "Tous les produits Novalyx sont des composés destinés exclusivement à la recherche en laboratoire (in vitro) : ni médicaments, ni compléments alimentaires, ni cosmétiques, sans usage humain ni animal. Les commandes sont réservées aux adultes et aux professionnels qualifiés. Il vous appartient de vérifier la réglementation applicable dans votre pays."
     : "All Novalyx products are compounds supplied exclusively for laboratory research (in vitro): not medicines, dietary supplements or cosmetics, with no human or animal use. Orders are reserved for adults and qualified professionals. It is your responsibility to check the regulations applicable in your country.";
@@ -5186,7 +5187,7 @@ export default function App() {
     ld.textContent = JSON.stringify({
       "@context": "https://schema.org", "@type": "Organization",
       name: CONFIG.BUSINESS_NAME, url: CONFIG.SITE_URL, email: CONFIG.EMAIL, identifier: CONFIG.SIRET,
-      address: { "@type": "PostalAddress", streetAddress: "44 Rue Pasquier", postalCode: "75008", addressLocality: "Paris", addressCountry: "FR" },
+      address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
     });
   }, [page, lang]);
 

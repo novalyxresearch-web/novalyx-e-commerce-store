@@ -5100,6 +5100,17 @@ const getSeo = (page, lang) => {
   };
   return S[page] || S.home;
 };
+/* Fiche produit : titre et description propres à chaque produit (Google les affiche dans ses résultats). */
+const productSeo = (p, lang) => {
+  const FR = lang === "FR";
+  const sizes = visVariants(p).map(v => v.size.replace(/(\d)mg/, "$1 mg")).join(" / ");
+  const name = pn(p);
+  const desc = ((FR && p.desc_fr) || p.desc || "").replace(/\s+/g, " ").trim();
+  const cut = desc.length > 150 ? desc.slice(0, 147).replace(/\s+\S*$/, "") + "…" : desc;
+  return [FR ? `${name} ${sizes}, kit de 10 flacons | Novalyx Research` : `${name} ${sizes}, kit of 10 vials | Novalyx Research`, cut];
+};
+/* Adresse propre de chaque page (canonique) : sans elle, Google prend toutes les pages pour la page d'accueil. */
+const pageUrl = (page, product) => CONFIG.SITE_URL.replace(/\/$/, "") + (product ? "/produit/" + encodeURIComponent(product.id) : (ROUTES[page] || "/"));
 const setMeta = (attr, key, val) => {
   let el = document.head.querySelector("meta[" + attr + "=\"" + key + "\"]");
   if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); document.head.appendChild(el); }
@@ -5115,7 +5126,8 @@ const FAVICON = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://w
 /* ═══════════════════════════════════════════════════════════
    ROOT
 ═══════════════════════════════════════════════════════════ */
-export default function App() {
+export default function App({ initialPath } = {}) {
+  const init = initialPath ? parsePath(initialPath) : null;   // rendu des pages pour Google (au moment du build)
   const [, setStockTick] = useState(0);
   useEffect(() => {
     fetch("/api/stock").then(r => r.ok ? r.json() : null).then(d => {
@@ -5163,17 +5175,18 @@ export default function App() {
     }
   }, [consent]);
 
-  const [page, setPage] = useState("home");
+  const [page, setPage] = useState(init ? init.page : "home");
   const [cur, setCur] = useState("EUR");
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [productFilter, setProductFilter] = useState("All");
   const [lang, setLang] = useState("FR");
-  const [product, setProduct] = useState(null);
+  const [product, setProduct] = useState(init ? init.product : null);
 
   // SEO : titre, description, aperçu de partage, favicon, adresse canonique et données structurées
   useEffect(() => {
-    const seo = getSeo(page, lang);
+    const seo = product ? productSeo(product, lang) : getSeo(page, lang);
+    const url = pageUrl(page, product);
     document.title = seo[0];
     setMeta("name", "description", seo[1]);
     setMeta("name", "robots", "index, follow");
@@ -5181,11 +5194,11 @@ export default function App() {
     setMeta("property", "og:title", seo[0]);
     setMeta("property", "og:description", seo[1]);
     setMeta("property", "og:type", "website");
-    setMeta("property", "og:url", CONFIG.SITE_URL);
+    setMeta("property", "og:url", url);
     setMeta("property", "og:site_name", CONFIG.BUSINESS_NAME);
     setMeta("property", "og:locale", lang === "FR" ? "fr_FR" : "en_GB");
     setMeta("name", "twitter:card", "summary");
-    setLink("canonical", CONFIG.SITE_URL);
+    setLink("canonical", url);
     setLink("icon", FAVICON);
     let ld = document.getElementById("ld-org");
     if (!ld) { ld = document.createElement("script"); ld.id = "ld-org"; ld.type = "application/ld+json"; document.head.appendChild(ld); }
@@ -5194,7 +5207,7 @@ export default function App() {
       name: CONFIG.BUSINESS_NAME, url: CONFIG.SITE_URL, email: CONFIG.EMAIL, identifier: CONFIG.SIRET,
       address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
     });
-  }, [page, lang]);
+  }, [page, lang, product]);
 
   useEffect(() => {
     try {
@@ -7152,3 +7165,6 @@ const XL_NL = {
 "Halloween: −15% with code HALLOWEEN15, until 31 October": "Halloween: −15% met de code HALLOWEEN15, tot 31 oktober",
 "Our \"Scientific watch\" section (in the site menu) gathers, every Monday, the latest research news on the compounds in our catalogue, taken from independent sources: PubMed, ClinicalTrials.gov, the European clinical trials register and the major medical journals. Nothing is published in weeks without news. This is scientific information, not advice on use.": "Onze rubriek „Onderzoeksmonitor” (in het menu van de site) bundelt elke maandag het laatste onderzoeksnieuws over de verbindingen in onze catalogus, uit onafhankelijke bronnen: PubMed, ClinicalTrials.gov, het Europese register voor klinische studies en de grote medische tijdschriften. In weken zonder nieuws wordt niets gepubliceerd. Het gaat om wetenschappelijke informatie, niet om gebruiksadvies.",
 };
+
+/* Pour le build (pages lues par Google) */
+export { getSeo, productSeo, pageUrl, parsePath, PRODUCTS, ROUTES, CONFIG, COAS, photoFor };

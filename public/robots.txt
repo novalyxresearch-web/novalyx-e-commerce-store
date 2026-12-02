@@ -16,3 +16,5 @@ Allow: /
 Disallow: /cart
 Disallow: /checkout
 Disallow: /panier
+
+Sitemap: https://novalyxresearch.com/sitemap.xml

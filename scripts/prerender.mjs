@@ -1,0 +1,66 @@
+/* Après « vite build » : écrit une page HTML par adresse (accueil, catalogue, chaque produit…)
+   avec son titre, sa description, son adresse canonique et son contenu, + sitemap.xml.
+   Le site reste le même pour les visiteurs : React reprend la main dès le chargement. */
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const DIST = path.resolve("dist");
+const ssr = await import(pathToFileURL(path.resolve("dist-ssr/entry-server.js")).href);
+const { render, getSeo, productSeo, pageUrl, parsePath, PRODUCTS, ROUTES, CONFIG, COAS, photoFor } = ssr;
+const imgFor = (p) => { const f = photoFor(p.id, p.variants[0].size); return f && fs.existsSync(path.join(DIST, f)) ? SITE + f : SITE + "/og-image.jpg"; };
+const tpl = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const SITE = CONFIG.SITE_URL.replace(/\/$/, "");
+const NOINDEX = new Set([]);   // pages à ne pas proposer à Google (aucune pour l'instant)
+
+const routes = [...Object.values(ROUTES), ...PRODUCTS.map((p) => "/produit/" + encodeURIComponent(p.id))];
+
+const productLd = (p) => {
+  const prices = p.variants.map((v) => v.price);
+  const coa = COAS[p.id];
+  return {
+    "@context": "https://schema.org", "@type": "Product",
+    name: p.name, sku: p.id, brand: { "@type": "Brand", name: "Novalyx Research" },
+    description: productSeo(p, "FR")[1],
+    image: imgFor(p),
+    url: SITE + "/produit/" + encodeURIComponent(p.id),
+    offers: { "@type": "AggregateOffer", priceCurrency: "EUR", lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length },
+    ...(coa ? { additionalProperty: [{ "@type": "PropertyValue", name: "Pureté HPLC (Janoshik)", value: coa.purity + " %" }] } : {}),
+  };
+};
+
+let n = 0;
+for (const route of routes) {
+  const { page, product } = parsePath(route);
+  const [title, desc] = product ? productSeo(product, "FR") : getSeo(page, "FR");
+  const url = pageUrl(page, product);
+  let html = render(route);
+  let head = tpl
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(desc)}"`)
+    .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${url}"`)
+    .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${url}"`)
+    .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${esc(title)}"`)
+    .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(desc)}"`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*"/, `$1${esc(title)}"`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${esc(desc)}"`);
+  if (product) head = head.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"/g, `$1${imgFor(product)}"`).replace(/\s*<meta property="og:image:(?:width|height|alt)"[^>]*>/g, "");
+  if (product) head = head.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(productLd(product)).replace(/</g, "\\u003c")}</script>\n  </head>`);
+  if (NOINDEX.has(route)) head = head.replace("</head>", `  <meta name="robots" content="noindex" />\n  </head>`);
+  const out = head.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+  const file = route === "/" ? path.join(DIST, "index.html") : path.join(DIST, decodeURIComponent(route).replace(/^\//, "") + ".html");
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, out);
+  n++;
+}
+
+const today = new Date().toISOString().slice(0, 10);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${routes.filter((r) => !NOINDEX.has(r)).map((r) => `  <url><loc>${SITE}${r === "/" ? "/" : r}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+</urlset>
+`;
+fs.writeFileSync(path.join(DIST, "sitemap.xml"), sitemap);
+fs.rmSync(path.resolve("dist-ssr"), { recursive: true, force: true });
+console.log(`prerender : ${n} pages + sitemap.xml`);

@@ -13,154 +13,150 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0E1B2C; --bg2:#13233A; --card:#172941; --line:rgba(214,226,245,.12);
-  --ink:#F4F6F9; --ink2:#B6C1D1; --ink3:#8795AA;
-  --coral:#FF5B4A; --coral2:#FF7A6C; --ok:#5FD3A6;
-  --f:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  color-scheme:dark;
+  --g:#00875F; --gH:#006F4E; --gd:#0B3B2E; --gl:#EEF7F3; --gl2:#F5F8F7; --line:#E3ECE8; --line2:#CFE0D9;
+  --ink:#0B2A22; --ink2:#3E5650; --ink3:#5E716B; --sun:#FFE14D; --coral:#FF5B4A; --bg:#FFFFFF;
+  --f:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color-scheme:light;
 }
-*{box-sizing:border-box}
-[hidden]{display:none!important}
+*{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
-img,svg{max-width:100%}
-a{color:inherit}
-h1,h2,h3{margin:0;text-wrap:balance}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
-.press{transition:transform .12s ease,background-color .2s ease,opacity .2s ease}
-.press:active{transform:scale(.97)}
-:focus-visible{outline:2px solid var(--coral2);outline-offset:3px;border-radius:10px}
-
-/* nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(14,27,44,.72);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);transition:box-shadow .25s ease}
-.nav.edge{box-shadow:0 1px 0 var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-.brand{display:flex;align-items:center;min-height:44px;text-decoration:none}
-.brand .wm{height:38px;width:auto;display:block}
-.links{display:none;gap:4px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;text-decoration:none;color:var(--ink2);font-weight:500;font-size:.9375rem}
-.links a:hover{color:var(--ink)}
-@media(min-width:760px){.links{display:flex}}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:99px;border:0;font:inherit;font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer}
-.btn-c{background:var(--coral);color:#fff}
-.btn-c:hover{background:#ff6a5a}
-.btn-g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(244,246,249,.28)}
-.btn-sm{min-height:44px;padding:0 18px;font-size:.9375rem}
-
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}a{color:inherit}h1,h2,h3{margin:0;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:#fff}
+.press{transition:transform .12s ease,background-color .2s ease,box-shadow .2s ease}.press:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--gd);outline-offset:3px;border-radius:10px}
+.strip{background:var(--g);color:#fff;font-size:.875rem;font-weight:600;text-align:center;padding:8px 16px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(255,255,255,.86);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
+.brand{display:flex;align-items:center;min-height:44px;text-decoration:none}.brand .wm{height:34px;width:auto}
+.links{display:none;gap:2px}.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;color:var(--ink2);font-weight:600;font-size:.9375rem}
+.links a:hover{background:var(--gl);color:var(--ink)}@media(min-width:820px){.links{display:flex}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer}
+.btn-g{background:var(--g);color:#fff}.btn-g:hover{background:var(--gH)}
+.btn-o{background:#fff;color:var(--g);box-shadow:inset 0 0 0 1.5px var(--g)}.btn-o:hover{background:var(--gl)}
+.btn-sm{min-height:44px;padding:0 16px;font-size:.9375rem}
+/* search */
+.tools{padding-block:16px 4px}
+.search{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line2);border-radius:14px;padding:0 14px;min-height:52px;background:#fff}
+.search:focus-within{border-color:var(--g);box-shadow:0 0 0 3px rgba(0,135,95,.14)}
+.search svg{flex:none;width:20px;height:20px;color:var(--ink3)}
+.search input{flex:1;min-width:0;border:0;outline:0;font:inherit;color:var(--ink);background:transparent;height:48px}
+.cats{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:0;background:var(--gl);color:var(--gd);border-radius:99px;min-height:40px;padding:0 15px;font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}
+.cats button[aria-pressed="true"]{background:var(--gd);color:#fff}
 /* hero */
-.hero{padding-block:56px 64px}
-.hero h1{font-size:clamp(2.25rem,6.4vw,4.4rem);line-height:1.03;letter-spacing:-.03em;font-weight:700;max-width:860px}
-.hero h1 em{font-style:normal;color:var(--coral)}
-.lead{margin:22px 0 0;max-width:600px;font-size:1.125rem;line-height:1.6;color:var(--ink2)}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink2);font-size:.9375rem}
-.facts b{color:var(--ink);font-weight:600}
-
-/* products list */
-.sec{padding-block:56px}
-.sec h2{font-size:clamp(1.75rem,4vw,2.6rem);letter-spacing:-.02em;line-height:1.1;font-weight:700}
-.sec .intro{margin:12px 0 28px;color:var(--ink2);max-width:620px}
-.list{border-top:1px solid var(--line)}
-.item{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
-.item h3{font-size:1.125rem;font-weight:600;letter-spacing:-.01em}
-.item p{margin:4px 0 0;color:var(--ink2);font-size:.9375rem;line-height:1.5;max-width:560px}
-.st{font-size:.8125rem;font-weight:600;border-radius:99px;padding:4px 11px;white-space:nowrap;margin-top:2px}
-.st.now{color:var(--coral2);box-shadow:inset 0 0 0 1px rgba(255,91,74,.45)}
-.st.later{color:var(--ink3);box-shadow:inset 0 0 0 1px var(--line)}
-.kit{margin-top:28px;display:grid;gap:20px;background:var(--card);border-radius:24px;padding:26px 22px}
-@media(min-width:760px){.kit{grid-template-columns:1.1fr 1fr;padding:34px}}
-.kit h3{font-size:1.5rem;letter-spacing:-.015em}
-.kit p{margin:8px 0 0;color:var(--ink2)}
-.kit dl{margin:0;display:grid;gap:0}
-.kit dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.9375rem}
-.kit dl div:last-child{border-bottom:0}
-.kit dt{color:var(--ink3)}.kit dd{margin:0;text-align:right}
-
-/* statement */
-.state{padding-block:64px;border-block:1px solid var(--line)}
-.state p{margin:0;font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.2;letter-spacing:-.02em;font-weight:600;max-width:900px}
-.state p span{color:var(--ink3)}
-
+.hero{margin-top:14px;background:var(--gl);border-radius:22px;padding:28px 22px;display:grid;gap:22px;align-items:center}
+@media(min-width:820px){.hero{grid-template-columns:1.2fr .8fr;padding:48px}}
+.eyebrow{display:inline-block;background:var(--sun);color:var(--gd);font-weight:700;font-size:.8125rem;letter-spacing:.04em;padding:5px 10px;border-radius:8px}
+.hero h1{margin-top:14px;font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.06;letter-spacing:-.03em;font-weight:700}
+.hero p{margin:14px 0 22px;color:var(--ink2);max-width:520px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.heroart{display:none}
+@media(min-width:820px){.heroart{display:flex;justify-content:center}}
+.heroart .pk{width:220px;height:170px}
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.trust div{border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;font-size:.8125rem;color:var(--ink2);line-height:1.35}
+.trust b{display:block;color:var(--ink);font-size:1rem;margin-bottom:2px}
+@media(min-width:820px){.trust div{font-size:.9375rem;padding:16px}}
+/* products */
+.sec{padding-block:44px}
+.sec h2{font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.02em;line-height:1.15}
+.sec .intro{margin:8px 0 20px;color:var(--ink2);max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:820px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.p{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.img{height:136px;background:var(--gl2);display:flex;align-items:center;justify-content:center;position:relative}
+.badge{position:absolute;top:10px;left:10px;background:#fff;color:var(--g);font-size:.75rem;font-weight:700;border-radius:7px;padding:3px 8px;border:1px solid var(--line2)}
+.badge.now{background:var(--g);color:#fff;border-color:var(--g)}
+.pk{width:96px;height:76px}
+.info{padding:12px 12px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.info h3{font-size:.9688rem;line-height:1.3;font-weight:700}
+.info span{font-size:.8125rem;color:var(--ink3)}
+.price{margin-top:auto;padding-top:8px;font-size:.875rem;font-weight:700;color:var(--g)}
+.empty{grid-column:1/-1;color:var(--ink2);padding:16px 0}
+/* kit */
+.kit{background:var(--gd);color:#fff;border-radius:22px;padding:28px 22px;display:grid;gap:22px}
+@media(min-width:820px){.kit{grid-template-columns:1.1fr 1fr;padding:44px;align-items:center}}
+.kit h2{font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.02em}
+.kit p{margin:10px 0 0;color:#C6DBD3}
+.kit dl{margin:0;background:rgba(255,255,255,.07);border-radius:16px;padding:4px 18px}
+.kit dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.9375rem}
+.kit dl div:last-child{border:0}.kit dt{color:#A9C4BA}.kit dd{margin:0;text-align:right;font-weight:600}
+/* ce */
+.ce{display:grid;gap:14px;border:1px solid var(--line);border-radius:22px;padding:26px 22px}
+@media(min-width:820px){.ce{grid-template-columns:auto 1fr;align-items:center;padding:34px 40px}}
+.ce .mark{font-size:2.6rem;font-weight:700;letter-spacing:-.02em;color:var(--g);line-height:1}
+.ce p{margin:0;color:var(--ink2)}.ce p b{color:var(--ink)}
 /* faq */
-.faq{max-width:760px}
+.faq{max-width:800px}
 details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font-weight:600;font-size:1.0625rem}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;font-weight:700;font-size:1.0313rem}
 summary::-webkit-details-marker{display:none}
-summary .pl{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);transition:transform .25s ease}
+summary .pl{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gl);color:var(--gd);font-weight:700;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 details[open] summary .pl{transform:rotate(45deg)}
-details p{margin:0 0 18px;color:var(--ink2);max-width:680px}
-
+details p{margin:0 0 18px;color:var(--ink2);max-width:720px}
 /* notify */
-.notify-sec{padding-block:64px}
-.box{background:var(--card);border-radius:28px;padding:28px 22px;max-width:640px}
-@media(min-width:760px){.box{padding:40px}}
-.box h2{font-size:clamp(1.6rem,3.6vw,2.2rem)}
-.box p{color:var(--ink2);margin:10px 0 22px}
-form label.l{display:block;font-weight:600;font-size:.9375rem;margin-bottom:8px}
+.box{background:var(--gl);border-radius:22px;padding:28px 22px;max-width:760px}
+@media(min-width:820px){.box{padding:40px}}
+.box h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+.box p{color:var(--ink2);margin:8px 0 20px}
+form label.l{display:block;font-weight:700;font-size:.9375rem;margin-bottom:8px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
-.row input{flex:1 1 220px;min-width:0;min-height:50px;border-radius:14px;border:1px solid rgba(244,246,249,.2);background:var(--bg2);color:var(--ink);font:inherit;padding:0 16px}
-.row input:focus{border-color:var(--coral2);outline:none}
+.row input{flex:1 1 220px;min-width:0;min-height:52px;border-radius:12px;border:1.5px solid var(--line2);background:#fff;color:var(--ink);font:inherit;padding:0 16px}
+.row input:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px rgba(0,135,95,.14)}
 .row .btn{flex:0 0 auto}
-.hint{display:block;margin-top:10px;font-size:.875rem;color:var(--ink3)}
-.err{display:block;margin-top:8px;font-size:.875rem;color:#FF9A8F}
-.ok{display:block;font-weight:600;color:var(--ok)}
-
-/* footer */
-footer{padding-block:40px 56px;border-top:1px solid var(--line);color:var(--ink3);font-size:.9375rem}
+.hint{display:block;margin-top:10px;font-size:.875rem;color:var(--ink2)}
+.err{display:block;margin-top:8px;font-size:.9rem;color:#A8261A;font-weight:600}
+.ok{display:block;font-weight:700;color:var(--g)}
+footer{margin-top:24px;padding-block:36px 56px;border-top:1px solid var(--line);background:var(--gl2);color:var(--ink2);font-size:.9375rem}
 footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
-footer .wm{height:32px;width:auto}
-footer .legal{margin-top:20px;max-width:760px}
-footer summary{font-size:.9375rem;min-height:48px;color:var(--ink)}
-footer details p{font-size:.875rem;overflow-wrap:anywhere}
-
+footer .wm{height:30px;width:auto}footer .legal{margin-top:16px;max-width:800px}
+footer summary{font-size:.9375rem;min-height:48px;color:var(--ink)}footer details p{font-size:.875rem;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media(prefers-reduced-transparency:reduce){.nav{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.nav{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>
 </head>
 <body>
+<div class="strip">Boutique en préparation · Produits marqués CE · Basée à Paris</div>
 <header class="nav" id="nav"><div class="wrap">
   <a class="brand" href="#top" aria-label="Glykéa, accueil"><svg class="wm" role="img" aria-label="Glykéa" viewBox="-120 -1062 2991.0 1502">
-<g fill="#FFFFFF" transform="scale(1,-1)"><path transform="translate(0.0,0)" d="M272 -212Q201.5 -212 148.25 -194.75Q95 -177.5 65.75 -144.25Q36.5 -111 36.5 -63.5Q36.5 -31 53.25 -2.25Q70 26.5 103.0 50.5Q136 74.5 186 93L236.5 31Q191 15 171.5 -6.25Q152 -27.5 152 -55Q152 -76 166.75 -91.0Q181.5 -106 208.5 -113.75Q235.5 -121.5 272 -121.5Q308 -121.5 332.0 -113.0Q356 -104.5 368.25 -89.0Q380.5 -73.5 380.5 -53Q380.5 -25.5 360.75 -10.25Q341 5 283.5 9Q231.5 13 192.25 20.5Q153 28 124.0 38.25Q95 48.5 74.75 61.25Q54.5 74 41.5 87V110L147 218L221.5 189L118 73L150 129Q159.5 125 170.25 120.75Q181 116.5 198.0 112.25Q215 108 241.5 104.0Q268 100 308.5 96.5Q374.5 91 416.5 73.25Q458.5 55.5 478.25 25.0Q498 -5.5 498 -50Q498 -89 473.75 -126.25Q449.5 -163.5 399.5 -187.75Q349.5 -212 272 -212ZM272.5 148Q209.5 148 164.25 172.25Q119 196.5 94.75 237.25Q70.5 278 70.5 328Q70.5 378 94.75 418.5Q119 459 164.25 483.5Q209.5 508 272.5 508Q335.5 508 380.75 483.5Q426 459 450.0 418.5Q474 378 474 328Q474 278 450.0 237.25Q426 196.5 380.75 172.25Q335.5 148 272.5 148ZM272 241Q313.5 241 339.0 262.75Q364.5 284.5 364.5 327.5Q364.5 371 339.0 392.5Q313.5 414 272.5 414Q231 414 205.25 392.5Q179.5 371 179.5 327.5Q179.5 284.5 205.25 262.75Q231 241 272 241ZM353.5 409.5 331 496H538.5V427Z"/><path transform="translate(520.0,0)" d="M45 0V700H172.5V0Z"/><path transform="translate(693.0,0)" d="M122 -200 235.5 56H207.5L5 496H143.5L290 165.5H294L428 496H563.5L257 -200Z"/><path transform="translate(1217.0,0)" d="M373.5 0 153.5 273 348.5 496H500L252.5 220.5L252 320.5L532.5 0ZM45 0V700H172.5V0Z"/><path transform="translate(1710.0,0)" d="M282 -12Q206.5 -12 148.5 20.25Q90.5 52.5 57.75 110.25Q25 168 25 244Q25 322 57.25 381.25Q89.5 440.5 147.5 474.25Q205.5 508 282.5 508Q356.5 508 412.25 475.75Q468 443.5 499.25 388.75Q530.5 334 530.5 265Q530.5 255 530.25 242.75Q530 230.5 528.5 217H116.5V297H401.5Q398.5 348 365.25 377.75Q332 407.5 282.5 407.5Q246.5 407.5 216.25 391.5Q186 375.5 168.25 343.0Q150.5 310.5 150.5 260.5V231.5Q150.5 188 167.5 156.75Q184.5 125.5 214.5 108.75Q244.5 92 281 92Q320 92 346.5 109.5Q373 127 386.5 156H516Q502 108.5 469.25 70.5Q436.5 32.5 389.0 10.25Q341.5 -12 282 -12Z"/><path transform="translate(2216.0,0)" d="M202.5 -12Q143.5 -12 105.0 8.25Q66.5 28.5 48.25 62.75Q30 97 30 138Q30 184.5 54.0 219.25Q78 254 126.0 273.5Q174 293 246 293H372Q372 332 361.0 357.25Q350 382.5 327.5 394.75Q305 407 271 407Q231 407 202.0 388.5Q173 370 166.5 331H42Q47.5 385.5 77.75 425.0Q108 464.5 158.0 486.25Q208 508 271.5 508Q343 508 394.25 484.0Q445.5 460 472.5 414.75Q499.5 369.5 499.5 305V0H394L380.5 78.5H376.5Q361.5 55.5 342.75 38.5Q324 21.5 302.25 10.5Q280.5 -0.5 255.25 -6.25Q230 -12 202.5 -12ZM243 87.5Q272 87.5 294.0 97.5Q316 107.5 331.5 125.0Q347 142.5 356.0 165.25Q365 188 367.5 213H260Q226.5 213 205.25 204.75Q184 196.5 174.25 182.0Q164.5 167.5 164.5 148.5Q164.5 129 174.25 115.25Q184 101.5 201.75 94.5Q219.5 87.5 243 87.5Z"/></g>
-<path fill="#FF5B4A" d="M13 0C13 0 0 15 0 23a13 13 0 0 0 26 0C26 15 13 0 13 0z" transform="translate(1953.1,-849.4) rotate(24 96.2 133.2) scale(7.4000)"/>
+<g fill="#00875F" transform="scale(1,-1)"><path transform="translate(0.0,0)" d="M272 -212Q201.5 -212 148.25 -194.75Q95 -177.5 65.75 -144.25Q36.5 -111 36.5 -63.5Q36.5 -31 53.25 -2.25Q70 26.5 103.0 50.5Q136 74.5 186 93L236.5 31Q191 15 171.5 -6.25Q152 -27.5 152 -55Q152 -76 166.75 -91.0Q181.5 -106 208.5 -113.75Q235.5 -121.5 272 -121.5Q308 -121.5 332.0 -113.0Q356 -104.5 368.25 -89.0Q380.5 -73.5 380.5 -53Q380.5 -25.5 360.75 -10.25Q341 5 283.5 9Q231.5 13 192.25 20.5Q153 28 124.0 38.25Q95 48.5 74.75 61.25Q54.5 74 41.5 87V110L147 218L221.5 189L118 73L150 129Q159.5 125 170.25 120.75Q181 116.5 198.0 112.25Q215 108 241.5 104.0Q268 100 308.5 96.5Q374.5 91 416.5 73.25Q458.5 55.5 478.25 25.0Q498 -5.5 498 -50Q498 -89 473.75 -126.25Q449.5 -163.5 399.5 -187.75Q349.5 -212 272 -212ZM272.5 148Q209.5 148 164.25 172.25Q119 196.5 94.75 237.25Q70.5 278 70.5 328Q70.5 378 94.75 418.5Q119 459 164.25 483.5Q209.5 508 272.5 508Q335.5 508 380.75 483.5Q426 459 450.0 418.5Q474 378 474 328Q474 278 450.0 237.25Q426 196.5 380.75 172.25Q335.5 148 272.5 148ZM272 241Q313.5 241 339.0 262.75Q364.5 284.5 364.5 327.5Q364.5 371 339.0 392.5Q313.5 414 272.5 414Q231 414 205.25 392.5Q179.5 371 179.5 327.5Q179.5 284.5 205.25 262.75Q231 241 272 241ZM353.5 409.5 331 496H538.5V427Z"/><path transform="translate(520.0,0)" d="M45 0V700H172.5V0Z"/><path transform="translate(693.0,0)" d="M122 -200 235.5 56H207.5L5 496H143.5L290 165.5H294L428 496H563.5L257 -200Z"/><path transform="translate(1217.0,0)" d="M373.5 0 153.5 273 348.5 496H500L252.5 220.5L252 320.5L532.5 0ZM45 0V700H172.5V0Z"/><path transform="translate(1710.0,0)" d="M282 -12Q206.5 -12 148.5 20.25Q90.5 52.5 57.75 110.25Q25 168 25 244Q25 322 57.25 381.25Q89.5 440.5 147.5 474.25Q205.5 508 282.5 508Q356.5 508 412.25 475.75Q468 443.5 499.25 388.75Q530.5 334 530.5 265Q530.5 255 530.25 242.75Q530 230.5 528.5 217H116.5V297H401.5Q398.5 348 365.25 377.75Q332 407.5 282.5 407.5Q246.5 407.5 216.25 391.5Q186 375.5 168.25 343.0Q150.5 310.5 150.5 260.5V231.5Q150.5 188 167.5 156.75Q184.5 125.5 214.5 108.75Q244.5 92 281 92Q320 92 346.5 109.5Q373 127 386.5 156H516Q502 108.5 469.25 70.5Q436.5 32.5 389.0 10.25Q341.5 -12 282 -12Z"/><path transform="translate(2216.0,0)" d="M202.5 -12Q143.5 -12 105.0 8.25Q66.5 28.5 48.25 62.75Q30 97 30 138Q30 184.5 54.0 219.25Q78 254 126.0 273.5Q174 293 246 293H372Q372 332 361.0 357.25Q350 382.5 327.5 394.75Q305 407 271 407Q231 407 202.0 388.5Q173 370 166.5 331H42Q47.5 385.5 77.75 425.0Q108 464.5 158.0 486.25Q208 508 271.5 508Q343 508 394.25 484.0Q445.5 460 472.5 414.75Q499.5 369.5 499.5 305V0H394L380.5 78.5H376.5Q361.5 55.5 342.75 38.5Q324 21.5 302.25 10.5Q280.5 -0.5 255.25 -6.25Q230 -12 202.5 -12ZM243 87.5Q272 87.5 294.0 97.5Q316 107.5 331.5 125.0Q347 142.5 356.0 165.25Q365 188 367.5 213H260Q226.5 213 205.25 204.75Q184 196.5 174.25 182.0Q164.5 167.5 164.5 148.5Q164.5 129 174.25 115.25Q184 101.5 201.75 94.5Q219.5 87.5 243 87.5Z"/></g>
+<path fill="#E10600" d="M13 0C13 0 0 15 0 23a13 13 0 0 0 26 0C26 15 13 0 13 0z" transform="translate(1953.1,-849.4) rotate(24 96.2 133.2) scale(7.4000)"/>
 </svg></a>
-  <nav class="links" aria-label="Navigation principale"><a href="#produits">Produits</a><a href="#questions">Questions</a></nav>
-  <a class="btn btn-c btn-sm press" href="#prevenir">Me prévenir</a>
+  <nav class="links" aria-label="Navigation principale"><a href="#produits">Produits</a><a href="#kit">Le kit</a><a href="#questions">Questions</a></nav>
+  <a class="btn btn-o btn-sm press" href="#prevenir">Me prévenir</a>
 </div></header>
-
 <main id="top">
-<section class="hero"><div class="wrap">
-  <h1>Le matériel du quotidien, quand on vit avec <em>le diabète</em>.</h1>
-  <p class="lead">Seringues à insuline, patchs pour capteurs, lingettes, pochettes pour stylos. Les petites choses qu'on rachète chaque mois, réunies au même endroit et livrées chez vous.</p>
-  <div class="ctas"><a class="btn btn-c press" href="#prevenir">Être prévenu de l'ouverture</a><a class="btn btn-g press" href="#produits">Voir les produits</a></div>
-  <div class="facts"><span><b>Marquage CE</b> sur chaque produit</span><span><b>Sans ordonnance</b></span><span><b>Paris</b>, France</span></div>
-</div></section>
-
+<div class="wrap tools">
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr" hidden>Rechercher</span><input id="q" type="search" placeholder="Rechercher : seringues, lingettes, patchs…" aria-label="Rechercher un produit" autocomplete="off"></label>
+  <div class="cats" role="group" aria-label="Catégories"><button type="button" data-c="all" aria-pressed="true">Tout</button><button type="button" data-c="seringues" aria-pressed="false">Seringues</button><button type="button" data-c="desinfection" aria-pressed="false">Désinfection</button><button type="button" data-c="capteurs" aria-pressed="false">Capteurs</button><button type="button" data-c="transport" aria-pressed="false">Transport</button></div>
+  <section class="hero">
+    <div><span class="eyebrow">OUVERTURE BIENTÔT</span>
+    <h1>Votre matériel diabète, livré chez vous.</h1>
+    <p>Seringues à insuline, lingettes, patchs pour capteurs. Les petites choses qu'on rachète chaque mois, réunies au même endroit. Produits marqués CE.</p>
+    <div class="ctas"><a class="btn btn-g press" href="#prevenir">Être prévenu de l'ouverture</a><a class="btn btn-o press" href="#produits">Voir les produits</a></div></div>
+    <div class="heroart"><svg class="pk" viewBox="0 0 120 92" aria-hidden="true"><rect x="6" y="14" width="96" height="70" rx="6" fill="#fff" stroke="#CFE0D9" stroke-width="2"/><path d="M6 20a6 6 0 0 1 6-6h84a6 6 0 0 1 6 6v6H6z" fill="#EEF7F3"/><path d="M102 22l12-8v62l-12 8z" fill="#E3ECE8"/><text x="14" y="50" font-family="DM Sans,system-ui" font-size="11" font-weight="700" fill="#0B3B2E">Glykéa</text><text x="14" y="63" font-family="DM Sans,system-ui" font-size="8.5" fill="#5E716B">100 seringues · 1 ml</text><rect x="14" y="70" width="40" height="5" rx="2.5" fill="#00875F"/><circle cx="92" cy="36" r="3.4" fill="#E10600"/></svg></div>
+  </section>
+  <div class="trust"><div><b>CE</b>sur chaque produit</div><div><b>Sans</b>ordonnance</div><div><b>Paris</b>service client</div></div>
+</div>
 <section class="sec" id="produits"><div class="wrap">
-  <h2>Ce qu'on vendra à l'ouverture, et ensuite</h2>
-  <p class="intro">On commence avec une seule chose, bien faite : les seringues à insuline, par boîte de 100. Le reste arrivera ensuite. Les prix seront affichés le jour de l'ouverture.</p>
-  <div class="list">
-    <div class="item"><div><h3>Seringues à insuline 1 ml, U-100</h3><p>Aiguille fixe, stériles, à usage unique. Boîte de 100.</p></div><span class="st now">À l'ouverture</span></div>
-    <div class="item"><div><h3>Lingettes imprégnées d'alcool</h3><p>Sachets individuels, pour désinfecter la peau avant l'injection. Boîte de 100.</p></div><span class="st later">Ensuite</span></div>
-    <div class="item"><div><h3>Patchs de maintien pour capteur de glucose</h3><p>Pour FreeStyle Libre et Dexcom. Le capteur tient pendant la douche, le sport et la nuit. Un patch par capteur, livré au rythme de vos changements.</p></div><span class="st later">Début 2027</span></div>
-    <div class="item"><div><h3>Pochette isotherme pour stylos injecteurs</h3><p>Pour garder vos stylos et flacons au frais en déplacement : insuline, Wegovy, Mounjaro.</p></div><span class="st later">Ensuite</span></div>
-  </div>
-  <div class="kit">
-    <div><h3>Bientôt : le kit Glykéa</h3><p>Une boîte blanche, simple : 100 seringues et 100 lingettes, rangées par sachets de 10. De quoi tenir plusieurs semaines sans y penser.</p></div>
-    <dl>
-      <div><dt>Seringues</dt><dd>100 × 1 ml, U-100</dd></div>
-      <div><dt>Lingettes</dt><dd>100, en bandes de 5</dd></div>
-      <div><dt>Marquage</dt><dd>CE, numéro sur la fiche produit</dd></div>
-      <div><dt>Disponibilité</dt><dd>Plus tard</dd></div>
-    </dl>
+  <h2>Nos produits</h2>
+  <p class="intro">On commence avec les seringues à insuline, par boîte de 100. Le reste arrive ensuite. Les prix seront affichés le jour de l'ouverture.</p>
+  <div class="grid" id="grid">
+    <article class="p" data-cat="seringues" data-q="seringues à insuline 1 ml, u-100 boîte de 100 · aiguille fixe"><div class="img"><span class="badge now">À l'ouverture</span><svg class="pk" viewBox="0 0 120 92" aria-hidden="true"><rect x="6" y="14" width="96" height="70" rx="6" fill="#fff" stroke="#CFE0D9" stroke-width="2"/><path d="M6 20a6 6 0 0 1 6-6h84a6 6 0 0 1 6 6v6H6z" fill="#EEF7F3"/><path d="M102 22l12-8v62l-12 8z" fill="#E3ECE8"/><text x="14" y="50" font-family="DM Sans,system-ui" font-size="11" font-weight="700" fill="#0B3B2E">Seringues</text><text x="14" y="63" font-family="DM Sans,system-ui" font-size="8.5" fill="#5E716B">1 ml · U-100</text><rect x="14" y="70" width="40" height="5" rx="2.5" fill="#00875F"/><circle cx="92" cy="36" r="3.4" fill="#E10600"/></svg></div><div class="info"><h3>Seringues à insuline 1 ml, U-100</h3><span>Boîte de 100 · aiguille fixe</span><div class="price">Prix à l'ouverture</div></div></article>
+    <article class="p" data-cat="desinfection" data-q="lingettes imprégnées d'alcool boîte de 100 sachets"><div class="img"><span class="badge ">Bientôt</span><svg class="pk" viewBox="0 0 120 92" aria-hidden="true"><rect x="6" y="14" width="96" height="70" rx="6" fill="#fff" stroke="#CFE0D9" stroke-width="2"/><path d="M6 20a6 6 0 0 1 6-6h84a6 6 0 0 1 6 6v6H6z" fill="#EEF7F3"/><path d="M102 22l12-8v62l-12 8z" fill="#E3ECE8"/><text x="14" y="50" font-family="DM Sans,system-ui" font-size="11" font-weight="700" fill="#0B3B2E">Lingettes</text><text x="14" y="63" font-family="DM Sans,system-ui" font-size="8.5" fill="#5E716B">alcool 70 %</text><rect x="14" y="70" width="40" height="5" rx="2.5" fill="#00875F"/><circle cx="92" cy="36" r="3.4" fill="#E10600"/></svg></div><div class="info"><h3>Lingettes imprégnées d'alcool</h3><span>Boîte de 100 sachets</span><div class="price">Prix à l'ouverture</div></div></article>
+    <article class="p" data-cat="capteurs" data-q="patchs de maintien pour capteur freestyle libre et dexcom"><div class="img"><span class="badge ">Début 2027</span><svg class="pk" viewBox="0 0 120 92" aria-hidden="true"><rect x="6" y="14" width="96" height="70" rx="6" fill="#fff" stroke="#CFE0D9" stroke-width="2"/><path d="M6 20a6 6 0 0 1 6-6h84a6 6 0 0 1 6 6v6H6z" fill="#EEF7F3"/><path d="M102 22l12-8v62l-12 8z" fill="#E3ECE8"/><text x="14" y="50" font-family="DM Sans,system-ui" font-size="11" font-weight="700" fill="#0B3B2E">Patchs</text><text x="14" y="63" font-family="DM Sans,system-ui" font-size="8.5" fill="#5E716B">capteur</text><rect x="14" y="70" width="40" height="5" rx="2.5" fill="#00875F"/><circle cx="92" cy="36" r="3.4" fill="#E10600"/></svg></div><div class="info"><h3>Patchs de maintien pour capteur</h3><span>FreeStyle Libre et Dexcom</span><div class="price">Prix à l'ouverture</div></div></article>
+    <article class="p" data-cat="transport" data-q="pochette isotherme pour stylos insuline, wegovy, mounjaro"><div class="img"><span class="badge ">Bientôt</span><svg class="pk" viewBox="0 0 120 92" aria-hidden="true"><rect x="6" y="14" width="96" height="70" rx="6" fill="#fff" stroke="#CFE0D9" stroke-width="2"/><path d="M6 20a6 6 0 0 1 6-6h84a6 6 0 0 1 6 6v6H6z" fill="#EEF7F3"/><path d="M102 22l12-8v62l-12 8z" fill="#E3ECE8"/><text x="14" y="50" font-family="DM Sans,system-ui" font-size="11" font-weight="700" fill="#0B3B2E">Isotherme</text><text x="14" y="63" font-family="DM Sans,system-ui" font-size="8.5" fill="#5E716B">stylos</text><rect x="14" y="70" width="40" height="5" rx="2.5" fill="#00875F"/><circle cx="92" cy="36" r="3.4" fill="#E10600"/></svg></div><div class="info"><h3>Pochette isotherme pour stylos</h3><span>Insuline, Wegovy, Mounjaro</span><div class="price">Prix à l'ouverture</div></div></article>
+    <p class="empty" id="empty" hidden>Aucun produit ne correspond. Essayez « seringues » ou « lingettes ».</p>
   </div>
 </div></section>
-
-<section class="state"><div class="wrap">
-  <p>Chaque produit Glykéa porte le marquage CE. <span>Le numéro du certificat sera écrit sur sa fiche, pour que vous puissiez le vérifier.</span></p>
+<section class="wrap" id="kit"><div class="kit">
+  <div><h2>Bientôt : le kit Glykéa</h2><p>Une boîte blanche, simple : 100 seringues et 100 lingettes, rangées par sachets de 10. De quoi tenir plusieurs semaines sans y penser.</p></div>
+  <dl><div><dt>Seringues</dt><dd>100 × 1 ml, U-100</dd></div><div><dt>Lingettes</dt><dd>100, en bandes de 5</dd></div><div><dt>Marquage</dt><dd>CE, numéro sur la fiche produit</dd></div><div><dt>Disponibilité</dt><dd>Plus tard</dd></div></dl>
 </div></section>
-
-<section class="sec" id="questions"><div class="wrap"><div class="faq">
+<section class="sec"><div class="wrap"><div class="ce"><div class="mark">CE</div><p><b>Chaque produit Glykéa porte le marquage CE.</b> Le numéro du certificat sera écrit sur sa fiche, pour que vous puissiez le vérifier vous-même.</p></div></div></section>
+<section class="sec" id="questions" style="padding-top:0"><div class="wrap"><div class="faq">
   <h2>Vos questions</h2>
   <div style="margin-top:20px">
     <details><summary>Quand la boutique ouvre-t-elle ?<span class="pl" aria-hidden="true">+</span></summary><p>Dès que le premier stock est arrivé et vérifié. Laissez votre e-mail plus bas : vous recevrez un seul message, le jour de l'ouverture.</p></details>
@@ -169,30 +165,27 @@ footer details p{font-size:.875rem;overflow-wrap:anywhere}
     <details><summary>Que faire des seringues usagées ?<span class="pl" aria-hidden="true">+</span></summary><p>Ne les jetez jamais à la poubelle. Demandez un collecteur DASTRI en pharmacie : il est gratuit. Une fois plein, rapportez-le fermé dans un point de collecte DASTRI.</p></details>
     <details><summary>Qui est derrière Glykéa ?<span class="pl" aria-hidden="true">+</span></summary><p>Une petite entreprise basée à Paris. Le nom vient du grec <i>glukus</i>, « sucré », la racine du mot glycémie.</p></details>
   </div>
-</div></div></section>
 
-<section class="notify-sec" id="prevenir"><div class="wrap">
-  <div class="box">
-    <h2>Être prévenu de l'ouverture</h2>
-    <p>Un e-mail, le jour où la boutique ouvre. Rien d'autre.</p>
-    <form id="notify" novalidate>
+</div></div></section>
+<section class="sec" id="prevenir" style="padding-top:0"><div class="wrap"><div class="box">
+  <h2>Être prévenu de l'ouverture</h2>
+  <p>Un e-mail, le jour où la boutique ouvre. Rien d'autre.</p>
+  <form id="notify" novalidate>
       <label class="l" for="email">Votre adresse e-mail</label>
-      <div class="row"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr" aria-describedby="email-hint email-err"><button class="btn btn-c press" type="submit">Me prévenir</button></div>
+      <div class="row"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr" aria-describedby="email-hint email-err"><button class="btn btn-g press" type="submit">Me prévenir</button></div>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <span class="hint" id="email-hint">Votre adresse sert uniquement à ce message, puis elle est supprimée (<a href="#confidentialite">confidentialité</a>).</span>
       <span class="err" id="email-err" role="alert" hidden>Cette adresse e-mail n'est pas valide.</span>
       <span class="err" id="send-err" role="alert" hidden>L'envoi n'a pas abouti. Réessayez dans un instant.</span>
       <span class="ok" id="ok" role="status" hidden>C'est noté. On vous écrit le jour de l'ouverture.</span>
     </form>
-  </div>
-</div></section>
+</div></div></section>
 </main>
-
 <footer><div class="wrap">
   <div class="top"><svg class="wm" aria-hidden="true" viewBox="-120 -1062 2991.0 1502">
-<g fill="#FFFFFF" transform="scale(1,-1)"><path transform="translate(0.0,0)" d="M272 -212Q201.5 -212 148.25 -194.75Q95 -177.5 65.75 -144.25Q36.5 -111 36.5 -63.5Q36.5 -31 53.25 -2.25Q70 26.5 103.0 50.5Q136 74.5 186 93L236.5 31Q191 15 171.5 -6.25Q152 -27.5 152 -55Q152 -76 166.75 -91.0Q181.5 -106 208.5 -113.75Q235.5 -121.5 272 -121.5Q308 -121.5 332.0 -113.0Q356 -104.5 368.25 -89.0Q380.5 -73.5 380.5 -53Q380.5 -25.5 360.75 -10.25Q341 5 283.5 9Q231.5 13 192.25 20.5Q153 28 124.0 38.25Q95 48.5 74.75 61.25Q54.5 74 41.5 87V110L147 218L221.5 189L118 73L150 129Q159.5 125 170.25 120.75Q181 116.5 198.0 112.25Q215 108 241.5 104.0Q268 100 308.5 96.5Q374.5 91 416.5 73.25Q458.5 55.5 478.25 25.0Q498 -5.5 498 -50Q498 -89 473.75 -126.25Q449.5 -163.5 399.5 -187.75Q349.5 -212 272 -212ZM272.5 148Q209.5 148 164.25 172.25Q119 196.5 94.75 237.25Q70.5 278 70.5 328Q70.5 378 94.75 418.5Q119 459 164.25 483.5Q209.5 508 272.5 508Q335.5 508 380.75 483.5Q426 459 450.0 418.5Q474 378 474 328Q474 278 450.0 237.25Q426 196.5 380.75 172.25Q335.5 148 272.5 148ZM272 241Q313.5 241 339.0 262.75Q364.5 284.5 364.5 327.5Q364.5 371 339.0 392.5Q313.5 414 272.5 414Q231 414 205.25 392.5Q179.5 371 179.5 327.5Q179.5 284.5 205.25 262.75Q231 241 272 241ZM353.5 409.5 331 496H538.5V427Z"/><path transform="translate(520.0,0)" d="M45 0V700H172.5V0Z"/><path transform="translate(693.0,0)" d="M122 -200 235.5 56H207.5L5 496H143.5L290 165.5H294L428 496H563.5L257 -200Z"/><path transform="translate(1217.0,0)" d="M373.5 0 153.5 273 348.5 496H500L252.5 220.5L252 320.5L532.5 0ZM45 0V700H172.5V0Z"/><path transform="translate(1710.0,0)" d="M282 -12Q206.5 -12 148.5 20.25Q90.5 52.5 57.75 110.25Q25 168 25 244Q25 322 57.25 381.25Q89.5 440.5 147.5 474.25Q205.5 508 282.5 508Q356.5 508 412.25 475.75Q468 443.5 499.25 388.75Q530.5 334 530.5 265Q530.5 255 530.25 242.75Q530 230.5 528.5 217H116.5V297H401.5Q398.5 348 365.25 377.75Q332 407.5 282.5 407.5Q246.5 407.5 216.25 391.5Q186 375.5 168.25 343.0Q150.5 310.5 150.5 260.5V231.5Q150.5 188 167.5 156.75Q184.5 125.5 214.5 108.75Q244.5 92 281 92Q320 92 346.5 109.5Q373 127 386.5 156H516Q502 108.5 469.25 70.5Q436.5 32.5 389.0 10.25Q341.5 -12 282 -12Z"/><path transform="translate(2216.0,0)" d="M202.5 -12Q143.5 -12 105.0 8.25Q66.5 28.5 48.25 62.75Q30 97 30 138Q30 184.5 54.0 219.25Q78 254 126.0 273.5Q174 293 246 293H372Q372 332 361.0 357.25Q350 382.5 327.5 394.75Q305 407 271 407Q231 407 202.0 388.5Q173 370 166.5 331H42Q47.5 385.5 77.75 425.0Q108 464.5 158.0 486.25Q208 508 271.5 508Q343 508 394.25 484.0Q445.5 460 472.5 414.75Q499.5 369.5 499.5 305V0H394L380.5 78.5H376.5Q361.5 55.5 342.75 38.5Q324 21.5 302.25 10.5Q280.5 -0.5 255.25 -6.25Q230 -12 202.5 -12ZM243 87.5Q272 87.5 294.0 97.5Q316 107.5 331.5 125.0Q347 142.5 356.0 165.25Q365 188 367.5 213H260Q226.5 213 205.25 204.75Q184 196.5 174.25 182.0Q164.5 167.5 164.5 148.5Q164.5 129 174.25 115.25Q184 101.5 201.75 94.5Q219.5 87.5 243 87.5Z"/></g>
-<path fill="#FF5B4A" d="M13 0C13 0 0 15 0 23a13 13 0 0 0 26 0C26 15 13 0 13 0z" transform="translate(1953.1,-849.4) rotate(24 96.2 133.2) scale(7.4000)"/>
-</svg><span>Soins du quotidien · Paris</span></div>
+<g fill="#00875F" transform="scale(1,-1)"><path transform="translate(0.0,0)" d="M272 -212Q201.5 -212 148.25 -194.75Q95 -177.5 65.75 -144.25Q36.5 -111 36.5 -63.5Q36.5 -31 53.25 -2.25Q70 26.5 103.0 50.5Q136 74.5 186 93L236.5 31Q191 15 171.5 -6.25Q152 -27.5 152 -55Q152 -76 166.75 -91.0Q181.5 -106 208.5 -113.75Q235.5 -121.5 272 -121.5Q308 -121.5 332.0 -113.0Q356 -104.5 368.25 -89.0Q380.5 -73.5 380.5 -53Q380.5 -25.5 360.75 -10.25Q341 5 283.5 9Q231.5 13 192.25 20.5Q153 28 124.0 38.25Q95 48.5 74.75 61.25Q54.5 74 41.5 87V110L147 218L221.5 189L118 73L150 129Q159.5 125 170.25 120.75Q181 116.5 198.0 112.25Q215 108 241.5 104.0Q268 100 308.5 96.5Q374.5 91 416.5 73.25Q458.5 55.5 478.25 25.0Q498 -5.5 498 -50Q498 -89 473.75 -126.25Q449.5 -163.5 399.5 -187.75Q349.5 -212 272 -212ZM272.5 148Q209.5 148 164.25 172.25Q119 196.5 94.75 237.25Q70.5 278 70.5 328Q70.5 378 94.75 418.5Q119 459 164.25 483.5Q209.5 508 272.5 508Q335.5 508 380.75 483.5Q426 459 450.0 418.5Q474 378 474 328Q474 278 450.0 237.25Q426 196.5 380.75 172.25Q335.5 148 272.5 148ZM272 241Q313.5 241 339.0 262.75Q364.5 284.5 364.5 327.5Q364.5 371 339.0 392.5Q313.5 414 272.5 414Q231 414 205.25 392.5Q179.5 371 179.5 327.5Q179.5 284.5 205.25 262.75Q231 241 272 241ZM353.5 409.5 331 496H538.5V427Z"/><path transform="translate(520.0,0)" d="M45 0V700H172.5V0Z"/><path transform="translate(693.0,0)" d="M122 -200 235.5 56H207.5L5 496H143.5L290 165.5H294L428 496H563.5L257 -200Z"/><path transform="translate(1217.0,0)" d="M373.5 0 153.5 273 348.5 496H500L252.5 220.5L252 320.5L532.5 0ZM45 0V700H172.5V0Z"/><path transform="translate(1710.0,0)" d="M282 -12Q206.5 -12 148.5 20.25Q90.5 52.5 57.75 110.25Q25 168 25 244Q25 322 57.25 381.25Q89.5 440.5 147.5 474.25Q205.5 508 282.5 508Q356.5 508 412.25 475.75Q468 443.5 499.25 388.75Q530.5 334 530.5 265Q530.5 255 530.25 242.75Q530 230.5 528.5 217H116.5V297H401.5Q398.5 348 365.25 377.75Q332 407.5 282.5 407.5Q246.5 407.5 216.25 391.5Q186 375.5 168.25 343.0Q150.5 310.5 150.5 260.5V231.5Q150.5 188 167.5 156.75Q184.5 125.5 214.5 108.75Q244.5 92 281 92Q320 92 346.5 109.5Q373 127 386.5 156H516Q502 108.5 469.25 70.5Q436.5 32.5 389.0 10.25Q341.5 -12 282 -12Z"/><path transform="translate(2216.0,0)" d="M202.5 -12Q143.5 -12 105.0 8.25Q66.5 28.5 48.25 62.75Q30 97 30 138Q30 184.5 54.0 219.25Q78 254 126.0 273.5Q174 293 246 293H372Q372 332 361.0 357.25Q350 382.5 327.5 394.75Q305 407 271 407Q231 407 202.0 388.5Q173 370 166.5 331H42Q47.5 385.5 77.75 425.0Q108 464.5 158.0 486.25Q208 508 271.5 508Q343 508 394.25 484.0Q445.5 460 472.5 414.75Q499.5 369.5 499.5 305V0H394L380.5 78.5H376.5Q361.5 55.5 342.75 38.5Q324 21.5 302.25 10.5Q280.5 -0.5 255.25 -6.25Q230 -12 202.5 -12ZM243 87.5Q272 87.5 294.0 97.5Q316 107.5 331.5 125.0Q347 142.5 356.0 165.25Q365 188 367.5 213H260Q226.5 213 205.25 204.75Q184 196.5 174.25 182.0Q164.5 167.5 164.5 148.5Q164.5 129 174.25 115.25Q184 101.5 201.75 94.5Q219.5 87.5 243 87.5Z"/></g>
+<path fill="#E10600" d="M13 0C13 0 0 15 0 23a13 13 0 0 0 26 0C26 15 13 0 13 0z" transform="translate(1953.1,-849.4) rotate(24 96.2 133.2) scale(7.4000)"/>
+</svg><span>Matériel du quotidien · Paris</span></div>
   <div class="legal">
     <details id="mentions"><summary>Mentions légales<span class="pl" aria-hidden="true">+</span></summary>
       <p><b>Éditeur</b> : Jalloh Tchiermo, entrepreneur individuel (micro-entreprise), exerçant sous le nom commercial Glykéa. SIRET 898 509 369 00028. 44 rue Pasquier, 75008 Paris, France.</p>
@@ -206,7 +199,16 @@ footer details p{font-size:.875rem;overflow-wrap:anywhere}
     <details id="contact"><summary>Contact<span class="pl" aria-hidden="true">+</span></summary><p>contact@glykea.com</p></details>
   </div>
 </div></footer>
-
+<script>
+(function(){
+  var q=document.getElementById("q"),cards=[].slice.call(document.querySelectorAll("#grid .p")),btns=[].slice.call(document.querySelectorAll(".cats button")),empty=document.getElementById("empty"),cat="all";
+  function norm(t){return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
+  function apply(){var v=norm(q.value.trim()),n=0;cards.forEach(function(c){var ok=(cat==="all"||c.dataset.cat===cat)&&(!v||norm(c.dataset.q).indexOf(v)>-1);c.hidden=!ok;if(ok)n++;});empty.hidden=n>0;}
+  q.addEventListener("input",function(){apply();});
+  q.addEventListener("keydown",function(e){if(e.key==="Enter"){document.getElementById("produits").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}});
+  btns.forEach(function(b){b.addEventListener("click",function(){cat=b.dataset.c;btns.forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});apply();});});
+})();
+</script>
 <script>
 (function(){
   var nav=document.getElementById("nav");

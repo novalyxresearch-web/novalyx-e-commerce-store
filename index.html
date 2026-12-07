@@ -51,9 +51,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero h1{margin-top:14px;font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.06;letter-spacing:-.03em;font-weight:700}
 .hero p{margin:14px 0 22px;color:var(--ink2);max-width:520px}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
-.heroart{display:none}
-@media(min-width:820px){.heroart{display:flex;justify-content:center}}
-.heroart .pk{width:220px;height:170px}
+.heroart{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--gl2)}
+.heroart img{width:100%;height:100%;object-fit:cover;display:block}
+.heroart figcaption{position:absolute;right:8px;bottom:8px;font-size:.6875rem;background:rgba(255,255,255,.85);color:var(--ink2);padding:2px 7px;border-radius:6px}
+@media(min-width:820px){.heroart{aspect-ratio:4/5}}
 /* trust */
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .trust div{border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;font-size:.8125rem;color:var(--ink2);line-height:1.35}
@@ -66,7 +67,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:820px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
 .p{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
-.img{height:136px;background:var(--gl2);display:flex;align-items:center;justify-content:center;position:relative}
+.img{aspect-ratio:4/3;background:var(--gl2);position:relative;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{z-index:1}
 .badge{position:absolute;top:10px;left:10px;background:#fff;color:var(--g);font-size:.75rem;font-weight:700;border-radius:7px;padding:3px 8px;border:1px solid var(--line2)}
 .badge.now{background:var(--g);color:#fff;border-color:var(--g)}
 .pk{width:96px;height:76px}
@@ -78,6 +81,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* kit */
 .kit{background:var(--gd);color:#fff;border-radius:22px;padding:28px 22px;display:grid;gap:22px}
 @media(min-width:820px){.kit{grid-template-columns:1.1fr 1fr;padding:44px;align-items:center}}
+.kitpic{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10}
+.kitpic img{width:100%;height:100%;object-fit:cover;display:block}
+.kitpic figcaption{position:absolute;left:8px;bottom:8px;font-size:.6875rem;background:rgba(255,255,255,.88);color:#3E4F49;padding:2px 7px;border-radius:6px}
+@media(min-width:820px){.kit{grid-template-columns:1fr 1fr 1fr}.kitpic{aspect-ratio:1/1}}
 .kit h2{font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.02em}
 .kit p{margin:10px 0 0;color:#C6DBD3}
 .kit dl{margin:0;background:rgba(255,255,255,.07);border-radius:16px;padding:4px 18px}
@@ -136,7 +143,7 @@ footer summary{font-size:.9375rem;min-height:48px;color:var(--ink)}footer detail
     <h1>Votre matériel diabète, livré chez vous.</h1>
     <p>Seringues à insuline, lingettes, patchs pour capteurs. Les petites choses qu'on rachète chaque mois, réunies au même endroit. Produits marqués CE.</p>
     <div class="ctas"><a class="btn btn-g press" href="#prevenir">Être prévenu de l'ouverture</a><a class="btn btn-o press" href="#produits">Voir les produits</a></div></div>
-    <div class="heroart"><svg class="pk" viewBox="0 0 120 92" aria-hidden="true"><rect x="6" y="14" width="96" height="70" rx="6" fill="#fff" stroke="#CFE0D9" stroke-width="2"/><path d="M6 20a6 6 0 0 1 6-6h84a6 6 0 0 1 6 6v6H6z" fill="#EEF7F3"/><path d="M102 22l12-8v62l-12 8z" fill="#E3ECE8"/><text x="14" y="50" font-family="DM Sans,system-ui" font-size="11" font-weight="700" fill="#0B3B2E">Glykéa</text><text x="14" y="63" font-family="DM Sans,system-ui" font-size="8.5" fill="#5E716B">100 seringues · 1 ml</text><rect x="14" y="70" width="40" height="5" rx="2.5" fill="#00875F"/><circle cx="92" cy="36" r="3.4" fill="#E10600"/></svg></div>
+    <figure class="heroart"><img src="img/syr.webp" alt="Seringues à insuline 1 ml sur une pierre claire" width="1200" height="675" fetchpriority="high"><figcaption>Image d'illustration</figcaption></figure>
   </section>
   <div class="trust"><div><b>CE</b>sur chaque produit</div><div><b>Sans</b>ordonnance</div><div><b>Paris</b>service client</div></div>
 </div>
@@ -144,14 +151,15 @@ footer summary{font-size:.9375rem;min-height:48px;color:var(--ink)}footer detail
   <h2>Nos produits</h2>
   <p class="intro">On commence avec les seringues à insuline, par boîte de 100. Le reste arrive ensuite. Les prix seront affichés le jour de l'ouverture.</p>
   <div class="grid" id="grid">
-    <article class="p" data-cat="seringues" data-q="seringues à insuline 1 ml, u-100 boîte de 100 · aiguille fixe"><div class="img"><span class="badge now">À l'ouverture</span><svg class="pk" viewBox="0 0 120 92" aria-hidden="true"><rect x="6" y="14" width="96" height="70" rx="6" fill="#fff" stroke="#CFE0D9" stroke-width="2"/><path d="M6 20a6 6 0 0 1 6-6h84a6 6 0 0 1 6 6v6H6z" fill="#EEF7F3"/><path d="M102 22l12-8v62l-12 8z" fill="#E3ECE8"/><text x="14" y="50" font-family="DM Sans,system-ui" font-size="11" font-weight="700" fill="#0B3B2E">Seringues</text><text x="14" y="63" font-family="DM Sans,system-ui" font-size="8.5" fill="#5E716B">1 ml · U-100</text><rect x="14" y="70" width="40" height="5" rx="2.5" fill="#00875F"/><circle cx="92" cy="36" r="3.4" fill="#E10600"/></svg></div><div class="info"><h3>Seringues à insuline 1 ml, U-100</h3><span>Boîte de 100 · aiguille fixe</span><div class="price">Prix à l'ouverture</div></div></article>
-    <article class="p" data-cat="desinfection" data-q="lingettes imprégnées d'alcool boîte de 100 sachets"><div class="img"><span class="badge ">Bientôt</span><svg class="pk" viewBox="0 0 120 92" aria-hidden="true"><rect x="6" y="14" width="96" height="70" rx="6" fill="#fff" stroke="#CFE0D9" stroke-width="2"/><path d="M6 20a6 6 0 0 1 6-6h84a6 6 0 0 1 6 6v6H6z" fill="#EEF7F3"/><path d="M102 22l12-8v62l-12 8z" fill="#E3ECE8"/><text x="14" y="50" font-family="DM Sans,system-ui" font-size="11" font-weight="700" fill="#0B3B2E">Lingettes</text><text x="14" y="63" font-family="DM Sans,system-ui" font-size="8.5" fill="#5E716B">alcool 70 %</text><rect x="14" y="70" width="40" height="5" rx="2.5" fill="#00875F"/><circle cx="92" cy="36" r="3.4" fill="#E10600"/></svg></div><div class="info"><h3>Lingettes imprégnées d'alcool</h3><span>Boîte de 100 sachets</span><div class="price">Prix à l'ouverture</div></div></article>
-    <article class="p" data-cat="capteurs" data-q="patchs de maintien pour capteur freestyle libre et dexcom"><div class="img"><span class="badge ">Début 2027</span><svg class="pk" viewBox="0 0 120 92" aria-hidden="true"><rect x="6" y="14" width="96" height="70" rx="6" fill="#fff" stroke="#CFE0D9" stroke-width="2"/><path d="M6 20a6 6 0 0 1 6-6h84a6 6 0 0 1 6 6v6H6z" fill="#EEF7F3"/><path d="M102 22l12-8v62l-12 8z" fill="#E3ECE8"/><text x="14" y="50" font-family="DM Sans,system-ui" font-size="11" font-weight="700" fill="#0B3B2E">Patchs</text><text x="14" y="63" font-family="DM Sans,system-ui" font-size="8.5" fill="#5E716B">capteur</text><rect x="14" y="70" width="40" height="5" rx="2.5" fill="#00875F"/><circle cx="92" cy="36" r="3.4" fill="#E10600"/></svg></div><div class="info"><h3>Patchs de maintien pour capteur</h3><span>FreeStyle Libre et Dexcom</span><div class="price">Prix à l'ouverture</div></div></article>
-    <article class="p" data-cat="transport" data-q="pochette isotherme pour stylos insuline, wegovy, mounjaro"><div class="img"><span class="badge ">Bientôt</span><svg class="pk" viewBox="0 0 120 92" aria-hidden="true"><rect x="6" y="14" width="96" height="70" rx="6" fill="#fff" stroke="#CFE0D9" stroke-width="2"/><path d="M6 20a6 6 0 0 1 6-6h84a6 6 0 0 1 6 6v6H6z" fill="#EEF7F3"/><path d="M102 22l12-8v62l-12 8z" fill="#E3ECE8"/><text x="14" y="50" font-family="DM Sans,system-ui" font-size="11" font-weight="700" fill="#0B3B2E">Isotherme</text><text x="14" y="63" font-family="DM Sans,system-ui" font-size="8.5" fill="#5E716B">stylos</text><rect x="14" y="70" width="40" height="5" rx="2.5" fill="#00875F"/><circle cx="92" cy="36" r="3.4" fill="#E10600"/></svg></div><div class="info"><h3>Pochette isotherme pour stylos</h3><span>Insuline, Wegovy, Mounjaro</span><div class="price">Prix à l'ouverture</div></div></article>
+    <article class="p" data-cat="seringues" data-q="seringues à insuline 1 ml, u-100 boîte de 100 · aiguille fixe"><div class="img"><span class="badge now">À l'ouverture</span><img src="img/syr.webp" alt="Seringues à insuline 1 ml sur une pierre claire" width="900" height="506" loading="lazy" decoding="async"></div><div class="info"><h3>Seringues à insuline 1 ml, U-100</h3><span>Boîte de 100 · aiguille fixe</span><div class="price">Prix à l'ouverture</div></div></article>
+    <article class="p" data-cat="desinfection" data-q="lingettes imprégnées d'alcool boîte de 100 sachets"><div class="img"><span class="badge ">Bientôt</span><img src="img/wipe.webp" alt="Lingettes alcoolisées en sachets individuels" width="900" height="506" loading="lazy" decoding="async"></div><div class="info"><h3>Lingettes imprégnées d'alcool</h3><span>Boîte de 100 sachets</span><div class="price">Prix à l'ouverture</div></div></article>
+    <article class="p" data-cat="capteurs" data-q="patchs de maintien pour capteur freestyle libre et dexcom"><div class="img"><span class="badge ">Début 2027</span><img src="img/patch.webp" alt="Patch de maintien posé sur un capteur, à l'arrière du bras" width="900" height="506" loading="lazy" decoding="async"></div><div class="info"><h3>Patchs de maintien pour capteur</h3><span>FreeStyle Libre et Dexcom</span><div class="price">Prix à l'ouverture</div></div></article>
+    <article class="p" data-cat="transport" data-q="pochette isotherme pour stylos insuline, wegovy, mounjaro"><div class="img"><span class="badge ">Bientôt</span><img src="img/pouch.webp" alt="Pochette isotherme posée sur une pierre claire" width="900" height="506" loading="lazy" decoding="async"></div><div class="info"><h3>Pochette isotherme pour stylos</h3><span>Insuline, Wegovy, Mounjaro</span><div class="price">Prix à l'ouverture</div></div></article>
     <p class="empty" id="empty" hidden>Aucun produit ne correspond. Essayez « seringues » ou « lingettes ».</p>
   </div>
 </div></section>
 <section class="wrap" id="kit"><div class="kit">
+  <figure class="kitpic"><img src="img/kit.webp" alt="Coffret ouvert avec seringues et lingettes" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Image d'illustration · coffret définitif à venir</figcaption></figure>
   <div><h2>Bientôt : le kit Glykéa</h2><p>Une boîte blanche, simple : 100 seringues et 100 lingettes, rangées par sachets de 10. De quoi tenir plusieurs semaines sans y penser.</p></div>
   <dl><div><dt>Seringues</dt><dd>100 × 1 ml, U-100</dd></div><div><dt>Lingettes</dt><dd>100, en bandes de 5</dd></div><div><dt>Marquage</dt><dd>CE, numéro sur la fiche produit</dd></div><div><dt>Disponibilité</dt><dd>Plus tard</dd></div></dl>
 </div></section>

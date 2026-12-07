@@ -1,6 +1,212 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "entries": [
+    {
+      "id": "2026-12-04-survodutide-hera-start",
+      "date": "2026-12-04",
+      "products": [
+        "survodutide"
+      ],
+      "sources": [
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT07850050"
+        }
+      ],
+      "title": {
+        "fr": "Survodutide : l'essai de phase IIIb SYNCHRONIZE-HERA passe au statut « en recrutement »",
+        "en": "Survodutide: phase IIIb trial SYNCHRONIZE-HERA now listed as recruiting",
+        "de": "Survodutid: Phase-IIIb-Studie SYNCHRONIZE-HERA wird nun als „rekrutierend“ geführt",
+        "nl": "Survodutide: fase IIIb-studie SYNCHRONIZE-HERA staat nu als „werft deelnemers“ geregistreerd"
+      },
+      "summary": {
+        "fr": "Le registre ClinicalTrials.gov indique que l'essai SYNCHRONIZE-HERA, déjà enregistré, a démarré le 4 décembre 2026. Il s'agit d'une étude de phase IIIb randomisée, en double aveugle et contrôlée par placebo, de 52 semaines, prévue pour 600 femmes de 45 à 65 ans en péri- ou post-ménopause avec surpoids ou obésité, sans diabète. Promoteur : Boehringer Ingelheim, fabricant du survodutide. Aucun résultat n'est publié à ce stade.",
+        "en": "The ClinicalTrials.gov record shows that SYNCHRONIZE-HERA, already registered, started on 4 December 2026. It is a randomised, double-blind, placebo-controlled phase IIIb study lasting 52 weeks, planned for 600 peri- or post-menopausal women aged 45 to 65 with overweight or obesity and no diabetes. Sponsor: Boehringer Ingelheim, the manufacturer of survodutide. No results have been published at this stage.",
+        "de": "Der Eintrag in ClinicalTrials.gov zeigt, dass die bereits registrierte Studie SYNCHRONIZE-HERA am 4. Dezember 2026 begonnen hat. Es handelt sich um eine randomisierte, doppelblinde, placebokontrollierte Phase-IIIb-Studie über 52 Wochen, geplant für 600 Frauen im Alter von 45 bis 65 Jahren in der Peri- oder Postmenopause mit Übergewicht oder Adipositas, ohne Diabetes. Sponsor: Boehringer Ingelheim, der Hersteller von Survodutid. Ergebnisse liegen derzeit nicht vor.",
+        "nl": "Het register ClinicalTrials.gov toont dat SYNCHRONIZE-HERA, al eerder geregistreerd, op 4 december 2026 is gestart. Het is een gerandomiseerde, dubbelblinde, placebogecontroleerde fase IIIb-studie van 52 weken, gepland voor 600 vrouwen van 45 tot 65 jaar in de peri- of postmenopauze met overgewicht of obesitas, zonder diabetes. Sponsor: Boehringer Ingelheim, fabrikant van survodutide. Er zijn nog geen resultaten gepubliceerd."
+      }
+    },
+    {
+      "id": "2026-12-05-incretin-pkpd-review",
+      "date": "2026-12-05",
+      "products": [
+        "semaglutide",
+        "glp3rt"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43142442/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1007/s00228-026-04234-0"
+        }
+      ],
+      "title": {
+        "fr": "Revue comparative de la pharmacocinétique et de la pharmacodynamie des agonistes du récepteur du GLP-1",
+        "en": "Comparative review of the pharmacokinetics and pharmacodynamics of GLP-1 receptor agonists",
+        "de": "Vergleichende Übersicht zu Pharmakokinetik und Pharmakodynamik von GLP-1-Rezeptoragonisten",
+        "nl": "Vergelijkend overzicht van de farmacokinetiek en farmacodynamiek van GLP-1-receptoragonisten"
+      },
+      "summary": {
+        "fr": "Revue structurée qui compare, dans un cadre PK/PD commun, le sémaglutide, le liraglutide, le dulaglutide, l'exénatide, le tirzépatide, le rétatrutide et l'orforglipron. Elle décrit les stratégies de prolongation de la demi-vie (liaison à l'albumine, fusion Fc), la relation exposition-réponse et le rôle de l'engagement fonctionnel des récepteurs. Revue de la littérature, sans donnée expérimentale nouvelle.",
+        "en": "Structured review comparing semaglutide, liraglutide, dulaglutide, exenatide, tirzepatide, retatrutide and orforglipron within a single PK/PD framework. It covers half-life extension strategies (albumin binding, Fc fusion), exposure-response relationships and the role of functional receptor engagement. A literature review with no new experimental data.",
+        "de": "Strukturierte Übersicht, die Semaglutid, Liraglutid, Dulaglutid, Exenatid, Tirzepatid, Retatrutid und Orforglipron in einem gemeinsamen PK/PD-Rahmen vergleicht. Behandelt werden Strategien zur Halbwertszeitverlängerung (Albuminbindung, Fc-Fusion), Expositions-Wirkungs-Beziehungen und die Rolle der funktionellen Rezeptorbindung. Literaturübersicht ohne neue experimentelle Daten.",
+        "nl": "Gestructureerd overzicht dat semaglutide, liraglutide, dulaglutide, exenatide, tirzepatide, retatrutide en orforglipron vergelijkt binnen één PK/PD-kader. Het behandelt strategieën voor verlenging van de halfwaardetijd (albuminebinding, Fc-fusie), blootstelling-responsrelaties en de rol van functionele receptorbinding. Literatuuroverzicht zonder nieuwe experimentele gegevens."
+      }
+    },
+    {
+      "id": "2026-12-03-retatrutide-toxicity-case-series",
+      "date": "2026-12-03",
+      "products": [
+        "glp3rt"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43130599/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1080/15563650.2026.2766523"
+        }
+      ],
+      "title": {
+        "fr": "Rétatrutide acheté en ligne : série de cas de toxicologie clinique",
+        "en": "Retatrutide bought online: a clinical toxicology case series",
+        "de": "Online erworbenes Retatrutid: toxikologische Fallserie",
+        "nl": "Online gekocht retatrutide: klinisch-toxicologische caseserie"
+      },
+      "summary": {
+        "fr": "Deux services de toxicologie australiens rapportent 16 cas d'adultes (âge médian 31 ans) pris en charge entre février et octobre 2026 après usage d'un produit présenté comme du rétatrutide, tous achetés en ligne. La plupart des cas résultaient d'erreurs d'administration, avec symptômes digestifs marqués ; une hépatotoxicité et une anaphylaxie sévère sont également décrites. Les auteurs soulignent le rôle possible des impuretés. Série descriptive, sans lien de causalité établi ; ces produits non autorisés ne sont pas des médicaments.",
+        "en": "Two Australian toxicology services report 16 adult cases (median age 31) managed between February and October 2026 after use of a product sold as retatrutide, all bought online. Most cases resulted from administration errors, with marked gastrointestinal symptoms; hepatotoxicity and severe anaphylaxis are also described. The authors point to a possible role of impurities. Descriptive series; causality is not established, and these unapproved products are not medicines.",
+        "de": "Zwei australische toxikologische Zentren berichten über 16 erwachsene Fälle (Medianalter 31 Jahre), die zwischen Februar und Oktober 2026 nach Anwendung eines als Retatrutid verkauften Produkts behandelt wurden; alle Produkte stammten aus dem Internet. Die meisten Fälle gingen auf Anwendungsfehler zurück, mit ausgeprägten gastrointestinalen Symptomen; beschrieben werden außerdem eine Hepatotoxizität und eine schwere Anaphylaxie. Die Autoren verweisen auf eine mögliche Rolle von Verunreinigungen. Deskriptive Serie ohne gesicherte Kausalität; diese nicht zugelassenen Produkte sind keine Arzneimittel.",
+        "nl": "Twee Australische toxicologiediensten melden 16 volwassen gevallen (mediane leeftijd 31 jaar) die tussen februari en oktober 2026 werden behandeld na gebruik van een product dat als retatrutide werd verkocht; alle producten waren online gekocht. De meeste gevallen ontstonden door toedieningsfouten, met duidelijke maag-darmklachten; ook worden levertoxiciteit en ernstige anafylaxie beschreven. De auteurs wijzen op een mogelijke rol van verontreinigingen. Beschrijvende reeks zonder vastgestelde causaliteit; deze niet-goedgekeurde producten zijn geen geneesmiddelen."
+      }
+    },
+    {
+      "id": "2026-11-30-multi-agonists-gi-network-meta-analysis",
+      "date": "2026-11-30",
+      "products": [
+        "cagrilintide",
+        "novalyxformula07cagrisema",
+        "mazdutide",
+        "survodutide",
+        "glp3rt"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43114904/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1111/dom.71608"
+        }
+      ],
+      "title": {
+        "fr": "CagriSema, survodutide, mazdutide, rétatrutide et cotadutide : méta-analyse en réseau de la tolérance digestive",
+        "en": "CagriSema, survodutide, mazdutide, retatrutide and cotadutide: network meta-analysis of gastrointestinal tolerability",
+        "de": "CagriSema, Survodutid, Mazdutid, Retatrutid und Cotadutid: Netzwerk-Metaanalyse zur gastrointestinalen Verträglichkeit",
+        "nl": "CagriSema, survodutide, mazdutide, retatrutide en cotadutide: netwerk-meta-analyse van de maag-darmtolerantie"
+      },
+      "summary": {
+        "fr": "Revue systématique avec méta-analyse en réseau de 19 essais randomisés contre placebo (adultes avec surpoids ou obésité), centrée sur les nausées et la diarrhée. Tous les agents sont associés à un risque accru de nausées par rapport au placebo, avec des écarts entre molécules ; la diarrhée n'est significativement augmentée que pour certains. Les auteurs insistent sur l'absence de comparaisons directes et sur une certitude variable des données.",
+        "en": "Systematic review with network meta-analysis of 19 placebo-controlled randomised trials in adults with overweight or obesity, focused on nausea and diarrhoea. All agents were associated with a higher nausea risk than placebo, with differences between molecules; diarrhoea was significantly increased only for some. The authors stress the lack of head-to-head comparisons and variable certainty of evidence.",
+        "de": "Systematische Übersichtsarbeit mit Netzwerk-Metaanalyse von 19 placebokontrollierten randomisierten Studien bei Erwachsenen mit Übergewicht oder Adipositas, mit Fokus auf Übelkeit und Durchfall. Alle Wirkstoffe waren mit einem höheren Übelkeitsrisiko als Placebo verbunden, mit Unterschieden zwischen den Molekülen; Durchfall war nur bei einigen signifikant erhöht. Die Autoren betonen das Fehlen direkter Vergleiche und die unterschiedliche Evidenzsicherheit.",
+        "nl": "Systematische review met netwerk-meta-analyse van 19 placebogecontroleerde gerandomiseerde studies bij volwassenen met overgewicht of obesitas, gericht op misselijkheid en diarree. Alle middelen gingen gepaard met een hoger risico op misselijkheid dan placebo, met verschillen tussen de moleculen; diarree nam slechts bij sommige significant toe. De auteurs benadrukken het ontbreken van directe vergelijkingen en de wisselende zekerheid van het bewijs."
+      }
+    },
+    {
+      "id": "2026-11-19-kisspeptin-melanocortin-review",
+      "date": "2026-11-19",
+      "products": [
+        "kisspeptin",
+        "melanotanii",
+        "pt141"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43142949/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.npep.2026.102669"
+        }
+      ],
+      "title": {
+        "fr": "Kisspeptine et agonistes mélanocortinergiques : revue narrative des données humaines sur la fonction sexuelle masculine",
+        "en": "Kisspeptin and melanocortin agonists: narrative review of human evidence on male sexual function",
+        "de": "Kisspeptin und Melanocortin-Agonisten: narrative Übersicht zur humanen Evidenz bei männlicher Sexualfunktion",
+        "nl": "Kisspeptine en melanocortine-agonisten: narratief overzicht van humaan bewijs over mannelijke seksuele functie"
+      },
+      "summary": {
+        "fr": "Revue narrative structurée qui sépare les résultats mécanistiques des preuves d'efficacité thérapeutique pour la kisspeptine, la mélanotane II et le brémélanotide. Les auteurs relèvent des effets pharmacodynamiques aigus mais des lacunes : traitements répétés non testés pour la kisspeptine, déclaration incomplète des essais historiques et une expression de préoccupation (Expression of Concern) concernant un essai pour le brémélanotide. Revue de la littérature, sans donnée nouvelle.",
+        "en": "Structured narrative review separating mechanistic findings from evidence of therapeutic efficacy for kisspeptin, melanotan II and bremelanotide. The authors note acute pharmacodynamic effects but also gaps: repeated treatment untested for kisspeptin, incomplete reporting of historical trials, and an Expression of Concern affecting one bremelanotide trial. A literature review with no new data.",
+        "de": "Strukturierte narrative Übersicht, die mechanistische Befunde von Belegen für therapeutische Wirksamkeit bei Kisspeptin, Melanotan II und Bremelanotid trennt. Die Autoren beschreiben akute pharmakodynamische Effekte, aber auch Lücken: wiederholte Gabe bei Kisspeptin nicht untersucht, unvollständige Berichterstattung historischer Studien und eine „Expression of Concern“ zu einer Bremelanotid-Studie. Literaturübersicht ohne neue Daten.",
+        "nl": "Gestructureerd narratief overzicht dat mechanistische bevindingen scheidt van bewijs voor therapeutische werkzaamheid bij kisspeptine, melanotan II en bremelanotide. De auteurs wijzen op acute farmacodynamische effecten, maar ook op lacunes: herhaalde behandeling niet getest voor kisspeptine, onvolledige rapportage van oudere studies en een „Expression of Concern” over één bremelanotide-studie. Literatuuroverzicht zonder nieuwe gegevens."
+      }
+    },
+    {
+      "id": "2026-11-19-ghkcu-dna-nanostructure-periodontitis",
+      "date": "2026-11-19",
+      "products": [
+        "ghk"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43141753/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.mtbio.2026.103858"
+        }
+      ],
+      "title": {
+        "fr": "GHK-Cu associé à des nanostructures d'ADN tétraédriques : étude préclinique sur un modèle de parodontite",
+        "en": "GHK-Cu delivered with tetrahedral DNA nanostructures: preclinical study in a periodontitis model",
+        "de": "GHK-Cu mit tetraedrischen DNA-Nanostrukturen: präklinische Studie im Parodontitis-Modell",
+        "nl": "GHK-Cu met tetraëdrische DNA-nanostructuren: preklinische studie in een parodontitismodel"
+      },
+      "summary": {
+        "fr": "Étude préclinique (cellules in vitro et modèle murin) : les nanostructures d'ADN protègent le GHK-Cu de la dégradation enzymatique et améliorent son entrée dans des cellules souches du ligament parodontal humain. Les auteurs observent in vitro une réduction des espèces réactives de l'oxygène et des cytokines pro-inflammatoires, associée à une phosphorylation accrue de MEK/ERK, puis un effet sur l'inflammation tissulaire chez la souris. Résultats précliniques, non transposables à l'humain.",
+        "en": "Preclinical study (in vitro cells and a mouse model): DNA nanostructures protect GHK-Cu from enzymatic degradation and improve its uptake into human periodontal ligament stem cells. In vitro, the authors report lower reactive oxygen species and pro-inflammatory cytokines, with increased MEK/ERK phosphorylation, followed by reduced tissue inflammation in mice. Preclinical results, not transferable to humans.",
+        "de": "Präklinische Studie (In-vitro-Zellen und Mausmodell): DNA-Nanostrukturen schützen GHK-Cu vor enzymatischem Abbau und verbessern die Aufnahme in humane Stammzellen des Desmodonts. In vitro berichten die Autoren über weniger reaktive Sauerstoffspezies und proinflammatorische Zytokine bei erhöhter MEK/ERK-Phosphorylierung, danach über eine geringere Gewebeentzündung bei Mäusen. Präklinische Ergebnisse, nicht auf den Menschen übertragbar.",
+        "nl": "Preklinische studie (cellen in vitro en een muismodel): DNA-nanostructuren beschermen GHK-Cu tegen enzymatische afbraak en verbeteren de opname in menselijke stamcellen van het parodontale ligament. In vitro melden de auteurs minder reactieve zuurstofspecies en pro-inflammatoire cytokines, met verhoogde MEK/ERK-fosforylering, gevolgd door minder weefselontsteking bij muizen. Preklinische resultaten, niet overdraagbaar naar de mens."
+      }
+    },
+    {
+      "id": "2026-11-05-bpc157-documented-use-clinical-notes",
+      "date": "2026-11-05",
+      "products": [
+        "bpc157"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43122278/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1093/biomethods/bpag061"
+        }
+      ],
+      "title": {
+        "fr": "BPC-157 non autorisé : analyse d'un usage documenté dans des dossiers cliniques américains",
+        "en": "Unapproved BPC-157: analysis of documented use in US clinical notes",
+        "de": "Nicht zugelassenes BPC-157: Analyse dokumentierter Anwendung in US-Krankenakten",
+        "nl": "Niet-goedgekeurd BPC-157: analyse van gedocumenteerd gebruik in Amerikaanse patiëntendossiers"
+      },
+      "summary": {
+        "fr": "Étude descriptive fondée sur l'extraction par modèle de langage de notes cliniques anonymisées (réseau fédéré américain, 2020-2026) : parmi 1 536 patients mentionnant le BPC-157, 1 039 avaient un usage confirmé, avec une forte hausse annuelle des nouveaux cas documentés. Les améliorations rapportées sont surtout déclaratives ; les auteurs précisent que l'étude n'établit ni efficacité ni sécurité et appellent à des évaluations prospectives rigoureuses.",
+        "en": "Descriptive study using language-model curation of de-identified clinical notes (US federated network, 2020-2026): of 1,536 patients with a note mentioning BPC-157, 1,039 had confirmed documented use, with a steep annual rise in newly documented users. Reported improvements are mostly self-reported; the authors state that the study establishes neither efficacy nor safety and call for rigorous prospective evaluation.",
+        "de": "Deskriptive Studie mit sprachmodellgestützter Auswertung anonymisierter klinischer Notizen (US-Verbundnetzwerk, 2020–2026): Von 1.536 Patientinnen und Patienten mit Erwähnung von BPC-157 hatten 1.039 eine bestätigte dokumentierte Anwendung, bei stark steigender Zahl neu dokumentierter Fälle pro Jahr. Berichtete Verbesserungen sind überwiegend selbstberichtet; die Autoren betonen, dass die Studie weder Wirksamkeit noch Sicherheit belegt, und fordern rigorose prospektive Untersuchungen.",
+        "nl": "Beschrijvende studie met taalmodelgestuurde verwerking van geanonimiseerde klinische notities (Amerikaans federatief netwerk, 2020-2026): van 1.536 patiënten met een vermelding van BPC-157 had 1.039 bevestigd gedocumenteerd gebruik, met een sterke jaarlijkse toename van nieuw gedocumenteerde gebruikers. Gemelde verbeteringen zijn vooral zelfgerapporteerd; de auteurs stellen dat de studie noch werkzaamheid noch veiligheid aantoont en vragen om rigoureuze prospectieve evaluatie."
+      }
+    },
     {
       "id": "2026-11-26-retatrutide-t2d-meta",
       "date": "2026-11-26",

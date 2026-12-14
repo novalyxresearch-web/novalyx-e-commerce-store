@@ -1,6 +1,6 @@
 ---
 name: co-marketing
-description: Use when looking for brand partners or planning a joint campaign (co-branded bundle, giveaway, content swap, pharmacy or lab partnership) for Glykéa, Aqualyx or Novalyx: partner fit scoring, outreach, deal terms, splitting leads, measuring results.
+description: "Use when looking for brand partners or planning a joint campaign (co-branded bundle, giveaway, content swap, pharmacy or lab partnership) for Glykéa, Aqualyx or Novalyx: partner fit scoring, outreach, deal terms, splitting leads, measuring results."
 ---
 
 # Co-marketing (partenariats de marques)

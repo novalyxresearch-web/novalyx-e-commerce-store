@@ -1,6 +1,6 @@
 ---
 name: free-tools
-description: Use when planning a free interactive tool on a brand site (calculator, checklist generator, quiz, finder) to bring SEO traffic, links and customers to Glykéa, Aqualyx or Novalyx: idea, scoring, MVP scope, lead capture, SEO, measurement.
+description: "Use when planning a free interactive tool on a brand site (calculator, checklist generator, quiz, finder) to bring SEO traffic, links and customers to Glykéa, Aqualyx or Novalyx: idea, scoring, MVP scope, lead capture, SEO, measurement."
 ---
 
 # Outils gratuits (calculateurs, quiz, générateurs) comme levier marketing

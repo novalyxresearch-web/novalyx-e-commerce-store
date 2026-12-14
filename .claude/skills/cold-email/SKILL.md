@@ -1,6 +1,6 @@
 ---
 name: cold-email
-description: Use when prospecting professional buyers by email (pharmacies, labs, universities, clinics, distributors, wholesalers) for Aqualyx or Glykéa: target list, personalized first email, follow-ups, deliverability, French/EU B2B rules, reply handling.
+description: "Use when prospecting professional buyers by email (pharmacies, labs, universities, clinics, distributors, wholesalers) for Aqualyx or Glykéa: target list, personalized first email, follow-ups, deliverability, French/EU B2B rules, reply handling."
 ---
 
 # Cold email B2B (prospection professionnelle)

@@ -1,6 +1,338 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "entries": [
+    {
+      "id": "2026-12-12-survodutide-synchronize-cvot",
+      "date": "2026-12-12",
+      "products": [
+        "survodutide"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43003106/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/S0140-6736(26)02140-9"
+        },
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT06077864"
+        }
+      ],
+      "title": {
+        "fr": "Survodutide : l'essai de sécurité cardiovasculaire SYNCHRONIZE-CVOT paraît dans The Lancet",
+        "en": "Survodutide: SYNCHRONIZE-CVOT cardiovascular safety trial appears in The Lancet",
+        "de": "Survodutid: Studie zur kardiovaskulären Sicherheit SYNCHRONIZE-CVOT in The Lancet erschienen",
+        "nl": "Survodutide: cardiovasculaire veiligheidsstudie SYNCHRONIZE-CVOT verschenen in The Lancet"
+      },
+      "summary": {
+        "fr": "En ligne depuis novembre et publié dans le numéro du 12 décembre, cet essai de phase 3 randomisé contre placebo a inclus 5 530 adultes à risque cardiovasculaire. Il a atteint son critère de non-infériorité sur les événements cardiovasculaires (rapport de risque 0,89 ; IC à 95 % : 0,67 à 1,18), sans démontrer de réduction de ces événements. Les effets indésirables digestifs et les arrêts de traitement associés étaient plus fréquents qu'avec le placebo. Financement : Boehringer Ingelheim, fabricant du survodutide. Un correctif a été publié.",
+        "en": "Online since November and published in the 12 December issue, this randomised, placebo-controlled phase 3 trial enrolled 5,530 adults at cardiovascular risk. It met its non-inferiority criterion for cardiovascular events (hazard ratio 0.89; 95% CI 0.67 to 1.18) without showing a reduction in those events. Gastrointestinal adverse events and related discontinuations were more frequent than with placebo. Funding: Boehringer Ingelheim, the manufacturer of survodutide. A correction has been published.",
+        "de": "Die seit November online verfügbare und im Heft vom 12. Dezember veröffentlichte randomisierte, placebokontrollierte Phase-3-Studie umfasste 5.530 Erwachsene mit kardiovaskulärem Risiko. Das Kriterium der Nichtunterlegenheit bei kardiovaskulären Ereignissen wurde erreicht (Hazard Ratio 0,89; 95%-KI 0,67 bis 1,18); eine Verringerung dieser Ereignisse wurde nicht nachgewiesen. Magen-Darm-Nebenwirkungen und dadurch bedingte Abbrüche waren häufiger als unter Placebo. Finanzierung: Boehringer Ingelheim, Hersteller von Survodutid. Eine Korrektur wurde veröffentlicht.",
+        "nl": "Deze gerandomiseerde, placebogecontroleerde fase 3-studie, sinds november online en gepubliceerd in het nummer van 12 december, omvatte 5.530 volwassenen met een cardiovasculair risico. Het criterium voor non-inferioriteit voor cardiovasculaire voorvallen werd gehaald (hazardratio 0,89; 95%-BI 0,67 tot 1,18), zonder dat een vermindering van die voorvallen werd aangetoond. Maag-darmbijwerkingen en daarmee samenhangende stopzettingen kwamen vaker voor dan met placebo. Financiering: Boehringer Ingelheim, fabrikant van survodutide. Er is een correctie gepubliceerd."
+      }
+    },
+    {
+      "id": "2026-12-08-retatrutide-rct-meta",
+      "date": "2026-12-08",
+      "products": [
+        "glp3rt"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43149865/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1007/s00210-026-06170-3"
+        }
+      ],
+      "title": {
+        "fr": "Rétatrutide : une méta-analyse de six essais randomisés",
+        "en": "Retatrutide: a meta-analysis of six randomised trials",
+        "de": "Retatrutid: Metaanalyse von sechs randomisierten Studien",
+        "nl": "Retatrutide: meta-analyse van zes gerandomiseerde studies"
+      },
+      "summary": {
+        "fr": "Cette revue systématique regroupe six essais randomisés (4 369 participants) chez des personnes en surpoids, obèses ou diabétiques de type 2, et analyse l'évolution du poids, de paramètres métaboliques et la tolérance. Les auteurs relèvent une hétérogénéité importante pour plusieurs critères et davantage d'arrêts pour effets digestifs, surtout à la dose la plus élevée étudiée. Ils soulignent que ces critères intermédiaires n'établissent aucun effet sur les événements cardiovasculaires ou la mortalité.",
+        "en": "This systematic review pools six randomised trials (4,369 participants) in people with overweight, obesity or type 2 diabetes, and analyses changes in body weight and metabolic measures as well as tolerability. The authors report substantial heterogeneity for several outcomes and more discontinuations for gastrointestinal events, particularly at the highest dose studied. They stress that these intermediate measures do not establish any effect on cardiovascular events or mortality.",
+        "de": "Diese systematische Übersicht fasst sechs randomisierte Studien (4.369 Teilnehmende) mit Personen mit Übergewicht, Adipositas oder Typ-2-Diabetes zusammen und untersucht Gewichtsverlauf, Stoffwechselparameter und Verträglichkeit. Die Autoren berichten über erhebliche Heterogenität bei mehreren Endpunkten und mehr Abbrüche wegen Magen-Darm-Ereignissen, vor allem bei der höchsten untersuchten Dosis. Sie betonen, dass diese Surrogatparameter keine Wirkung auf kardiovaskuläre Ereignisse oder die Sterblichkeit belegen.",
+        "nl": "Deze systematische review bundelt zes gerandomiseerde studies (4.369 deelnemers) bij mensen met overgewicht, obesitas of diabetes type 2 en analyseert gewichtsverloop, metabole parameters en verdraagbaarheid. De auteurs melden aanzienlijke heterogeniteit voor meerdere uitkomsten en meer stopzettingen wegens maag-darmklachten, vooral bij de hoogste onderzochte dosis. Zij benadrukken dat deze tussentijdse maten geen effect op cardiovasculaire voorvallen of sterfte aantonen."
+      }
+    },
+    {
+      "id": "2026-12-09-retatrutide-triumph4-results-posted",
+      "date": "2026-12-09",
+      "products": [
+        "glp3rt"
+      ],
+      "sources": [
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT05931367"
+        }
+      ],
+      "title": {
+        "fr": "Rétatrutide : les résultats de l'essai TRIUMPH-4 sont mis en ligne dans le registre",
+        "en": "Retatrutide: TRIUMPH-4 trial results posted on the registry",
+        "de": "Retatrutid: Ergebnisse der Studie TRIUMPH-4 im Register veröffentlicht",
+        "nl": "Retatrutide: resultaten van de TRIUMPH-4-studie in het register geplaatst"
+      },
+      "summary": {
+        "fr": "ClinicalTrials.gov affiche désormais les résultats déposés pour TRIUMPH-4, un essai de phase 3 terminé, randomisé, en double aveugle et contrôlé par placebo, mené chez 445 personnes en surpoids ou obèses souffrant d'arthrose du genou. Promoteur : Eli Lilly, fabricant du rétatrutide. Il s'agit de données déposées dans un registre, consultables sur la fiche.",
+        "en": "ClinicalTrials.gov now displays the results submitted for TRIUMPH-4, a completed randomised, double-blind, placebo-controlled phase 3 trial in 445 people with overweight or obesity and knee osteoarthritis. Sponsor: Eli Lilly, the manufacturer of retatrutide. These are data submitted to a registry and can be consulted on the record.",
+        "de": "ClinicalTrials.gov zeigt nun die eingereichten Ergebnisse von TRIUMPH-4, einer abgeschlossenen randomisierten, doppelblinden, placebokontrollierten Phase-3-Studie mit 445 Personen mit Übergewicht oder Adipositas und Kniearthrose. Sponsor: Eli Lilly, Hersteller von Retatrutid. Es handelt sich um in einem Register hinterlegte Daten, die im Eintrag einsehbar sind.",
+        "nl": "ClinicalTrials.gov toont nu de ingediende resultaten van TRIUMPH-4, een afgeronde gerandomiseerde, dubbelblinde, placebogecontroleerde fase 3-studie bij 445 mensen met overgewicht of obesitas en knieartrose. Sponsor: Eli Lilly, fabrikant van retatrutide. Het gaat om gegevens die in een register zijn ingediend en in de registratie te raadplegen zijn."
+      }
+    },
+    {
+      "id": "2026-12-10-semaglutide-egfr-meta",
+      "date": "2026-12-10",
+      "products": [
+        "semaglutide"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43168141/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1111/dom.71604"
+        }
+      ],
+      "title": {
+        "fr": "Sémaglutide : méta-analyse sur les critères cardiovasculaires et rénaux",
+        "en": "Semaglutide: meta-analysis of cardiovascular and kidney outcomes",
+        "de": "Semaglutid: Metaanalyse zu kardiovaskulären und renalen Endpunkten",
+        "nl": "Semaglutide: meta-analyse van cardiovasculaire en nieruitkomsten"
+      },
+      "summary": {
+        "fr": "Cette méta-analyse d'essais randomisés porte sur des adultes diabétiques de type 2 à haut risque ou atteints de maladie rénale chronique, et sur des personnes en surpoids ou obèses sans diabète (cinq essais regroupés, 37 267 participants). Elle examine les événements cardiovasculaires, rénaux et la pente annuelle du débit de filtration glomérulaire. Les auteurs jugent le niveau de certitude élevé pour les événements cardiovasculaires majeurs, mais très faible pour la pente rénale, leur résultat principal.",
+        "en": "This meta-analysis of randomised trials covers adults with type 2 diabetes at high risk or with chronic kidney disease, and people with overweight or obesity without diabetes (five pooled trials, 37,267 participants). It examines cardiovascular and kidney events and the annual slope of glomerular filtration rate. The authors rate certainty as high for major cardiovascular events but very low for the kidney slope, their principal finding.",
+        "de": "Diese Metaanalyse randomisierter Studien umfasst Erwachsene mit Typ-2-Diabetes und hohem Risiko oder chronischer Nierenkrankheit sowie Personen mit Übergewicht oder Adipositas ohne Diabetes (fünf gepoolte Studien, 37.267 Teilnehmende). Untersucht wurden kardiovaskuläre und renale Ereignisse sowie die jährliche Veränderung der glomerulären Filtrationsrate. Die Autoren bewerten die Evidenzsicherheit für schwere kardiovaskuläre Ereignisse als hoch, für den Nierenverlauf, ihren Hauptbefund, jedoch als sehr niedrig.",
+        "nl": "Deze meta-analyse van gerandomiseerde studies betreft volwassenen met diabetes type 2 en een hoog risico of chronische nierziekte, en mensen met overgewicht of obesitas zonder diabetes (vijf gepoolde studies, 37.267 deelnemers). Onderzocht zijn cardiovasculaire en nieruitkomsten en de jaarlijkse helling van de glomerulaire filtratiesnelheid. De auteurs beoordelen de bewijszekerheid voor ernstige cardiovasculaire voorvallen als hoog, maar voor de nierhelling, hun hoofdbevinding, als zeer laag."
+      }
+    },
+    {
+      "id": "2026-12-10-incretin-polyagonists-masld-review",
+      "date": "2026-12-10",
+      "products": [
+        "survodutide",
+        "mazdutide",
+        "glp3rt",
+        "slupp322"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43168143/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1111/dom.71613"
+        }
+      ],
+      "title": {
+        "fr": "Polyagonistes des incrétines et stéatose hépatique : une revue",
+        "en": "Incretin polyagonists and fatty liver disease: a review",
+        "de": "Inkretin-Polyagonisten und Fettlebererkrankung: eine Übersicht",
+        "nl": "Incretine-polyagonisten en leververvetting: een overzicht"
+      },
+      "summary": {
+        "fr": "Cette revue narrative résume les données cliniques disponibles sur les agonistes à plusieurs cibles, dont le tirzépatide, le survodutide, le mazdutide et le rétatrutide, dans la stéatose hépatique associée à un dysfonctionnement métabolique. Il s'agit d'une synthèse non systématique d'essais, sans nouvelles données.",
+        "en": "This narrative review summarises available clinical data on multi-target agonists, including tirzepatide, survodutide, mazdutide and retatrutide, in metabolic dysfunction-associated steatotic liver disease. It is a non-systematic synthesis of trials and presents no new data.",
+        "de": "Diese narrative Übersichtsarbeit fasst die verfügbaren klinischen Daten zu Agonisten mit mehreren Zielrezeptoren, darunter Tirzepatid, Survodutid, Mazdutid und Retatrutid, bei metabolisch bedingter Fettlebererkrankung zusammen. Es handelt sich um eine nicht systematische Zusammenschau von Studien ohne neue Daten.",
+        "nl": "Dit narratieve overzicht vat de beschikbare klinische gegevens samen over agonisten met meerdere aangrijpingspunten, waaronder tirzepatide, survodutide, mazdutide en retatrutide, bij metabole leververvetting. Het is een niet-systematische synthese van studies zonder nieuwe gegevens."
+      }
+    },
+    {
+      "id": "2026-12-11-cagrilintide-bioequivalence-registry",
+      "date": "2026-12-11",
+      "products": [
+        "cagrilintide"
+      ],
+      "sources": [
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT07988786"
+        }
+      ],
+      "title": {
+        "fr": "Cagrilintide : un essai de bioéquivalence enregistré",
+        "en": "Cagrilintide: a bioequivalence trial registered",
+        "de": "Cagrilintid: Bioäquivalenzstudie registriert",
+        "nl": "Cagrilintide: bio-equivalentiestudie geregistreerd"
+      },
+      "summary": {
+        "fr": "Novo Nordisk, fabricant du cagrilintide, a enregistré un essai de phase 1 comparant les concentrations sanguines de deux versions de la molécule chez 126 adultes en surpoids ou obèses, à Berlin. Début prévu au 8 décembre 2026, statut « pas encore en recrutement » à l'enregistrement. Aucun résultat à ce stade.",
+        "en": "Novo Nordisk, the manufacturer of cagrilintide, has registered a phase 1 trial comparing blood levels of two versions of the molecule in 126 adults with overweight or obesity, in Berlin. Planned start: 8 December 2026; listed as not yet recruiting. No results at this stage.",
+        "de": "Novo Nordisk, Hersteller von Cagrilintid, hat eine Phase-1-Studie registriert, die in Berlin die Blutspiegel zweier Versionen des Moleküls bei 126 Erwachsenen mit Übergewicht oder Adipositas vergleicht. Geplanter Beginn: 8. Dezember 2026; im Register als noch nicht rekrutierend geführt. Noch keine Ergebnisse.",
+        "nl": "Novo Nordisk, fabrikant van cagrilintide, heeft een fase 1-studie geregistreerd die in Berlijn de bloedspiegels van twee versies van het molecuul vergelijkt bij 126 volwassenen met overgewicht of obesitas. Geplande start: 8 december 2026; geregistreerd als nog niet wervend. Nog geen resultaten."
+      }
+    },
+    {
+      "id": "2026-12-08-semaglutide-tirzepatide-registry",
+      "date": "2026-12-08",
+      "products": [
+        "semaglutide",
+        "slupp322"
+      ],
+      "sources": [
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT07981545"
+        },
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT07979920"
+        }
+      ],
+      "title": {
+        "fr": "Sémaglutide et tirzépatide : deux essais de phase 2 nouvellement enregistrés",
+        "en": "Semaglutide and tirzepatide: two newly registered phase 2 trials",
+        "de": "Semaglutid und Tirzepatid: zwei neu registrierte Phase-2-Studien",
+        "nl": "Semaglutide en tirzepatide: twee nieuw geregistreerde fase 2-studies"
+      },
+      "summary": {
+        "fr": "Gustave Roussy prévoit un essai randomisé chez 80 personnes en surpoids ou obèses, avec maladie cardiovasculaire et antécédent de tabagisme, pour étudier l'effet du sémaglutide associé à une prise en charge du mode de vie sur des biomarqueurs liés au risque de cancer du poumon. Eli Lilly, fabricant du tirzépatide, prévoit un essai en double aveugle chez 160 adultes comparant la poursuite du tirzépatide au passage au brénipatide. Aucun résultat à ce stade.",
+        "en": "Gustave Roussy plans a randomised trial in 80 people with overweight or obesity, cardiovascular disease and a history of smoking, studying the effect of semaglutide plus lifestyle support on biomarkers linked to lung cancer risk. Eli Lilly, the manufacturer of tirzepatide, plans a double-blind trial in 160 adults comparing continued tirzepatide with a switch to brenipatide. No results at this stage.",
+        "de": "Gustave Roussy plant eine randomisierte Studie mit 80 Personen mit Übergewicht oder Adipositas, Herz-Kreislauf-Erkrankung und Rauchervorgeschichte, die den Einfluss von Semaglutid plus Lebensstilbetreuung auf Biomarker des Lungenkrebsrisikos untersucht. Eli Lilly, Hersteller von Tirzepatid, plant eine doppelblinde Studie mit 160 Erwachsenen, die die Fortsetzung von Tirzepatid mit einem Wechsel zu Brenipatid vergleicht. Noch keine Ergebnisse.",
+        "nl": "Gustave Roussy plant een gerandomiseerde studie bij 80 mensen met overgewicht of obesitas, hart- en vaatziekte en een rookverleden, naar het effect van semaglutide plus leefstijlbegeleiding op biomarkers die samenhangen met het risico op longkanker. Eli Lilly, fabrikant van tirzepatide, plant een dubbelblinde studie bij 160 volwassenen die voortzetting van tirzepatide vergelijkt met overstappen op brenipatide. Nog geen resultaten."
+      }
+    },
+    {
+      "id": "2026-12-11-survodutide-registry-status",
+      "date": "2026-12-11",
+      "products": [
+        "survodutide"
+      ],
+      "sources": [
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT07855900"
+        },
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT07850063"
+        },
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT06745284"
+        }
+      ],
+      "title": {
+        "fr": "Survodutide : deux essais recrutent, un essai métabolique est terminé",
+        "en": "Survodutide: two trials now recruiting, one metabolic study completed",
+        "de": "Survodutid: zwei Studien rekrutieren, eine Stoffwechselstudie ist abgeschlossen",
+        "nl": "Survodutide: twee studies werven deelnemers, een metabole studie is afgerond"
+      },
+      "summary": {
+        "fr": "D'après ClinicalTrials.gov, les essais de phase IIIb SYNCHRONIZE-START (350 participants, démarré le 3 décembre 2026) et ELEVATE-LIVER (600 participants, démarré le 19 novembre 2026) sont désormais en recrutement. Un essai de phase 1 sur la dépense énergétique, comparant le survodutide au sémaglutide (64 participants), est indiqué comme terminé. Promoteur : Boehringer Ingelheim, fabricant du survodutide. Aucun résultat n'est affiché pour ces trois essais.",
+        "en": "According to ClinicalTrials.gov, the phase IIIb trials SYNCHRONIZE-START (350 participants, started 3 December 2026) and ELEVATE-LIVER (600 participants, started 19 November 2026) are now recruiting. A phase 1 energy expenditure study comparing survodutide with semaglutide (64 participants) is listed as completed. Sponsor: Boehringer Ingelheim, the manufacturer of survodutide. No results are posted for these three trials.",
+        "de": "Laut ClinicalTrials.gov rekrutieren nun die Phase-IIIb-Studien SYNCHRONIZE-START (350 Teilnehmende, Beginn 3. Dezember 2026) und ELEVATE-LIVER (600 Teilnehmende, Beginn 19. November 2026). Eine Phase-1-Studie zum Energieverbrauch, die Survodutid mit Semaglutid vergleicht (64 Teilnehmende), ist als abgeschlossen geführt. Sponsor: Boehringer Ingelheim, Hersteller von Survodutid. Für diese drei Studien sind keine Ergebnisse hinterlegt.",
+        "nl": "Volgens ClinicalTrials.gov werven de fase IIIb-studies SYNCHRONIZE-START (350 deelnemers, gestart op 3 december 2026) en ELEVATE-LIVER (600 deelnemers, gestart op 19 november 2026) nu deelnemers. Een fase 1-studie naar energieverbruik die survodutide met semaglutide vergelijkt (64 deelnemers) staat als afgerond geregistreerd. Sponsor: Boehringer Ingelheim, fabrikant van survodutide. Voor deze drie studies zijn geen resultaten geplaatst."
+      }
+    },
+    {
+      "id": "2026-12-07-ll37-in-vitro",
+      "date": "2026-12-07",
+      "products": [
+        "ll37"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43147126/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1128/jb.00431-26"
+        },
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43176130/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.3390/ijms272310692"
+        }
+      ],
+      "title": {
+        "fr": "LL-37 : deux études in vitro sur ses interactions avec les bactéries et leurs membranes",
+        "en": "LL-37: two in vitro studies on its interactions with bacteria and membranes",
+        "de": "LL-37: zwei In-vitro-Studien zu Wechselwirkungen mit Bakterien und Membranen",
+        "nl": "LL-37: twee in-vitrostudies naar interacties met bacteriën en membranen"
+      },
+      "summary": {
+        "fr": "La première, chez Streptococcus pyogenes, montre que la protéase bactérienne SpeB découpe le LL-37 sans que cela modifie notablement la destruction de la bactérie ni la perception du peptide par son système de régulation. La seconde observe, sur des monocouches lipidiques modélisant la membrane de Cutibacterium acnes, des réorganisations dépendant des lipides présents. Travaux de laboratoire uniquement.",
+        "en": "The first, in Streptococcus pyogenes, finds that the bacterial protease SpeB cleaves LL-37 without notably changing bacterial killing or the sensing of the peptide by the bacterium's regulatory system. The second reports lipid-dependent reorganisation of lipid monolayers modelling the Cutibacterium acnes membrane. Laboratory work only.",
+        "de": "Die erste Studie an Streptococcus pyogenes zeigt, dass die bakterielle Protease SpeB LL-37 spaltet, ohne die Abtötung des Bakteriums oder die Wahrnehmung des Peptids durch dessen Regulationssystem nennenswert zu verändern. Die zweite beobachtet lipidabhängige Umordnungen in Lipidmonoschichten, die die Membran von Cutibacterium acnes nachbilden. Ausschließlich Laborarbeiten.",
+        "nl": "De eerste studie, bij Streptococcus pyogenes, vindt dat het bacteriële protease SpeB LL-37 knipt zonder het doden van de bacterie of de waarneming van het peptide door haar regulatiesysteem merkbaar te veranderen. De tweede ziet lipide-afhankelijke herschikkingen in lipide-monolagen die het membraan van Cutibacterium acnes nabootsen. Uitsluitend laboratoriumonderzoek."
+      }
+    },
+    {
+      "id": "2026-12-08-motsc-humanin-corneal-cells",
+      "date": "2026-12-08",
+      "products": [
+        "motsc",
+        "humanin"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43154325/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.exer.2026.111360"
+        }
+      ],
+      "title": {
+        "fr": "MOTS-c et humanine : une étude in vitro sur des cellules de la cornée",
+        "en": "MOTS-c and humanin: an in vitro study on corneal cells",
+        "de": "MOTS-c und Humanin: In-vitro-Studie an Hornhautzellen",
+        "nl": "MOTS-c en humanine: in-vitrostudie op hoornvliescellen"
+      },
+      "summary": {
+        "fr": "Des chercheurs ont mesuré l'effet de ces peptides d'origine mitochondriale, et d'une variante stabilisée de l'humanine, sur l'adhésion, la migration et le dépôt de laminine de cellules épithéliales de cornée humaines et murines en culture. Ils observent une adhésion accrue et une migration ralentie, avec des différences entre les deux peptides. Résultats de culture cellulaire, sans donnée chez l'être humain.",
+        "en": "Researchers measured the effect of these mitochondrial-derived peptides, and of a stabilised humanin variant, on adhesion, migration and laminin deposition in cultured human and mouse corneal epithelial cells. They observed greater attachment and slower migration, with differences between the two peptides. Cell culture results, with no data in humans.",
+        "de": "Untersucht wurde die Wirkung dieser mitochondrialen Peptide und einer stabilisierten Humanin-Variante auf Adhäsion, Migration und Lamininablagerung kultivierter menschlicher und muriner Hornhautepithelzellen. Beobachtet wurden verstärkte Anheftung und verlangsamte Migration, mit Unterschieden zwischen beiden Peptiden. Zellkulturergebnisse ohne Daten am Menschen.",
+        "nl": "Onderzoekers maten het effect van deze mitochondriale peptiden, en van een gestabiliseerde humaninevariant, op adhesie, migratie en lamininedepositie bij gekweekte hoornvliesepitheelcellen van mens en muis. Zij zagen meer hechting en tragere migratie, met verschillen tussen beide peptiden. Celkweekresultaten, zonder gegevens bij de mens."
+      }
+    },
+    {
+      "id": "2026-11-26-vip-colorectal-liver-preclinical",
+      "date": "2026-11-26",
+      "products": [
+        "vip"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43168668/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.3389/fimmu.2026.2032384"
+        }
+      ],
+      "title": {
+        "fr": "VIP : étude préclinique sur un modèle de métastases hépatiques colorectales",
+        "en": "VIP: preclinical study in a model of colorectal liver metastasis",
+        "de": "VIP: präklinische Studie an einem Modell kolorektaler Lebermetastasen",
+        "nl": "VIP: preklinische studie in een model van colorectale levermetastasen"
+      },
+      "summary": {
+        "fr": "Étude préclinique associant une analyse d'échantillons de patients, un modèle murin et des cocultures cellulaires. Les auteurs examinent le rôle du peptide intestinal vasoactif (VIP) et de son récepteur VIPR1 dans les interactions entre cellules tumorales et cellules de Kupffer du foie. Ces observations expérimentales ne permettent aucune conclusion sur un usage chez l'être humain.",
+        "en": "Preclinical study combining analysis of patient samples, a mouse model and cell co-cultures. The authors examine the role of vasoactive intestinal peptide (VIP) and its receptor VIPR1 in the interplay between tumour cells and liver Kupffer cells. These experimental observations allow no conclusion about use in humans.",
+        "de": "Präklinische Studie mit Analyse von Patientenproben, Mausmodell und Zell-Kokulturen. Die Autoren untersuchen die Rolle des vasoaktiven intestinalen Peptids (VIP) und seines Rezeptors VIPR1 im Zusammenspiel von Tumorzellen und Kupffer-Zellen der Leber. Diese experimentellen Beobachtungen erlauben keine Schlüsse auf eine Anwendung beim Menschen.",
+        "nl": "Preklinische studie met analyse van patiëntmonsters, een muismodel en celcocultures. De auteurs onderzoeken de rol van vasoactief intestinaal peptide (VIP) en de receptor VIPR1 in de wisselwerking tussen tumorcellen en Kupffercellen in de lever. Deze experimentele waarnemingen laten geen conclusie toe over gebruik bij de mens."
+      }
+    },
     {
       "id": "2026-12-04-survodutide-hera-start",
       "date": "2026-12-04",

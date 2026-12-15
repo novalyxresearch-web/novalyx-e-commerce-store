@@ -1788,20 +1788,41 @@ const goToStripeCheckout = async (cartIn, zone = "FR") => {
    file : chemin du PDF dans /public (ex. "/coa/retatrutide-10mg.pdf").
    Laisse "" si tu n'as pas le fichier : le bouton "Vérifier" reste.
 ═══════════════════════════════════════════════════════════ */
-const COAS = {
-  glp3rt: {
-    size: "5mg",                 // le rapport ne concerne QUE le 5mg
-    sample: "GLP-3RT",           // nom exact écrit sur le rapport, ne pas modifier
-    batch: "NLR-2026-002",
-    task: "261945",
-    key: "RY6J7C4LRZUP",
-    url: "https://verify.janoshik.com/tests/261945-GLP3RT_RY6J7C4LRZUP",
-    purity: "99.784",
-    measured: "5.32 mg",
-    date: "2026-12-15",
-    file: "/coa/glp3rt-5mg-NLR-2026-002.pdf",
-  },
+/* HISTORIQUE : tous les rapports publiés, par produit, le PLUS RÉCENT EN PREMIER.
+   Nouveau lot = ajoute un bloc en HAUT de la liste du produit (ne supprime jamais les anciens).
+   La fiche produit affiche le premier (le lot en vente) ; la page Analyses les affiche tous. */
+const COA_HISTORY = {
+  glp3rt: [
+    {
+      size: "5mg",                 // le rapport ne concerne QUE le 5mg
+      sample: "GLP-3RT",           // nom exact écrit sur le rapport, ne pas modifier
+      batch: "NLR-2026-002",
+      task: "261945",
+      key: "RY6J7C4LRZUP",
+      url: "https://verify.janoshik.com/tests/261945-GLP3RT_RY6J7C4LRZUP",
+      purity: "99.784",
+      measured: "5.32 mg",
+      date: "2026-12-15",
+      file: "/coa/glp3rt-5mg-NLR-2026-002.pdf",
+    },
+    {
+      size: "5mg",
+      sample: "GLP-3RT",
+      batch: "NLR-2026-001",
+      task: "230722",
+      key: "X9RYPGHB1EGS",
+      url: "https://verify.janoshik.com/tests/230722-GLP3RT_X9RYPGHB1EGS",
+      purity: "99.008",
+      measured: "5.25 mg",
+      date: "2026-09-16",
+      file: "",
+    },
+  ],
 };
+/* Rapport du lot actuel de chaque produit (le premier de l'historique). */
+const COAS = Object.fromEntries(Object.entries(COA_HISTORY).map(([id, list]) => [id, list[0]]));
+/* Tous les rapports, du plus récent au plus ancien (page Analyses). */
+const ALL_COAS = Object.entries(COA_HISTORY).flatMap(([id, list]) => list.map((c, i) => ({ ...c, id, latest: i === 0 }))).sort((x, y) => y.date.localeCompare(x.date));
 /* Vente additionnelle « Souvent acheté avec : eau bactériostatique ».
    Laisse false tant que le paiement se fait par liens Stripe (un seul produit par paiement).
    Passe à true quand le paiement Bitcoin encaisse tout le panier d'un coup. */
@@ -2425,7 +2446,7 @@ a{color:inherit}
 
 /* coa table */
 .coa-row{display:grid;gap:10px;padding:22px 0;border-bottom:1px solid var(--line)}
-@media(min-width:900px){.coa-row{grid-template-columns:1.2fr .7fr .7fr 1fr auto;align-items:center;gap:20px}}
+@media(min-width:900px){.coa-row{grid-template-columns:1.2fr .7fr .7fr 1fr 190px;align-items:center;gap:20px}.coa-links{justify-content:flex-end}}
 .coa-label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 
 /* dark band */
@@ -3737,7 +3758,6 @@ const ProductsPage = ({ cur, openProduct, initialFilter, setProductFilter, lang 
 /* ─── ANALYSES (COA) ─────────────────────────────────────── */
 const COAPage = ({ lang, openProduct }) => {
   const FR = lang === "FR";
-  const withCoa = PRODUCTS.filter(p => COAS[p.id]);
   const pending = CATEGORY_ORDER.flatMap(c => PRODUCTS.filter(p => p.category === c && !COAS[p.id]));
   return (
     <section className="sec" style={{ paddingTop: 56 }}>
@@ -3746,20 +3766,22 @@ const COAPage = ({ lang, openProduct }) => {
         <h1 className="display" style={{ fontSize: "clamp(38px,6vw,64px)", marginBottom: 18 }}>{FR ? "Analyses publiées" : "Published analyses"}</h1>
         <p className="lead">{FR ? "Chaque rapport ci-dessous a été émis par Janoshik Analytical (République tchèque). Chaque lien ouvre le rapport original sur le site de Janoshik : il ne peut pas être modifié." : "Each report below was issued by Janoshik Analytical (Czech Republic). Each link opens the original report on Janoshik's website: it cannot be altered."}</p>
 
-        <div className="rule" style={{ marginTop: 44 }}>
-          {withCoa.map(p => {
-            const c = COAS[p.id];
+        <div className="mono muted" style={{ fontSize: 12.5, marginTop: 28 }}>{FR ? `${ALL_COAS.length} rapport${ALL_COAS.length > 1 ? "s" : ""} publié${ALL_COAS.length > 1 ? "s" : ""}, du plus récent au plus ancien` : `${ALL_COAS.length} report${ALL_COAS.length > 1 ? "s" : ""} published, newest first`}</div>
+        <div className="rule" style={{ marginTop: 16 }}>
+          {ALL_COAS.map(c => {
+            const p = PRODUCTS.find(x => x.id === c.id);
+            if (!p) return null;
             return (
-              <div className="coa-row" key={p.id}>
+              <div className="coa-row" key={c.id + c.task}>
                 <div>
-                  <div className="coa-label">{tp(lang, p.category)}</div>
+                  <div className="coa-label">{fmtDate(c.date, lang)} · {FR ? "Lot" : "Batch"} {c.batch}{c.latest ? (FR ? " · lot actuel" : " · current batch") : ""}</div>
                   <button style={{ fontFamily: "var(--serif)", fontSize: 26, textAlign: "left" }} onClick={() => openProduct(p)}>{pn(p)} {c.size.replace("mg", " mg")}</button>
                   <div className="mono muted" style={{ fontSize: 11.5 }}>{FR ? "Nom sur le rapport" : "Name on report"} : {c.sample}</div>
                 </div>
                 <div><div className="coa-label">{FR ? "Pureté HPLC" : "HPLC purity"}</div><div className="mono">{pct(c.purity, lang)}</div></div>
                 <div><div className="coa-label">{FR ? "Mesuré" : "Measured"}</div><div className="mono">{num(c.measured, lang)}</div></div>
                 <div><div className="coa-label">{FR ? "Tâche · clé" : "Task · key"}</div><div className="mono" style={{ fontSize: 13 }}>#{c.task} · {c.key}</div></div>
-                <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                <div className="coa-links" style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
                   <a className="link" href={coaLink(c)} target="_blank" rel="noopener noreferrer">{FR ? "Voir le rapport" : "View report"}</a>
                   {c.file && <a className="link" href={c.file} target="_blank" rel="noopener noreferrer">PDF</a>}
                 </div>

@@ -1792,14 +1792,14 @@ const COAS = {
   glp3rt: {
     size: "5mg",                 // le rapport ne concerne QUE le 5mg
     sample: "GLP-3RT",           // nom exact écrit sur le rapport, ne pas modifier
-    batch: "NLR-2026-001",
-    task: "230722",
-    key: "X9RYPGHB1EGS",
-    url: "https://verify.janoshik.com/tests/230722-GLP3RT_X9RYPGHB1EGS",
-    purity: "99.008",
-    measured: "5.25 mg",
-    date: "2026-09-16",
-    file: "",
+    batch: "NLR-2026-002",
+    task: "261945",
+    key: "RY6J7C4LRZUP",
+    url: "https://verify.janoshik.com/tests/261945-GLP3RT_RY6J7C4LRZUP",
+    purity: "99.784",
+    measured: "5.32 mg",
+    date: "2026-12-15",
+    file: "/coa/glp3rt-5mg-NLR-2026-002.pdf",
   },
 };
 /* Vente additionnelle « Souvent acheté avec : eau bactériostatique ».
@@ -1830,13 +1830,13 @@ const PREORDER_OPEN = {};
 const preOpen = (p, size) => (PREORDER_OPEN[p.id] || []).includes(size);
 const orderable = (p, size) => inStock(p, size) || preOpen(p, size);
 /* Date annoncée du prochain lot (affichée à la place du bouton d'achat). */
-const NEXT_LOT = { glp3rt: { "5mg": ["fin décembre 2026", "end of December 2026"] }, ghk: { "*": ["fin janvier 2027", "end of January 2027"] } };
+const NEXT_LOT = { ghk: { "*": ["fin janvier 2027", "end of January 2027"] } };
 const nextLot = (p, size, FR) => { const n = NEXT_LOT[p.id]; const x = n && (n[size] || n["*"]); return x ? x[FR ? 0 : 1] : null; };
 const soonLabel = (p, FR) => { const vs = visVariants(p); const vv = vs.find(v => nextLot(p, v.size, FR)); const d = vv ? nextLot(p, vv.size, FR) : null; return d ? (FR ? "Prochain lot : " : "Next batch: ") + d : (FR ? "À venir" : "Coming soon"); };
 const canBuy = (p) => visVariants(p).some(v => orderable(p, v.size));
 /* Flacons restants du lot analysé. Valeur de secours ; le vrai chiffre arrive de /api/stock
    (stock de départ − ventes payées par carte et Bitcoin) et se met à jour tout seul. */
-const STOCK_LEFT = { glp3rt: 1, "bac-water": 1 };
+const STOCK_LEFT = { glp3rt: 10, "bac-water": 1 };
 /* Minimum de flacons pour un produit SUR COMMANDE : la commande rembourse au moins les 2 boîtes
    achetées au fournisseur (+ part de livraison). Le test Janoshik reste avancé par Novalyx.
    Recalculé à partir du fichier novalyx-calcul-prix.xlsx — à garder identique dans api/checkout.mjs. */
@@ -5359,7 +5359,7 @@ export default function App({ initialPath } = {}) {
             <span className="ticker-set" key={k}>
               {(FR ? [
                 "Usage recherche uniquement — pas pour usage humain ou vétérinaire",
-                "GLP-3RT · lot NLR-2026-001 analysé par Janoshik : 99,008 %",
+                "GLP-3RT · lot NLR-2026-002 analysé par Janoshik : 99,784 %",
                 "Livraison suivie depuis Paris",
                 ...(CONFIG.BTC_ON ? ["Payez en Bitcoin : −5 % sur votre commande"] : []),
                 CONFIG.BTC_ON ? "Vente en gros : kits de 10 flacons" : "Rapports d'analyse vérifiables",
@@ -5368,7 +5368,7 @@ export default function App({ initialPath } = {}) {
                 "Entreprise française · Paris",
               ] : [
                 "Research use only — not for human or veterinary use",
-                "GLP-3RT · batch NLR-2026-001 analysed by Janoshik: 99.008%",
+                "GLP-3RT · batch NLR-2026-002 analysed by Janoshik: 99.784%",
                 "Tracked shipping from Paris",
                 ...(CONFIG.BTC_ON ? ["Pay with Bitcoin: −5% on your order"] : []),
                 CONFIG.BTC_ON ? "Wholesale: kits of 10 vials" : "Verifiable analysis reports",

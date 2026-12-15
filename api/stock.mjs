@@ -8,27 +8,31 @@
    Les virements bancaires ne sont pas payés au moment de la commande :
    ils se retirent à la main avec MANUAL_SOLD ci-dessous.
 
-   Pour un NOUVEAU lot : changer START_STOCK et START_DATE (et remettre MANUAL_SOLD à 0).
+   Pour un NOUVEAU lot : changer START_STOCK et START_DATE DU PRODUIT concerné (et remettre son MANUAL_SOLD à 0).
 
    Variables d'environnement utilisées (déjà présentes) : STRIPE_SECRET_KEY, BTCPAY_URL, BTCPAY_STORE_ID, BTCPAY_API_KEY.
    Facultatif : BTCPAY_READ_KEY, une clé BTCPay avec la permission « voir les factures »,
    si la clé principale ne peut que créer des factures.
 ═══════════════════════════════════════════════════════════ */
 
-export const START_STOCK = { glp3rt: 1, "bac-water": 1 };   // en KITS de 10 flacons (mode gros)
-export const START_DATE = "2026-11-08T19:00:00Z";            // ventes comptées à partir de ce moment
+export const START_STOCK = { glp3rt: 10, "bac-water": 1 };   // en KITS de 10 flacons (mode gros) — GLP-3RT : lot NLR-2026-002
+// Ventes comptées à partir de ce moment, PAR PRODUIT (chaque produit a son propre lot).
+export const START_DATE = { glp3rt: "2026-12-15T11:46:00Z", "bac-water": "2026-11-08T19:00:00Z" };
 export const MANUAL_SOLD = { glp3rt: 0, "bac-water": 0 };               // virements payés, ventes hors site…
 // Formats qui puisent dans le stock, et combien de flacons chacun retire.
 const UNITS = { glp3rt: { "5mg": 1 }, "bac-water": { "3ml vial": 1 } };   // 1 unité = 1 kit de 10 flacons
 
 // Le Kit GLP-3RT retire aussi des flacons de GLP-3RT du stock (garder identique à KIT_UNITS dans src/App.jsx).
 const KIT_UNITS = {};
-const addSold = (sold, l) => {
-  if (UNITS[l.id]) sold[l.id] = (sold[l.id] || 0) + unitsOf(l.id, l.size, l.qty);
-  if (KIT_UNITS[l.id]) sold.glp3rt = (sold.glp3rt || 0) + (KIT_UNITS[l.id][l.size] || 0) * (Number(l.qty) || 0);
+const toUnix = (d) => Math.floor(Date.parse(d) / 1000);
+const startOf = (id) => toUnix(START_DATE[id]);
+// `t` = date de la commande (secondes) : une vente compte seulement pour le lot en cours du produit.
+const addSold = (sold, l, t) => {
+  if (UNITS[l.id] && t >= startOf(l.id)) sold[l.id] = (sold[l.id] || 0) + unitsOf(l.id, l.size, l.qty);
+  if (KIT_UNITS[l.id] && t >= startOf("glp3rt")) sold.glp3rt = (sold.glp3rt || 0) + (KIT_UNITS[l.id][l.size] || 0) * (Number(l.qty) || 0);
 };
 
-const startUnix = () => Math.floor(Date.parse(START_DATE) / 1000);
+const startUnix = () => Math.min(...Object.values(START_DATE).map(toUnix));
 const unitsOf = (id, size, qty) => (UNITS[id] && UNITS[id][size] ? UNITS[id][size] * (Number(qty) || 0) : 0);
 
 /* Format compact écrit par /api/card : "glp3rt|5mg|2;bac-water|3ml vial|2" */
@@ -45,7 +49,7 @@ async function soldStripe(key, sold) {
     const d = await r.json();
     for (const s of d.data || []) {
       if (s.payment_status !== "paid") continue;
-      for (const l of decodeItems(s.metadata && s.metadata.items)) addSold(sold, l);
+      for (const l of decodeItems(s.metadata && s.metadata.items)) addSold(sold, l, s.created || 0);
     }
     after = d.has_more && d.data.length ? d.data[d.data.length - 1].id : null;
   } while (after && ++pages < 20);
@@ -61,7 +65,8 @@ async function soldBtc(env, sold) {
   const list = await r.json();
   for (const inv of Array.isArray(list) ? list : []) {
     const lines = inv.metadata && Array.isArray(inv.metadata.lines) ? inv.metadata.lines : [];
-    for (const l of lines) if (l) addSold(sold, l);
+    const t = Number(inv.createdTime) || 0;
+    for (const l of lines) if (l) addSold(sold, l, t);
   }
 }
 

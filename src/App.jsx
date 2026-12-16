@@ -1823,6 +1823,12 @@ const COA_HISTORY = {
 const COAS = Object.fromEntries(Object.entries(COA_HISTORY).map(([id, list]) => [id, list[0]]));
 /* Tous les rapports, du plus récent au plus ancien (page Analyses). */
 const ALL_COAS = Object.entries(COA_HISTORY).flatMap(([id, list]) => list.map((c, i) => ({ ...c, id, latest: i === 0 }))).sort((x, y) => y.date.localeCompare(x.date));
+/* Page Analyses : un bloc par molécule (la molécule au rapport le plus récent en premier),
+   et dans chaque bloc les lots du plus récent au plus ancien. Les molécules ne sont jamais mélangées. */
+const COA_GROUPS = Object.entries(COA_HISTORY)
+  .map(([id, list]) => ({ id, list: [...list].sort((x, y) => y.date.localeCompare(x.date)).map((c, i) => ({ ...c, id, latest: i === 0 })) }))
+  .filter(g => g.list.length)
+  .sort((a, b) => b.list[0].date.localeCompare(a.list[0].date));
 /* Vente additionnelle « Souvent acheté avec : eau bactériostatique ».
    Laisse false tant que le paiement se fait par liens Stripe (un seul produit par paiement).
    Passe à true quand le paiement Bitcoin encaisse tout le panier d'un coup. */
@@ -3766,29 +3772,35 @@ const COAPage = ({ lang, openProduct }) => {
         <h1 className="display" style={{ fontSize: "clamp(38px,6vw,64px)", marginBottom: 18 }}>{FR ? "Analyses publiées" : "Published analyses"}</h1>
         <p className="lead">{FR ? "Chaque rapport ci-dessous a été émis par Janoshik Analytical (République tchèque). Chaque lien ouvre le rapport original sur le site de Janoshik : il ne peut pas être modifié." : "Each report below was issued by Janoshik Analytical (Czech Republic). Each link opens the original report on Janoshik's website: it cannot be altered."}</p>
 
-        <div className="mono muted" style={{ fontSize: 12.5, marginTop: 28 }}>{FR ? `${ALL_COAS.length} rapport${ALL_COAS.length > 1 ? "s" : ""} publié${ALL_COAS.length > 1 ? "s" : ""}, du plus récent au plus ancien` : `${ALL_COAS.length} report${ALL_COAS.length > 1 ? "s" : ""} published, newest first`}</div>
-        <div className="rule" style={{ marginTop: 16 }}>
-          {ALL_COAS.map(c => {
-            const p = PRODUCTS.find(x => x.id === c.id);
-            if (!p) return null;
-            return (
-              <div className="coa-row" key={c.id + c.task}>
-                <div>
-                  <div className="coa-label">{fmtDate(c.date, lang)} · {FR ? "Lot" : "Batch"} {c.batch}{c.latest ? (FR ? " · lot actuel" : " · current batch") : ""}</div>
-                  <button style={{ fontFamily: "var(--serif)", fontSize: 26, textAlign: "left" }} onClick={() => openProduct(p)}>{pn(p)} {c.size.replace("mg", " mg")}</button>
-                  <div className="mono muted" style={{ fontSize: 11.5 }}>{FR ? "Nom sur le rapport" : "Name on report"} : {c.sample}</div>
-                </div>
-                <div><div className="coa-label">{FR ? "Pureté HPLC" : "HPLC purity"}</div><div className="mono">{pct(c.purity, lang)}</div></div>
-                <div><div className="coa-label">{FR ? "Mesuré" : "Measured"}</div><div className="mono">{num(c.measured, lang)}</div></div>
-                <div><div className="coa-label">{FR ? "Tâche · clé" : "Task · key"}</div><div className="mono" style={{ fontSize: 13 }}>#{c.task} · {c.key}</div></div>
-                <div className="coa-links" style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-                  <a className="link" href={coaLink(c)} target="_blank" rel="noopener noreferrer">{FR ? "Voir le rapport" : "View report"}</a>
-                  {c.file && <a className="link" href={c.file} target="_blank" rel="noopener noreferrer">PDF</a>}
-                </div>
+        <div className="mono muted" style={{ fontSize: 12.5, marginTop: 28 }}>{FR ? `${ALL_COAS.length} rapport${ALL_COAS.length > 1 ? "s" : ""} publié${ALL_COAS.length > 1 ? "s" : ""}, classés par molécule, du lot le plus récent au plus ancien` : `${ALL_COAS.length} report${ALL_COAS.length > 1 ? "s" : ""} published, grouped by compound, newest batch first`}</div>
+        {COA_GROUPS.map(g => {
+          const p = PRODUCTS.find(x => x.id === g.id);
+          if (!p) return null;
+          return (
+            <section key={g.id} style={{ marginTop: 44 }}>
+              <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(26px,3.4vw,34px)", fontWeight: 400, marginBottom: 6 }}>{pn(p)}</h2>
+              <div className="mono muted" style={{ fontSize: 12 }}>{FR ? `${g.list.length} rapport${g.list.length > 1 ? "s" : ""}` : `${g.list.length} report${g.list.length > 1 ? "s" : ""}`}</div>
+              <div className="rule" style={{ marginTop: 12 }}>
+                {g.list.map(c => (
+                  <div className="coa-row" key={c.id + c.task}>
+                    <div>
+                      <div className="coa-label">{fmtDate(c.date, lang)} · {FR ? "Lot" : "Batch"} {c.batch}{c.latest ? (FR ? " · lot actuel" : " · current batch") : ""}</div>
+                      <button style={{ fontFamily: "var(--serif)", fontSize: 22, textAlign: "left" }} onClick={() => openProduct(p)}>{pn(p)} {c.size.replace("mg", " mg")}</button>
+                      <div className="mono muted" style={{ fontSize: 11.5 }}>{FR ? "Nom sur le rapport" : "Name on report"} : {c.sample}</div>
+                    </div>
+                    <div><div className="coa-label">{FR ? "Pureté HPLC" : "HPLC purity"}</div><div className="mono">{pct(c.purity, lang)}</div></div>
+                    <div><div className="coa-label">{FR ? "Mesuré" : "Measured"}</div><div className="mono">{num(c.measured, lang)}</div></div>
+                    <div><div className="coa-label">{FR ? "Tâche · clé" : "Task · key"}</div><div className="mono" style={{ fontSize: 13 }}>#{c.task} · {c.key}</div></div>
+                    <div className="coa-links" style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                      <a className="link" href={coaLink(c)} target="_blank" rel="noopener noreferrer">{FR ? "Voir le rapport" : "View report"}</a>
+                      {c.file && <a className="link" href={c.file} target="_blank" rel="noopener noreferrer">PDF</a>}
+                    </div>
+                  </div>
+                ))}
               </div>
-            );
-          })}
-        </div>
+            </section>
+          );
+        })}
         <p className="muted" style={{ fontSize: 13, marginTop: 20, maxWidth: 720, lineHeight: 1.7 }}>
           {FR ? "Analyses commandées par Novalyx sur ses propres lots. Chaque nouveau lot est analysé à son tour et son rapport est publié ici." : "Analyses ordered by Novalyx on its own batches. Each new batch is analysed in turn and its report is published here."}
         </p>

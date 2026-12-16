@@ -2771,7 +2771,7 @@ const Footer = ({ go, lang, onCookies }) => {
           </div>
           <div>
             <h4>Novalyx</h4>
-            <button onClick={() => go("coa")}>{FR ? "COA (analyses)" : "COA (lab reports)"}</button>
+            <button onClick={() => go("coa")}>COA</button>
             <button onClick={() => go("learning")}>{FR ? "Fiches composés" : "Compound notes"}</button>
             <button onClick={() => go("veille")}>{FR ? "Veille scientifique" : "Scientific watch"}</button>
             <button onClick={() => go("about")}>{FR ? "Méthode" : "Method"}</button>
@@ -3768,8 +3768,8 @@ const COAPage = ({ lang, openProduct }) => {
   return (
     <section className="sec" style={{ paddingTop: 56 }}>
       <div className="wrap">
-        <div className="eyebrow" style={{ marginBottom: 14 }}>{FR ? "Transparence" : "Transparency"}</div>
-        <h1 className="display" style={{ fontSize: "clamp(38px,6vw,64px)", marginBottom: 18 }}>{FR ? "Analyses publiées" : "Published analyses"} <span style={{ whiteSpace: "nowrap" }}>(COA)</span></h1>
+        <div className="eyebrow" style={{ marginBottom: 14 }}>{FR ? "Certificats d'analyse publiés" : "Published certificates of analysis"}</div>
+        <h1 className="display" style={{ fontSize: "clamp(38px,6vw,64px)", marginBottom: 18 }}>COA</h1>
         <p className="lead">{FR ? "Chaque rapport ci-dessous a été émis par Janoshik Analytical (République tchèque). Chaque lien ouvre le rapport original sur le site de Janoshik : il ne peut pas être modifié." : "Each report below was issued by Janoshik Analytical (Czech Republic). Each link opens the original report on Janoshik's website: it cannot be altered."}</p>
 
         <div className="mono muted" style={{ fontSize: 12.5, marginTop: 28 }}>{FR ? `${ALL_COAS.length} rapport${ALL_COAS.length > 1 ? "s" : ""} publié${ALL_COAS.length > 1 ? "s" : ""}, classés par molécule, du lot le plus récent au plus ancien` : `${ALL_COAS.length} report${ALL_COAS.length > 1 ? "s" : ""} published, grouped by compound, newest batch first`}</div>
@@ -5589,7 +5589,7 @@ const XL_DE = {
 "Analysed and published.": "Analysiert und veröffentlicht.",
 "Analysed product · published batch": "Analysiertes Produkt · veröffentlichte Charge",
 "Analyses": "Analysen",
-"COA (lab reports)": "COA (Laborberichte)",
+"Published certificates of analysis": "Veröffentlichte Analysezertifikate",
 "Batch": "Charge",
 "Batch selection": "Chargenauswahl",
 "Bioregulators": "Bioregulatoren",
@@ -6405,7 +6405,7 @@ const XL_NL = {
 "Analysed and published.": "Geanalyseerd en gepubliceerd.",
 "Analysed product · published batch": "Geanalyseerd product · gepubliceerde batch",
 "Analyses": "Analyses",
-"COA (lab reports)": "COA (labrapporten)",
+"Published certificates of analysis": "Gepubliceerde analysecertificaten",
 "Analyses ordered by Novalyx on its own batches. Each new batch is analysed in turn and its report is published here.": "Analyses die Novalyx op zijn eigen batches laat uitvoeren. Elke nieuwe batch wordt op zijn beurt geanalyseerd en het rapport wordt hier gepubliceerd.",
 "Analysis date": "Analysedatum",
 "Analysis ordered by Novalyx on its {#}mg batch. The original report can be viewed at any time on Janoshik's website.": "Analyse die Novalyx op zijn batch van {#}mg liet uitvoeren. Het originele rapport is altijd in te zien op de website van Janoshik.",

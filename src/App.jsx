@@ -347,7 +347,7 @@ GLOBAL_FR["Purity (HPLC):"] = "Pureté (HPLC) :";
 GLOBAL_FR["Endotoxins:"] = "Endotoxines :";
 GLOBAL_FR["RESEARCH USE DECLARATION"] = "DÉCLARATION D'USAGE RECHERCHE";
 GLOBAL_FR["RESEARCH USE ONLY"] = "USAGE RECHERCHE UNIQUEMENT";
-GLOBAL_FR["Per-batch COA: identity, purity, net content, endotoxins, heavy metals. Published when the batch is received."] = "COA par lot : identité, pureté, quantité, endotoxines, métaux lourds. Publié à réception du lot.";
+GLOBAL_FR["Per-batch COA: identity, purity, net content, endotoxins. Published when the batch is received."] = "COA par lot : identité, pureté, quantité, endotoxines. Publié à réception du lot.";
 
 
 /* ─── PRODUCTS ───────────────────────────────────────────── */
@@ -1712,7 +1712,7 @@ const PRODUCTS_ALL = [
    ⚠ Les mêmes prix et formats sont dans api/checkout.mjs (PRICES) : ils doivent rester identiques. */
 const WS = true;
 /* Analyses prévues pour chaque lot en précommande (le rapport est publié à réception du lot). Le GLP-3RT 5 mg garde son rapport Janoshik. */
-const BATCH_TESTS_EN = "Per-batch COA: identity, purity, net content, endotoxins, heavy metals. Published when the batch is received.";
+const BATCH_TESTS_EN = "Per-batch COA: identity, purity, net content, endotoxins. Published when the batch is received.";
 const KIT_SIZE = 10;
 const LAB_VERIFY = "https://www.pristinbio.com/verifyrpt";   // page de vérification des rapports du laboratoire
 const WHOLESALE = {

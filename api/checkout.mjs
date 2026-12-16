@@ -18,15 +18,15 @@
 const PRICES = {
  "glp3rt": { "5mg": 100, "10mg": 140 },
  "ghk": { "50mg": 120 },
- "motsc": { "10mg": 130 },
- "bpc157": { "10mg": 140 },
- "tb500": { "5mg": 150 },
- "semax": { "5mg": 110 },
- "selank": { "5mg": 110 },
- "kpv": { "10mg": 110 },
- "formula03": { "70mg total": 270 },
- "formula04": { "80mg total": 340 },
- "tesamorelin": { "5mg": 200 }
+ "motsc": { "10mg": 150 },
+ "bpc157": { "10mg": 160 },
+ "tb500": { "5mg": 170 },
+ "semax": { "5mg": 130 },
+ "selank": { "5mg": 130 },
+ "kpv": { "10mg": 130 },
+ "formula03": { "70mg total": 310 },
+ "formula04": { "80mg total": 380 },
+ "tesamorelin": { "5mg": 230 }
 };
 // MODE GROS : chaque quantité = un KIT de 10 flacons. Pas de remise par quantité, pas de minimum.
 

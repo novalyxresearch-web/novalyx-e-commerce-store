@@ -1714,7 +1714,7 @@ const WS = true;
 /* Analyses prévues pour chaque lot en précommande (le rapport est publié à réception du lot). Le GLP-3RT 5 mg garde son rapport Janoshik. */
 const BATCH_TESTS_EN = "Per-batch COA: identity, purity, net content, endotoxins. Published when the batch is received.";
 const KIT_SIZE = 10;
-const LAB_VERIFY = "https://www.pristinbio.com/verifyrpt";   // page de vérification des rapports du laboratoire
+const LAB_VERIFY = "https://janoshik.com/verify/";   // page de vérification des rapports du laboratoire (Janoshik)
 const WHOLESALE = {
   glp3rt:    { "5mg": 100, "10mg": 140 },
   ghk:       { "50mg": 120 },

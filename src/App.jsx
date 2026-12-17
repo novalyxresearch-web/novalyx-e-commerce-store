@@ -2888,7 +2888,11 @@ const QuickAdd = ({ p, cur, lang }) => {
   const [sz, setSz] = useState(opts[0] ? opts[0].size : "");
   const [done, setDone] = useState(false);
   if (!add) return null;
-  if (opts.length === 0) return <div className="qa" onClick={(e) => e.stopPropagation()}><button type="button" className="qa-btn" disabled style={{ opacity: .6, cursor: "default" }}>{soonLabel(p, FR)}</button></div>;
+  if (opts.length === 0) {
+    /* Format avec « Me prévenir » : le bouton ouvre la fiche (le clic remonte à la carte), où se trouve le formulaire. */
+    if (visVariants(p).some(v => NOTIFY_ON(p, v.size))) return <div className="qa"><button type="button" className="qa-btn">{FR ? "Me prévenir" : "Notify me"} · {soonLabel(p, FR)}</button></div>;
+    return <div className="qa" onClick={(e) => e.stopPropagation()}><button type="button" className="qa-btn" disabled style={{ opacity: .6, cursor: "default" }}>{soonLabel(p, FR)}</button></div>;
+  }
   const v = opts.find(o => o.size === sz) || opts[0];
   const go = (e) => { e.stopPropagation(); add(p, v, 1, false); setDone(true); setTimeout(() => setDone(false), 1600); };
   return (
@@ -3016,7 +3020,7 @@ const GuideBox = ({ lang }) => {
 };
 
 /* « Me prévenir » proposé uniquement sur ces formats (les autres affichent juste « À venir », sans formulaire). */
-const NOTIFY_FORMATS = { glp3rt: ["5mg"] };
+const NOTIFY_FORMATS = { glp3rt: ["5mg"], ghk: ["50mg"] };
 const NOTIFY_ON = (p, size) => (NOTIFY_FORMATS[p.id] || []).includes(size);
 
 /* ─── « ME PRÉVENIR » : e-mail laissé sur un produit à venir (envoyé à /api/alert) ─── */

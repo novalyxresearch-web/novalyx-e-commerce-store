@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aqualyx Lab Solutions · Eau bactériostatique de laboratoire</title>
-<meta name="description" content="Eau bactériostatique 0,9 % d'alcool benzylique en kit de 10 flacons de 3 ml, pour usage en laboratoire. Chaque lot analysé par un laboratoire indépendant avant la vente.">
+<meta name="description" id="meta-desc" content="Eau bactériostatique 0,9 % d'alcool benzylique en kit de 10 flacons de 3 ml, pour usage en laboratoire. Chaque lot analysé par un laboratoire indépendant avant la vente.">
 <meta name="theme-color" content="#040C1C">
 <link rel="canonical" href="https://aqualyxlab.com/">
 <meta property="og:type" content="website"><meta property="og:title" content="Aqualyx Lab Solutions"><meta property="og:description" content="L'eau de laboratoire, analysée avant d'être vendue."><meta property="og:url" content="https://aqualyxlab.com/"><meta property="og:image" content="https://aqualyxlab.com/img/kit-3ml-web.jpg">
@@ -14,14 +14,14 @@
 <body>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t" hidden>
   <div class="gate-card">
-    <img src="img/aqualyx-lockup.png" alt="Aqualyx Lab Solutions" width="241" height="34">
-    <h2 id="gate-t">Site réservé à un usage de laboratoire</h2>
-    <p>Aqualyx vend des solutions pour la préparation de réactifs en laboratoire. Avant d'entrer, confirmez les trois points ci-dessous.</p>
-    <label class="gchk"><input type="checkbox" class="gc"><span>J'ai 18 ans ou plus.</span></label>
-    <label class="gchk"><input type="checkbox" class="gc"><span>Je suis un professionnel ou un chercheur (laboratoire, entreprise, établissement).</span></label>
-    <label class="gchk"><input type="checkbox" class="gc"><span>Ces produits serviront uniquement en laboratoire, jamais pour un usage humain ou vétérinaire.</span></label>
-    <button class="btn btn-p press" id="gate-go" type="button" disabled>Entrer sur le site</button>
-    <a class="gate-out" href="https://www.google.com/">Quitter</a>
+    <div class="gate-top"><img src="img/aqualyx-lockup.png" alt="Aqualyx Lab Solutions" width="241" height="34"><div class="lang" role="group" data-ia="aria-label:lang" aria-label="Langue"></div></div>
+    <h2 id="gate-t" data-i="g.t">Site réservé à un usage de laboratoire</h2>
+    <p data-i="g.p">Aqualyx vend des solutions pour la préparation de réactifs en laboratoire. Avant d'entrer, confirmez les trois points ci-dessous.</p>
+    <label class="gchk"><input type="checkbox" class="gc"><span data-i="g.c1">J'ai 18 ans ou plus.</span></label>
+    <label class="gchk"><input type="checkbox" class="gc"><span data-i="g.c2">Je suis un professionnel ou un chercheur (laboratoire, entreprise, établissement).</span></label>
+    <label class="gchk"><input type="checkbox" class="gc"><span data-i="g.c3">Ces produits serviront uniquement en laboratoire, jamais pour un usage humain ou vétérinaire.</span></label>
+    <button class="btn btn-p press" id="gate-go" type="button" disabled data-i="g.go">Entrer sur le site</button>
+    <a class="gate-out" href="https://www.google.com/" data-i="g.out">Quitter</a>
   </div>
 </div>
 <style>
@@ -202,60 +202,74 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
 @media (prefers-reduced-motion:reduce){.press,.press:active{transition:none;transform:none}summary svg{transition:none}}
 @media (prefers-reduced-transparency:reduce){.nav{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media (prefers-contrast:more){:root{--line:rgba(200,220,255,.5);--ink2:#D4E2F5}}
+<style>
+/* language switch (same idea as Novalyx: FR · EN · DE · NL) */
+.lang{display:flex;gap:2px;font-family:var(--m);font-size:.75rem;letter-spacing:.08em}
+.lang button{min-width:40px;min-height:40px;padding:0 6px;border:0;border-radius:99px;background:transparent;color:var(--ink3);cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
+.lang button:hover{color:var(--ink)}
+.lang button.on{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--cyan)}
+.navr .lang{align-items:center}
+@media(max-width:860px){.navr .lang{display:none}}
+.menu .lang{border-top:1px solid var(--line);margin-top:6px;padding:6px 4px 0}
+.menu .lang button{min-height:44px}
+.gate-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.gate-card .gate-top img{margin-bottom:0}
+.gate-top .lang button{min-width:36px}
 </style>
 
 <header class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="/" aria-label="Aqualyx Lab Solutions, accueil"><img src="img/aqualyx-lockup.png" alt="" width="241" height="34" style="height:34px;width:auto"></a>
-  <nav class="links" aria-label="Navigation principale"><a href="#produits">Produits</a><a href="#analyses">Analyses</a><a href="#methode">Méthode</a><a href="#faq">FAQ</a></nav>
+  <a class="brand" href="/" data-ia="aria-label:a.home" aria-label="Aqualyx Lab Solutions, accueil"><img src="img/aqualyx-lockup.png" alt="" width="241" height="34" style="height:34px;width:auto"></a>
+  <nav class="links" data-ia="aria-label:a.nav" aria-label="Navigation principale"><a href="#produits" data-i="n.prod">Produits</a><a href="#analyses" data-i="n.ana">Analyses</a><a href="#methode" data-i="n.meth">Méthode</a><a href="#faq" data-i="n.faq">FAQ</a></nav>
   <div class="navr">
-    <button class="icon-btn menu-btn press" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button>
+    <div class="lang" role="group" data-ia="aria-label:lang" aria-label="Langue"></div>
+    <button class="icon-btn menu-btn press" id="menuBtn" data-ia="aria-label:a.menu" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button>
   </div>
 </div>
-<div class="menu" id="menu" hidden><a href="#produits">Produits</a><a href="#analyses">Analyses</a><a href="#methode">Méthode</a><a href="#faq">FAQ</a></div>
+<div class="menu" id="menu" hidden><a href="#produits" data-i="n.prod">Produits</a><a href="#analyses" data-i="n.ana">Analyses</a><a href="#methode" data-i="n.meth">Méthode</a><a href="#faq" data-i="n.faq">FAQ</a><div class="lang" role="group" data-ia="aria-label:lang" aria-label="Langue"></div></div>
 </header>
 
 <main>
 <section class="hero"><img class="hex" src="img/aqualyx-hex.png" alt="" aria-hidden="true" width="581" height="390"><div class="wrap">
   <img class="hero-logo" src="img/aqualyx-logo.png" alt="Aqualyx Lab Solutions" width="720" height="368">
-  <h1>Aucun lot n'est mis en vente avant le rapport du laboratoire.</h1>
-  <p class="lead">Eau stérile à 0,9 % d'alcool benzylique, en kit de 10 flacons de 3 ml : 79,99 €, livraison offerte. Les résultats du premier lot seront publiés ici, avec son numéro, avant la mise en vente.</p>
-  <div class="ctas"><a class="btn btn-p press" href="#produits">Voir les produits</a><a class="btn btn-s press" href="#analyses">Voir les contrôles</a></div>
-  <div class="pills"><span class="pill">Kits de 10 flacons</span><span class="pill">Livraison offerte en France</span><span class="pill">Usage laboratoire uniquement</span></div>
+  <h1 data-i="h.t">Aucun lot n'est mis en vente avant le rapport du laboratoire.</h1>
+  <p class="lead" data-i="h.lead">Eau stérile à 0,9 % d'alcool benzylique, en kit de 10 flacons de 3 ml : 79,99 €, livraison offerte. Les résultats du premier lot seront publiés ici, avec son numéro, avant la mise en vente.</p>
+  <div class="ctas"><a class="btn btn-p press" href="#produits" data-i="h.c1">Voir les produits</a><a class="btn btn-s press" href="#analyses" data-i="h.c2">Voir les contrôles</a></div>
+  <div class="pills"><span class="pill" data-i="h.p1">Kits de 10 flacons</span><span class="pill" data-i="h.p2">Livraison offerte en France</span><span class="pill" data-i="h.p3">Usage laboratoire uniquement</span></div>
 </div></section>
 
 <section class="sec" id="produits"><div class="wrap">
-  <div class="sechead"><h2>Pour l'instant, un seul produit.</h2><p>L'eau bactériostatique en 3 ml. Le 10 ml et l'eau à l'acide acétique viendront ensuite, chacun avec ses propres analyses.</p></div>
+  <div class="sechead"><h2 data-i="p.t">Pour l'instant, un seul produit.</h2><p data-i="p.s">L'eau bactériostatique en 3 ml. Le 10 ml et l'eau à l'acide acétique viendront ensuite, chacun avec ses propres analyses.</p></div>
   <div class="products">
-    <button class="prod main press" data-open="bac" aria-label="Eau bactériostatique 3 ml, voir le détail">
-      <span class="art photo"><img src="img/kit-3ml-web.jpg" alt="Kit de 10 flacons d'eau bactériostatique Aqualyx 3 ml" width="1600" height="893" loading="eager"></span>
+    <button class="prod main press" data-open="bac" data-ia="aria-label:p1.a" aria-label="Eau bactériostatique 3 ml, voir le détail">
+      <span class="art photo"><img src="img/kit-3ml-web.jpg" data-ia="alt:p1.alt" alt="Kit de 10 flacons d'eau bactériostatique Aqualyx 3 ml" width="1600" height="893" loading="eager"></span>
       <span class="body">
-        <span class="status"><span class="dot"></span>Analyses à venir</span>
-        <h3>Eau bactériostatique</h3>
-        <span class="sub">Eau stérile · 0,9 % d'alcool benzylique · flacons de 3 ml</span>
-        <span class="price">79,99 € <small>le kit de 10 · livraison offerte</small></span>
-        <span class="sub">soit 8 € le flacon · 2,67 € le ml</span>
-        <span class="more">Voir le détail →</span>
+        <span class="status"><span class="dot"></span><span data-i="st.pend">Analyses à venir</span></span>
+        <h3 data-i="p1.t">Eau bactériostatique</h3>
+        <span class="sub" data-i="p1.s">Eau stérile · 0,9 % d'alcool benzylique · flacons de 3 ml</span>
+        <span class="price"><span data-i="p1.pr">79,99 €</span> <small data-i="kit">le kit de 10 · livraison offerte</small></span>
+        <span class="sub" data-i="p1.u">soit 8 € le flacon · 2,67 € le ml</span>
+        <span class="more" data-i="more">Voir le détail →</span>
       </span>
     </button>
     <div style="display:grid;gap:16px">
-    <div class="prod soon" aria-label="Eau bactériostatique 10 ml, bientôt">
-      <span class="art photo"><img src="img/kit-10ml-web.jpg" alt="Kit de 10 flacons d'eau bactériostatique Aqualyx 10 ml" width="1600" height="893" loading="lazy"></span>
+    <div class="prod soon" data-ia="aria-label:p2.a" aria-label="Eau bactériostatique 10 ml, bientôt">
+      <span class="art photo"><img src="img/kit-10ml-web.jpg" data-ia="alt:p2.alt" alt="Kit de 10 flacons d'eau bactériostatique Aqualyx 10 ml" width="1600" height="893" loading="lazy"></span>
       <span class="body">
-        <span class="status soon"><span class="dot"></span>Bientôt</span>
-        <h3>Eau bactériostatique 10 ml</h3>
-        <span class="sub">10 flacons de 10 ml, soit 100 ml.</span>
-        <span class="price">94,99 € <small>le kit de 10 · livraison offerte</small></span>
-        <span class="sub">soit 9,50 € le flacon · 0,95 € le ml</span>
+        <span class="status soon"><span class="dot"></span><span data-i="st.soon">Bientôt</span></span>
+        <h3 data-i="p2.t">Eau bactériostatique 10 ml</h3>
+        <span class="sub" data-i="p2.s">10 flacons de 10 ml, soit 100 ml.</span>
+        <span class="price"><span data-i="p2.pr">94,99 €</span> <small data-i="kit">le kit de 10 · livraison offerte</small></span>
+        <span class="sub" data-i="p2.u">soit 9,50 € le flacon · 0,95 € le ml</span>
       </span>
     </div>
-    <div class="prod soon" aria-label="Eau à l'acide acétique, bientôt">
-      <span class="art photo"><img src="img/kit-acetic-web.jpg" alt="Kit de 10 flacons d'eau à l'acide acétique Aqualyx 3 ml" width="1600" height="893" loading="lazy"></span>
+    <div class="prod soon" data-ia="aria-label:p3.a" aria-label="Eau à l'acide acétique, bientôt">
+      <span class="art photo"><img src="img/kit-acetic-web.jpg" data-ia="alt:p3.alt" alt="Kit de 10 flacons d'eau à l'acide acétique Aqualyx 3 ml" width="1600" height="893" loading="lazy"></span>
       <span class="body">
-        <span class="status soon"><span class="dot"></span>Bientôt</span>
-        <h3>Eau à l'acide acétique 0,6 %</h3>
-        <span class="sub">10 flacons de 3 ml. Mise en vente seulement avec ses propres analyses.</span>
-        <span class="price">60 € <small>le kit de 10 · livraison offerte</small></span>
-        <span class="sub">soit 6 € le flacon · 2 € le ml</span>
+        <span class="status soon"><span class="dot"></span><span data-i="st.soon">Bientôt</span></span>
+        <h3 data-i="p3.t">Eau à l'acide acétique 0,6 %</h3>
+        <span class="sub" data-i="p3.s">10 flacons de 3 ml. Mise en vente seulement avec ses propres analyses.</span>
+        <span class="price"><span data-i="p3.pr">60 €</span> <small data-i="kit">le kit de 10 · livraison offerte</small></span>
+        <span class="sub" data-i="p3.u">soit 6 € le flacon · 2 € le ml</span>
       </span>
     </div>
     </div>
@@ -263,58 +277,58 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
 </div></section>
 
 <section class="sec" id="analyses"><div class="wrap">
-  <div class="sechead"><h2>Les cinq contrôles que chaque lot doit passer</h2><p>La plupart des eaux bactériostatiques sont vendues sans aucun rapport. Ici, un lot qui n'a pas ses cinq résultats ne part pas.</p></div>
-  <div class="tbl" role="region" aria-label="Contrôles du lot 1" tabindex="0"><table>
-    <thead><tr><th scope="col">Contrôle</th><th scope="col">Lot 1</th></tr></thead>
+  <div class="sechead"><h2 data-i="a.t">Les cinq contrôles que chaque lot doit passer</h2><p data-i="a.s">La plupart des eaux bactériostatiques sont vendues sans aucun rapport. Ici, un lot qui n'a pas ses cinq résultats ne part pas.</p></div>
+  <div class="tbl" role="region" data-ia="aria-label:a.tbl" aria-label="Contrôles du lot 1" tabindex="0"><table>
+    <thead><tr><th scope="col" data-i="a.th1">Contrôle</th><th scope="col" data-i="a.th2">Lot 1</th></tr></thead>
     <tbody>
-      <tr><td><b>Identité</b><span>Le conservateur est bien de l'alcool benzylique.</span></td><td><span class="pend">En attente</span></td></tr>
-      <tr><td><b>Concentration</b><span>Les 0,9 % annoncés sont vérifiés.</span></td><td><span class="pend">En attente</span></td></tr>
-      <tr><td><b>Pureté</b><span>Pas de contamination chimique détectable.</span></td><td><span class="pend">En attente</span></td></tr>
-      <tr><td><b>Endotoxines</b><span>Résidus bactériens, test LAL.</span></td><td><span class="pend">En attente</span></td></tr>
-      <tr><td><b>Stérilité</b><span>Aucun micro-organisme vivant.</span></td><td><span class="pend">En attente</span></td></tr>
+      <tr><td><b data-i="t1.b">Identité</b><span data-i="t1.s">Le conservateur est bien de l'alcool benzylique.</span></td><td><span class="pend" data-i="pend">En attente</span></td></tr>
+      <tr><td><b data-i="t2.b">Concentration</b><span data-i="t2.s">Les 0,9 % annoncés sont vérifiés.</span></td><td><span class="pend" data-i="pend">En attente</span></td></tr>
+      <tr><td><b data-i="t3.b">Pureté</b><span data-i="t3.s">Pas de contamination chimique détectable.</span></td><td><span class="pend" data-i="pend">En attente</span></td></tr>
+      <tr><td><b data-i="t4.b">Endotoxines</b><span data-i="t4.s">Résidus bactériens, test LAL.</span></td><td><span class="pend" data-i="pend">En attente</span></td></tr>
+      <tr><td><b data-i="t5.b">Stérilité</b><span data-i="t5.s">Aucun micro-organisme vivant.</span></td><td><span class="pend" data-i="pend">En attente</span></td></tr>
     </tbody></table></div>
-  <p class="note">Les rapports du premier lot seront publiés ici, avec leur numéro de lot, dès réception. Tant qu'ils ne sont pas publiés, le produit reste indisponible.</p>
+  <p class="note" data-i="a.note">Les rapports du premier lot seront publiés ici, avec leur numéro de lot, dès réception. Tant qu'ils ne sont pas publiés, le produit reste indisponible.</p>
 </div></section>
 
 <section class="sec" id="methode"><div class="wrap">
-  <div class="sechead"><h2>Ce qui se passe entre la réception du lot et votre colis</h2></div>
+  <div class="sechead"><h2 data-i="m.t">Ce qui se passe entre la réception du lot et votre colis</h2></div>
   <div class="steps">
-    <div class="step"><div class="k">01</div><h3>Réception du lot</h3><p>Chaque production reçoit un numéro de lot unique, imprimé sur chaque flacon.</p></div>
-    <div class="step"><div class="k">02</div><h3>Échantillonnage</h3><p>Des flacons du lot partent au laboratoire indépendant pour les cinq analyses.</p></div>
-    <div class="step"><div class="k">03</div><h3>Publication</h3><p>Les rapports sont publiés sur le site, rattachés au numéro de lot.</p></div>
-    <div class="step"><div class="k">04</div><h3>Expédition</h3><p>Kit de 10 flacons scellés, envoi suivi, emballage neutre.</p></div>
+    <div class="step"><div class="k">01</div><h3 data-i="s1.t">Réception du lot</h3><p data-i="s1.p">Chaque production reçoit un numéro de lot unique, imprimé sur chaque flacon.</p></div>
+    <div class="step"><div class="k">02</div><h3 data-i="s2.t">Échantillonnage</h3><p data-i="s2.p">Des flacons du lot partent au laboratoire indépendant pour les cinq analyses.</p></div>
+    <div class="step"><div class="k">03</div><h3 data-i="s3.t">Publication</h3><p data-i="s3.p">Les rapports sont publiés sur le site, rattachés au numéro de lot.</p></div>
+    <div class="step"><div class="k">04</div><h3 data-i="s4.t">Expédition</h3><p data-i="s4.p">Kit de 10 flacons scellés, envoi suivi, emballage neutre.</p></div>
   </div>
 </div></section>
 
 <section class="sec" id="faq"><div class="wrap">
-  <div class="sechead"><h2>Vos questions</h2></div>
+  <div class="sechead"><h2 data-i="f.t">Vos questions</h2></div>
   <div class="faq">
-    <details><summary>Qu'est-ce que l'eau bactériostatique ?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>De l'eau stérile contenant 0,9 % d'alcool benzylique. Ce conservateur freine la croissance bactérienne, ce qui permet d'utiliser un même flacon sur une série de manipulations en laboratoire.</p></details>
-    <details><summary>Pourquoi des flacons de 3 ml ?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Un petit volume limite le nombre d'ouvertures par flacon et réduit le gaspillage. Le kit de 10 couvre une longue série d'expériences.</p></details>
-    <details><summary>Quand le premier lot sera-t-il disponible ?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Dès que les cinq rapports d'analyse sont reçus et publiés. Laissez votre e-mail sur la fiche produit pour être prévenu.</p></details>
-    <details><summary>À qui s'adressent ces produits ?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Aux laboratoires et aux chercheurs. Les produits Aqualyx sont destinés exclusivement à un usage en laboratoire. Ils ne sont pas destinés à l'usage humain ou vétérinaire.</p></details>
+    <details><summary><span data-i="q1">Qu'est-ce que l'eau bactériostatique ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i="r1">De l'eau stérile contenant 0,9 % d'alcool benzylique. Ce conservateur freine la croissance bactérienne, ce qui permet d'utiliser un même flacon sur une série de manipulations en laboratoire.</p></details>
+    <details><summary><span data-i="q2">Pourquoi des flacons de 3 ml ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i="r2">Un petit volume limite le nombre d'ouvertures par flacon et réduit le gaspillage. Le kit de 10 couvre une longue série d'expériences.</p></details>
+    <details><summary><span data-i="q3">Quand le premier lot sera-t-il disponible ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i="r3">Dès que les cinq rapports d'analyse sont reçus et publiés. Laissez votre e-mail sur la fiche produit pour être prévenu.</p></details>
+    <details><summary><span data-i="q4">À qui s'adressent ces produits ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i="r4">Aux laboratoires et aux chercheurs. Les produits Aqualyx sont destinés exclusivement à un usage en laboratoire. Ils ne sont pas destinés à l'usage humain ou vétérinaire.</p></details>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <p><b style="color:var(--ink)">Aqualyx Lab Solutions</b></p>
-  <p>Produits destinés exclusivement à un usage en laboratoire. Ni médicaments, ni dispositifs médicaux. Pas pour usage humain ou vétérinaire.</p>
-  <div class="fl"><a href="#mentions">Mentions légales</a><a href="#confidentialite">Confidentialité</a><a href="#contact">Contact</a></div>
+  <p data-i="ft.p">Produits destinés exclusivement à un usage en laboratoire. Ni médicaments, ni dispositifs médicaux. Pas pour usage humain ou vétérinaire.</p>
+  <div class="fl"><a href="#mentions" data-i="ft.m">Mentions légales</a><a href="#confidentialite" data-i="ft.c">Confidentialité</a><a href="#contact" data-i="ft.k">Contact</a></div>
   <div class="legal">
-    <details id="mentions"><summary>Mentions légales</summary>
-      <p><b>Éditeur</b> : Jalloh Tchiermo, entrepreneur individuel (micro-entreprise), exerçant sous le nom commercial Aqualyx Lab Solutions. SIRET 898 509 369 00028. 44 rue Pasquier, 75008 Paris, France.</p>
-      <p><b>Directeur de la publication</b> : Jalloh Tchiermo.</p>
-      <p><b>Contact</b> : contact@aqualyxlab.com</p>
-      <p><b>Hébergeur</b> : Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Chypre. www.hostinger.com</p>
+    <details id="mentions"><summary data-i="ft.m">Mentions légales</summary>
+      <p data-i="lg1"><b>Éditeur</b> : Jalloh Tchiermo, entrepreneur individuel (micro-entreprise), exerçant sous le nom commercial Aqualyx Lab Solutions. SIRET 898 509 369 00028. 44 rue Pasquier, 75008 Paris, France.</p>
+      <p data-i="lg2"><b>Directeur de la publication</b> : Jalloh Tchiermo.</p>
+      <p data-i="lg3"><b>Contact</b> : contact@aqualyxlab.com</p>
+      <p data-i="lg4"><b>Hébergeur</b> : Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Chypre. www.hostinger.com</p>
     </details>
-    <details id="confidentialite"><summary>Confidentialité</summary>
-      <p>Le formulaire « Me prévenir » enregistre uniquement votre adresse e-mail et la date d'inscription. Elle sert à une seule chose : vous prévenir de la mise en vente du premier lot. Elle n'est ni vendue ni transmise à des tiers, et elle est supprimée après cet envoi.</p>
-      <p>Base légale : votre consentement. Vous pouvez demander l'accès à vos données ou leur suppression à tout moment en écrivant à contact@aqualyxlab.com. Vous pouvez aussi saisir la CNIL (www.cnil.fr).</p>
-      <p>Ce site n'utilise aucun cookie publicitaire ni outil de suivi.</p>
+    <details id="confidentialite"><summary data-i="ft.c">Confidentialité</summary>
+      <p data-i="pv1">Le formulaire « Me prévenir » enregistre uniquement votre adresse e-mail et la date d'inscription. Elle sert à une seule chose : vous prévenir de la mise en vente du premier lot. Elle n'est ni vendue ni transmise à des tiers, et elle est supprimée après cet envoi.</p>
+      <p data-i="pv2">Base légale : votre consentement. Vous pouvez demander l'accès à vos données ou leur suppression à tout moment en écrivant à contact@aqualyxlab.com. Vous pouvez aussi saisir la CNIL (www.cnil.fr).</p>
+      <p data-i="pv3">Ce site n'utilise aucun cookie publicitaire ni outil de suivi.</p>
     </details>
-    <details id="contact"><summary>Contact</summary>
-      <p>Pour toute question : <b>contact@aqualyxlab.com</b>. Réponse sous un jour ouvré.</p>
+    <details id="contact"><summary data-i="ft.k">Contact</summary>
+      <p data-i="ct">Pour toute question : <b>contact@aqualyxlab.com</b>. Réponse sous un jour ouvré.</p>
     </details>
   </div>
 </div></footer>
@@ -322,29 +336,270 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title" hidden>
   <div class="dz" id="dz"><div class="grab" aria-hidden="true"></div>
-    <div class="sh-top"><div class="mini" id="sh-mini"><img src="img/vial-3ml-web.jpg" alt="Flacon Aqualyx 3 ml" width="92" height="92"></div><div><span class="status"><span class="dot"></span>Analyses à venir</span><h3 id="sh-title">Eau bactériostatique</h3><div class="hint" style="font-size:.9375rem">Kit de 10 flacons de 3 ml · 79,99 € · livraison offerte</div></div></div>
+    <div class="sh-top"><div class="mini" id="sh-mini"><img src="img/vial-3ml-web.jpg" data-ia="alt:sh.alt" alt="Flacon Aqualyx 3 ml" width="92" height="92"></div><div><span class="status"><span class="dot"></span><span data-i="st.pend">Analyses à venir</span></span><h3 id="sh-title" data-i="p1.t">Eau bactériostatique</h3><div class="hint" style="font-size:.9375rem" data-i="sh.h">Kit de 10 flacons de 3 ml · 79,99 € · livraison offerte</div></div></div>
   </div>
   <dl class="specs">
-    <dt>Composition</dt><dd>Eau stérile, alcool benzylique 0,9 %</dd>
-    <dt>Format</dt><dd>10 flacons de 3 ml, bouchon serti</dd>
-    <dt>Analyses</dt><dd>Identité, concentration, pureté, endotoxines, stérilité</dd>
-    <dt>Conservation</dt><dd>Température ambiante, à l'abri de la lumière</dd>
-    <dt>Usage</dt><dd>Laboratoire uniquement</dd>
+    <dt data-i="sp1">Composition</dt><dd data-i="sp1v">Eau stérile, alcool benzylique 0,9 %</dd>
+    <dt data-i="sp2">Format</dt><dd data-i="sp2v">10 flacons de 3 ml, bouchon serti</dd>
+    <dt data-i="sp3">Analyses</dt><dd data-i="sp3v">Identité, concentration, pureté, endotoxines, stérilité</dd>
+    <dt data-i="sp4">Conservation</dt><dd data-i="sp4v">Température ambiante, à l'abri de la lumière</dd>
+    <dt data-i="sp5">Usage</dt><dd data-i="sp5v">Laboratoire uniquement</dd>
   </dl>
   <div class="buy">
     <form class="notify" id="notify" novalidate>
-      <label for="email">Être prévenu à la publication des analyses</label>
-      <div class="row"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.com" aria-describedby="email-hint email-err"><button class="btn btn-p press" type="submit">Me prévenir</button></div>
-      <label class="consent"><input type="checkbox" id="consent" name="consent" value="1" aria-describedby="consent-err"><span>Je confirme avoir 18 ans ou plus et que ma demande concerne un usage en laboratoire uniquement.</span></label>
-      <span class="err" id="consent-err" role="alert" hidden>Cochez cette case pour continuer.</span>
-      <span class="hint" id="email-hint">Un seul e-mail, le jour de la mise en vente. Adresse supprimée ensuite (<a href="#confidentialite" style="color:inherit">confidentialité</a>).</span>
+      <label for="email" data-i="fm.l">Être prévenu à la publication des analyses</label>
+      <div class="row"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" data-ia="placeholder:fm.ph" placeholder="vous@exemple.com" aria-describedby="email-hint email-err"><button class="btn btn-p press" type="submit" data-i="fm.b">Me prévenir</button></div>
+      <label class="consent"><input type="checkbox" id="consent" name="consent" value="1" aria-describedby="consent-err"><span data-i="fm.cs">Je confirme avoir 18 ans ou plus et que ma demande concerne un usage en laboratoire uniquement.</span></label>
+      <span class="err" id="consent-err" role="alert" hidden data-i="fm.ce">Cochez cette case pour continuer.</span>
+      <span class="hint" id="email-hint" data-i="fm.h">Un seul e-mail, le jour de la mise en vente. Adresse supprimée ensuite (<a href="#confidentialite" style="color:inherit">confidentialité</a>).</span>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <span class="err" id="email-err" role="alert" hidden>Cette adresse e-mail n'est pas valide.</span>
-      <span class="err" id="send-err" role="alert" hidden>L'envoi n'a pas abouti. Réessayez dans un instant.</span>
-      <span class="okmsg" id="ok" role="status" hidden>C'est noté, vous serez prévenu.</span>
+      <span class="err" id="email-err" role="alert" hidden data-i="fm.ee">Cette adresse e-mail n'est pas valide.</span>
+      <span class="err" id="send-err" role="alert" hidden data-i="fm.se">L'envoi n'a pas abouti. Réessayez dans un instant.</span>
+      <span class="okmsg" id="ok" role="status" hidden data-i="fm.ok">C'est noté, vous serez prévenu.</span>
     </form>
   </div>
 </div>
+
+<script>
+/* Languages: French is written in the page (for search engines); EN, DE, NL are swapped in by this script.
+   Choice is remembered on this device; first visit follows the browser language. */
+var AQX_LANG=(function(){
+  var LANGS=["FR","EN","DE","NL"],NAMES={FR:"Français",EN:"English",DE:"Deutsch",NL:"Nederlands"};
+  var T={
+EN:{
+"title":"Aqualyx Lab Solutions · Laboratory bacteriostatic water",
+"desc":"Bacteriostatic water with 0.9% benzyl alcohol, in kits of 10 × 3 ml vials, for laboratory use. Every lot is tested by an independent laboratory before it goes on sale.",
+"lang":"Language","a.home":"Aqualyx Lab Solutions, home","a.nav":"Main navigation","a.menu":"Menu",
+"g.t":"Laboratory use only",
+"g.p":"Aqualyx sells solutions for preparing reagents in the laboratory. Before entering, please confirm the three points below.",
+"g.c1":"I am 18 or older.",
+"g.c2":"I am a professional or a researcher (laboratory, company, institution).",
+"g.c3":"These products will be used in the laboratory only, never for human or veterinary use.",
+"g.go":"Enter the site","g.out":"Leave",
+"n.prod":"Products","n.ana":"Testing","n.meth":"Method","n.faq":"FAQ",
+"h.t":"No lot goes on sale before the laboratory report is in.",
+"h.lead":"Sterile water with 0.9% benzyl alcohol, in kits of 10 × 3 ml vials: €79.99, free shipping. The results for the first lot will be published here, with its lot number, before it goes on sale.",
+"h.c1":"See the products","h.c2":"See the tests",
+"h.p1":"Kits of 10 vials","h.p2":"Free shipping in France","h.p3":"Laboratory use only",
+"p.t":"One product, for now.",
+"p.s":"Bacteriostatic water in 3 ml. The 10 ml and acetic acid water will follow, each with its own tests.",
+"p1.a":"Bacteriostatic water 3 ml, see details","p1.alt":"Kit of 10 Aqualyx bacteriostatic water 3 ml vials",
+"st.pend":"Tests pending","st.soon":"Coming soon",
+"p1.t":"Bacteriostatic water","p1.s":"Sterile water · 0.9% benzyl alcohol · 3 ml vials",
+"p1.pr":"€79.99","kit":"per kit of 10 · free shipping","p1.u":"that's €8 per vial · €2.67 per ml","more":"See details →",
+"p2.a":"Bacteriostatic water 10 ml, coming soon","p2.alt":"Kit of 10 Aqualyx bacteriostatic water 10 ml vials",
+"p2.t":"Bacteriostatic water 10 ml","p2.s":"10 vials of 10 ml, i.e. 100 ml.","p2.pr":"€94.99","p2.u":"that's €9.50 per vial · €0.95 per ml",
+"p3.a":"Acetic acid water, coming soon","p3.alt":"Kit of 10 Aqualyx acetic acid water 3 ml vials",
+"p3.t":"Acetic acid water 0.6%","p3.s":"10 vials of 3 ml. On sale only once it has its own test results.","p3.pr":"€60","p3.u":"that's €6 per vial · €2 per ml",
+"a.t":"The five tests every lot must pass",
+"a.s":"Most bacteriostatic water is sold without any report at all. Here, a lot without its five results does not ship.",
+"a.tbl":"Tests for lot 1","a.th1":"Test","a.th2":"Lot 1",
+"t1.b":"Identity","t1.s":"The preservative really is benzyl alcohol.",
+"t2.b":"Concentration","t2.s":"The stated 0.9% is verified.",
+"t3.b":"Purity","t3.s":"No detectable chemical contamination.",
+"t4.b":"Endotoxins","t4.s":"Bacterial residues, LAL test.",
+"t5.b":"Sterility","t5.s":"No living microorganisms.",
+"pend":"Pending",
+"a.note":"The reports for the first lot will be published here, with their lot number, as soon as they arrive. Until they are published, the product stays unavailable.",
+"m.t":"What happens between receiving the lot and your parcel",
+"s1.t":"Lot received","s1.p":"Each production run gets a unique lot number, printed on every vial.",
+"s2.t":"Sampling","s2.p":"Vials from the lot go to the independent laboratory for the five tests.",
+"s3.t":"Publication","s3.p":"The reports are published on the site, linked to the lot number.",
+"s4.t":"Shipping","s4.p":"Kit of 10 sealed vials, tracked delivery, plain packaging.",
+"f.t":"Your questions",
+"q1":"What is bacteriostatic water?","r1":"Sterile water containing 0.9% benzyl alcohol. This preservative slows bacterial growth, so the same vial can be used for a series of laboratory procedures.",
+"q2":"Why 3 ml vials?","r2":"A small volume limits how many times each vial is opened and reduces waste. The kit of 10 covers a long series of experiments.",
+"q3":"When will the first lot be available?","r3":"As soon as the five test reports are received and published. Leave your e-mail on the product sheet to be notified.",
+"q4":"Who are these products for?","r4":"Laboratories and researchers. Aqualyx products are intended exclusively for laboratory use. They are not intended for human or veterinary use.",
+"ft.p":"Products intended exclusively for laboratory use. Not medicines, not medical devices. Not for human or veterinary use.",
+"ft.m":"Legal notice","ft.c":"Privacy","ft.k":"Contact",
+"lg1":"<b>Publisher</b>: Jalloh Tchiermo, sole trader (micro-entreprise), trading as Aqualyx Lab Solutions. SIRET 898 509 369 00028. 44 rue Pasquier, 75008 Paris, France.",
+"lg2":"<b>Publication director</b>: Jalloh Tchiermo.",
+"lg3":"<b>Contact</b>: contact@aqualyxlab.com",
+"lg4":"<b>Hosting</b>: Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Cyprus. www.hostinger.com",
+"pv1":"The “Notify me” form records only your e-mail address and the sign-up date. It is used for one thing only: to tell you when the first lot goes on sale. It is never sold or passed on to third parties, and it is deleted after that message.",
+"pv2":"Legal basis: your consent. You can ask for access to your data or its deletion at any time by writing to contact@aqualyxlab.com. You can also contact the CNIL, the French data protection authority (www.cnil.fr).",
+"pv3":"This site uses no advertising cookies and no tracking tools.",
+"ct":"For any question: <b>contact@aqualyxlab.com</b>. We reply within one business day.",
+"sh.alt":"Aqualyx 3 ml vial","sh.h":"Kit of 10 × 3 ml vials · €79.99 · free shipping",
+"sp1":"Composition","sp1v":"Sterile water, benzyl alcohol 0.9%",
+"sp2":"Format","sp2v":"10 vials of 3 ml, crimped cap",
+"sp3":"Tests","sp3v":"Identity, concentration, purity, endotoxins, sterility",
+"sp4":"Storage","sp4v":"Room temperature, away from light",
+"sp5":"Use","sp5v":"Laboratory only",
+"fm.l":"Get notified when the test results are published","fm.ph":"you@example.com","fm.b":"Notify me","fm.send":"Sending…",
+"fm.cs":"I confirm that I am 18 or older and that my request concerns laboratory use only.",
+"fm.ce":"Tick this box to continue.",
+"fm.h":"One e-mail only, on the day it goes on sale. Your address is deleted afterwards (<a href=\"#confidentialite\" style=\"color:inherit\">privacy</a>).",
+"fm.ee":"This e-mail address is not valid.",
+"fm.se":"Sending failed. Please try again in a moment.",
+"fm.ok":"Done, you will be notified."
+},
+DE:{
+"title":"Aqualyx Lab Solutions · Bakteriostatisches Wasser für das Labor",
+"desc":"Bakteriostatisches Wasser mit 0,9 % Benzylalkohol, im Kit mit 10 Fläschchen à 3 ml, für den Laborgebrauch. Jede Charge wird vor dem Verkauf von einem unabhängigen Labor analysiert.",
+"lang":"Sprache","a.home":"Aqualyx Lab Solutions, Startseite","a.nav":"Hauptnavigation","a.menu":"Menü",
+"g.t":"Nur für den Laborgebrauch",
+"g.p":"Aqualyx verkauft Lösungen zur Herstellung von Reagenzien im Labor. Bitte bestätigen Sie vor dem Betreten die drei folgenden Punkte.",
+"g.c1":"Ich bin 18 Jahre oder älter.",
+"g.c2":"Ich bin beruflich oder in der Forschung tätig (Labor, Unternehmen, Einrichtung).",
+"g.c3":"Diese Produkte werden ausschließlich im Labor verwendet, niemals zur Anwendung am Menschen oder Tier.",
+"g.go":"Website betreten","g.out":"Verlassen",
+"n.prod":"Produkte","n.ana":"Analysen","n.meth":"Methode","n.faq":"FAQ",
+"h.t":"Keine Charge kommt vor dem Laborbericht in den Verkauf.",
+"h.lead":"Steriles Wasser mit 0,9 % Benzylalkohol, im Kit mit 10 Fläschchen à 3 ml: 79,99 €, kostenloser Versand. Die Ergebnisse der ersten Charge werden hier mit ihrer Chargennummer veröffentlicht, bevor der Verkauf beginnt.",
+"h.c1":"Produkte ansehen","h.c2":"Kontrollen ansehen",
+"h.p1":"Kits mit 10 Fläschchen","h.p2":"Kostenloser Versand in Frankreich","h.p3":"Nur für den Laborgebrauch",
+"p.t":"Vorerst ein einziges Produkt.",
+"p.s":"Bakteriostatisches Wasser in 3 ml. Die 10-ml-Variante und das Essigsäurewasser folgen, jeweils mit eigenen Analysen.",
+"p1.a":"Bakteriostatisches Wasser 3 ml, Details ansehen","p1.alt":"Kit mit 10 Fläschchen bakteriostatischem Wasser Aqualyx 3 ml",
+"st.pend":"Analysen folgen","st.soon":"Demnächst",
+"p1.t":"Bakteriostatisches Wasser","p1.s":"Steriles Wasser · 0,9 % Benzylalkohol · Fläschchen à 3 ml",
+"p1.pr":"79,99 €","kit":"pro 10er-Kit · kostenloser Versand","p1.u":"also 8 € pro Fläschchen · 2,67 € pro ml","more":"Details ansehen →",
+"p2.a":"Bakteriostatisches Wasser 10 ml, demnächst","p2.alt":"Kit mit 10 Fläschchen bakteriostatischem Wasser Aqualyx 10 ml",
+"p2.t":"Bakteriostatisches Wasser 10 ml","p2.s":"10 Fläschchen à 10 ml, also 100 ml.","p2.pr":"94,99 €","p2.u":"also 9,50 € pro Fläschchen · 0,95 € pro ml",
+"p3.a":"Essigsäurewasser, demnächst","p3.alt":"Kit mit 10 Fläschchen Essigsäurewasser Aqualyx 3 ml",
+"p3.t":"Essigsäurewasser 0,6 %","p3.s":"10 Fläschchen à 3 ml. Verkauf erst mit eigenen Analysen.","p3.pr":"60 €","p3.u":"also 6 € pro Fläschchen · 2 € pro ml",
+"a.t":"Die fünf Kontrollen, die jede Charge bestehen muss",
+"a.s":"Das meiste bakteriostatische Wasser wird ganz ohne Bericht verkauft. Hier wird eine Charge ohne ihre fünf Ergebnisse nicht versandt.",
+"a.tbl":"Kontrollen der Charge 1","a.th1":"Kontrolle","a.th2":"Charge 1",
+"t1.b":"Identität","t1.s":"Das Konservierungsmittel ist tatsächlich Benzylalkohol.",
+"t2.b":"Konzentration","t2.s":"Die angegebenen 0,9 % werden überprüft.",
+"t3.b":"Reinheit","t3.s":"Keine nachweisbare chemische Verunreinigung.",
+"t4.b":"Endotoxine","t4.s":"Bakterielle Rückstände, LAL-Test.",
+"t5.b":"Sterilität","t5.s":"Keine lebenden Mikroorganismen.",
+"pend":"Ausstehend",
+"a.note":"Die Berichte der ersten Charge werden hier mit ihrer Chargennummer veröffentlicht, sobald sie vorliegen. Solange sie nicht veröffentlicht sind, bleibt das Produkt nicht erhältlich.",
+"m.t":"Was zwischen dem Eingang der Charge und Ihrem Paket passiert",
+"s1.t":"Eingang der Charge","s1.p":"Jede Produktion erhält eine eindeutige Chargennummer, die auf jedes Fläschchen gedruckt wird.",
+"s2.t":"Probenahme","s2.p":"Fläschchen der Charge gehen für die fünf Analysen an das unabhängige Labor.",
+"s3.t":"Veröffentlichung","s3.p":"Die Berichte werden auf der Website veröffentlicht, verknüpft mit der Chargennummer.",
+"s4.t":"Versand","s4.p":"Kit mit 10 versiegelten Fläschchen, Versand mit Sendungsverfolgung, neutrale Verpackung.",
+"f.t":"Ihre Fragen",
+"q1":"Was ist bakteriostatisches Wasser?","r1":"Steriles Wasser mit 0,9 % Benzylalkohol. Dieses Konservierungsmittel hemmt das Bakterienwachstum, sodass dasselbe Fläschchen für eine Reihe von Arbeitsschritten im Labor verwendet werden kann.",
+"q2":"Warum Fläschchen à 3 ml?","r2":"Ein kleines Volumen begrenzt, wie oft ein Fläschchen geöffnet wird, und reduziert Verschwendung. Das 10er-Kit reicht für eine lange Versuchsreihe.",
+"q3":"Wann ist die erste Charge erhältlich?","r3":"Sobald die fünf Analyseberichte eingegangen und veröffentlicht sind. Hinterlassen Sie Ihre E-Mail-Adresse auf der Produktseite, um benachrichtigt zu werden.",
+"q4":"Für wen sind diese Produkte?","r4":"Für Labore und Forschende. Aqualyx-Produkte sind ausschließlich für den Laborgebrauch bestimmt. Sie sind nicht zur Anwendung am Menschen oder Tier bestimmt.",
+"ft.p":"Produkte ausschließlich für den Laborgebrauch. Weder Arzneimittel noch Medizinprodukte. Nicht zur Anwendung am Menschen oder Tier.",
+"ft.m":"Impressum","ft.c":"Datenschutz","ft.k":"Kontakt",
+"lg1":"<b>Herausgeber</b>: Jalloh Tchiermo, Einzelunternehmer (micro-entreprise), tätig unter dem Handelsnamen Aqualyx Lab Solutions. SIRET 898 509 369 00028. 44 rue Pasquier, 75008 Paris, Frankreich.",
+"lg2":"<b>Verantwortlich für den Inhalt</b>: Jalloh Tchiermo.",
+"lg3":"<b>Kontakt</b>: contact@aqualyxlab.com",
+"lg4":"<b>Hosting</b>: Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaka, Zypern. www.hostinger.com",
+"pv1":"Das Formular „Benachrichtigen“ speichert nur Ihre E-Mail-Adresse und das Anmeldedatum. Sie dient einem einzigen Zweck: Sie über den Verkaufsstart der ersten Charge zu informieren. Sie wird weder verkauft noch an Dritte weitergegeben und nach dieser Nachricht gelöscht.",
+"pv2":"Rechtsgrundlage: Ihre Einwilligung. Sie können jederzeit Auskunft über Ihre Daten oder deren Löschung verlangen, indem Sie an contact@aqualyxlab.com schreiben. Sie können sich auch an die CNIL wenden, die französische Datenschutzbehörde (www.cnil.fr).",
+"pv3":"Diese Website verwendet keine Werbe-Cookies und keine Tracking-Tools.",
+"ct":"Bei Fragen: <b>contact@aqualyxlab.com</b>. Antwort innerhalb eines Werktags.",
+"sh.alt":"Fläschchen Aqualyx 3 ml","sh.h":"Kit mit 10 Fläschchen à 3 ml · 79,99 € · kostenloser Versand",
+"sp1":"Zusammensetzung","sp1v":"Steriles Wasser, Benzylalkohol 0,9 %",
+"sp2":"Format","sp2v":"10 Fläschchen à 3 ml, Bördelkappe",
+"sp3":"Analysen","sp3v":"Identität, Konzentration, Reinheit, Endotoxine, Sterilität",
+"sp4":"Lagerung","sp4v":"Raumtemperatur, vor Licht geschützt",
+"sp5":"Verwendung","sp5v":"Nur im Labor",
+"fm.l":"Benachrichtigung bei Veröffentlichung der Analysen","fm.ph":"sie@beispiel.de","fm.b":"Benachrichtigen","fm.send":"Wird gesendet…",
+"fm.cs":"Ich bestätige, dass ich 18 Jahre oder älter bin und dass meine Anfrage ausschließlich den Laborgebrauch betrifft.",
+"fm.ce":"Bitte kreuzen Sie dieses Feld an, um fortzufahren.",
+"fm.h":"Nur eine E-Mail, am Tag des Verkaufsstarts. Danach wird Ihre Adresse gelöscht (<a href=\"#confidentialite\" style=\"color:inherit\">Datenschutz</a>).",
+"fm.ee":"Diese E-Mail-Adresse ist ungültig.",
+"fm.se":"Der Versand ist fehlgeschlagen. Bitte versuchen Sie es gleich noch einmal.",
+"fm.ok":"Vermerkt, Sie werden benachrichtigt."
+},
+NL:{
+"title":"Aqualyx Lab Solutions · Bacteriostatisch water voor het laboratorium",
+"desc":"Bacteriostatisch water met 0,9 % benzylalcohol, in een kit van 10 flesjes van 3 ml, voor laboratoriumgebruik. Elke batch wordt vóór de verkoop door een onafhankelijk laboratorium geanalyseerd.",
+"lang":"Taal","a.home":"Aqualyx Lab Solutions, startpagina","a.nav":"Hoofdnavigatie","a.menu":"Menu",
+"g.t":"Alleen voor laboratoriumgebruik",
+"g.p":"Aqualyx verkoopt oplossingen voor het bereiden van reagentia in het laboratorium. Bevestig de drie punten hieronder voordat u verdergaat.",
+"g.c1":"Ik ben 18 jaar of ouder.",
+"g.c2":"Ik ben een professional of onderzoeker (laboratorium, bedrijf, instelling).",
+"g.c3":"Deze producten worden uitsluitend in het laboratorium gebruikt, nooit voor menselijk of diergeneeskundig gebruik.",
+"g.go":"Naar de website","g.out":"Verlaten",
+"n.prod":"Producten","n.ana":"Analyses","n.meth":"Methode","n.faq":"FAQ",
+"h.t":"Geen enkele batch gaat in de verkoop voordat het laboratoriumrapport binnen is.",
+"h.lead":"Steriel water met 0,9 % benzylalcohol, in een kit van 10 flesjes van 3 ml: €\u00a079,99, gratis verzending. De resultaten van de eerste batch worden hier gepubliceerd, met het batchnummer, voordat de verkoop begint.",
+"h.c1":"Bekijk de producten","h.c2":"Bekijk de controles",
+"h.p1":"Kits van 10 flesjes","h.p2":"Gratis verzending in Frankrijk","h.p3":"Alleen voor laboratoriumgebruik",
+"p.t":"Voorlopig één product.",
+"p.s":"Bacteriostatisch water in 3 ml. De 10 ml en het azijnzuurwater volgen later, elk met eigen analyses.",
+"p1.a":"Bacteriostatisch water 3 ml, bekijk de details","p1.alt":"Kit van 10 flesjes bacteriostatisch water Aqualyx 3 ml",
+"st.pend":"Analyses volgen","st.soon":"Binnenkort",
+"p1.t":"Bacteriostatisch water","p1.s":"Steriel water · 0,9 % benzylalcohol · flesjes van 3 ml",
+"p1.pr":"€\u00a079,99","kit":"per kit van 10 · gratis verzending","p1.u":"dus €\u00a08 per flesje · €\u00a02,67 per ml","more":"Bekijk de details →",
+"p2.a":"Bacteriostatisch water 10 ml, binnenkort","p2.alt":"Kit van 10 flesjes bacteriostatisch water Aqualyx 10 ml",
+"p2.t":"Bacteriostatisch water 10 ml","p2.s":"10 flesjes van 10 ml, dus 100 ml.","p2.pr":"€\u00a094,99","p2.u":"dus €\u00a09,50 per flesje · €\u00a00,95 per ml",
+"p3.a":"Azijnzuurwater, binnenkort","p3.alt":"Kit van 10 flesjes azijnzuurwater Aqualyx 3 ml",
+"p3.t":"Azijnzuurwater 0,6 %","p3.s":"10 flesjes van 3 ml. Pas te koop met eigen analyses.","p3.pr":"€\u00a060","p3.u":"dus €\u00a06 per flesje · €\u00a02 per ml",
+"a.t":"De vijf controles die elke batch moet doorstaan",
+"a.s":"Het meeste bacteriostatisch water wordt zonder enig rapport verkocht. Hier wordt een batch zonder zijn vijf resultaten niet verzonden.",
+"a.tbl":"Controles van batch 1","a.th1":"Controle","a.th2":"Batch 1",
+"t1.b":"Identiteit","t1.s":"Het conserveermiddel is echt benzylalcohol.",
+"t2.b":"Concentratie","t2.s":"De vermelde 0,9 % wordt gecontroleerd.",
+"t3.b":"Zuiverheid","t3.s":"Geen aantoonbare chemische verontreiniging.",
+"t4.b":"Endotoxinen","t4.s":"Bacteriële resten, LAL-test.",
+"t5.b":"Steriliteit","t5.s":"Geen levende micro-organismen.",
+"pend":"In afwachting",
+"a.note":"De rapporten van de eerste batch worden hier gepubliceerd, met hun batchnummer, zodra ze binnen zijn. Zolang ze niet gepubliceerd zijn, blijft het product niet beschikbaar.",
+"m.t":"Wat er gebeurt tussen de ontvangst van de batch en uw pakket",
+"s1.t":"Ontvangst van de batch","s1.p":"Elke productie krijgt een uniek batchnummer, gedrukt op elk flesje.",
+"s2.t":"Monstername","s2.p":"Flesjes uit de batch gaan naar het onafhankelijke laboratorium voor de vijf analyses.",
+"s3.t":"Publicatie","s3.p":"De rapporten worden op de website gepubliceerd, gekoppeld aan het batchnummer.",
+"s4.t":"Verzending","s4.p":"Kit van 10 verzegelde flesjes, verzending met track & trace, neutrale verpakking.",
+"f.t":"Uw vragen",
+"q1":"Wat is bacteriostatisch water?","r1":"Steriel water met 0,9 % benzylalcohol. Dit conserveermiddel remt de groei van bacteriën, waardoor hetzelfde flesje voor een reeks handelingen in het laboratorium kan worden gebruikt.",
+"q2":"Waarom flesjes van 3 ml?","r2":"Een klein volume beperkt hoe vaak een flesje wordt geopend en vermindert verspilling. De kit van 10 volstaat voor een lange reeks experimenten.",
+"q3":"Wanneer is de eerste batch beschikbaar?","r3":"Zodra de vijf analyserapporten binnen en gepubliceerd zijn. Laat uw e-mailadres achter op de productpagina om een bericht te krijgen.",
+"q4":"Voor wie zijn deze producten?","r4":"Voor laboratoria en onderzoekers. Aqualyx-producten zijn uitsluitend bestemd voor laboratoriumgebruik. Ze zijn niet bestemd voor menselijk of diergeneeskundig gebruik.",
+"ft.p":"Producten uitsluitend bestemd voor laboratoriumgebruik. Geen geneesmiddelen, geen medische hulpmiddelen. Niet voor menselijk of diergeneeskundig gebruik.",
+"ft.m":"Juridische informatie","ft.c":"Privacy","ft.k":"Contact",
+"lg1":"<b>Uitgever</b>: Jalloh Tchiermo, eenmanszaak (micro-entreprise), handelend onder de naam Aqualyx Lab Solutions. SIRET 898 509 369 00028. 44 rue Pasquier, 75008 Parijs, Frankrijk.",
+"lg2":"<b>Verantwoordelijke uitgever</b>: Jalloh Tchiermo.",
+"lg3":"<b>Contact</b>: contact@aqualyxlab.com",
+"lg4":"<b>Hosting</b>: Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Cyprus. www.hostinger.com",
+"pv1":"Het formulier ‘Houd mij op de hoogte’ slaat alleen uw e-mailadres en de inschrijvingsdatum op. Het dient voor één ding: u laten weten wanneer de eerste batch in de verkoop gaat. Het wordt niet verkocht of aan derden doorgegeven en wordt na dat bericht verwijderd.",
+"pv2":"Rechtsgrond: uw toestemming. U kunt op elk moment inzage in of verwijdering van uw gegevens vragen door te schrijven naar contact@aqualyxlab.com. U kunt ook contact opnemen met de CNIL, de Franse privacytoezichthouder (www.cnil.fr).",
+"pv3":"Deze website gebruikt geen advertentiecookies en geen trackingtools.",
+"ct":"Voor al uw vragen: <b>contact@aqualyxlab.com</b>. Antwoord binnen één werkdag.",
+"sh.alt":"Flesje Aqualyx 3 ml","sh.h":"Kit van 10 flesjes van 3 ml · €\u00a079,99 · gratis verzending",
+"sp1":"Samenstelling","sp1v":"Steriel water, benzylalcohol 0,9 %",
+"sp2":"Formaat","sp2v":"10 flesjes van 3 ml, krimpdop",
+"sp3":"Analyses","sp3v":"Identiteit, concentratie, zuiverheid, endotoxinen, steriliteit",
+"sp4":"Bewaren","sp4v":"Kamertemperatuur, beschermd tegen licht",
+"sp5":"Gebruik","sp5v":"Alleen in het laboratorium",
+"fm.l":"Een bericht krijgen wanneer de analyses gepubliceerd zijn","fm.ph":"u@voorbeeld.nl","fm.b":"Houd mij op de hoogte","fm.send":"Verzenden…",
+"fm.cs":"Ik bevestig dat ik 18 jaar of ouder ben en dat mijn aanvraag uitsluitend laboratoriumgebruik betreft.",
+"fm.ce":"Vink dit vakje aan om verder te gaan.",
+"fm.h":"Eén e-mail, op de dag van de verkoopstart. Daarna wordt uw adres verwijderd (<a href=\"#confidentialite\" style=\"color:inherit\">privacy</a>).",
+"fm.ee":"Dit e-mailadres is niet geldig.",
+"fm.se":"Verzenden is mislukt. Probeer het zo meteen opnieuw.",
+"fm.ok":"Genoteerd, u krijgt een bericht."
+}};
+  /* French = what is written in the page, read once at start */
+  var FR={"title":document.title,"desc":document.getElementById("meta-desc").content,"lang":"Langue","fm.send":"Envoi…"};
+  [].forEach.call(document.querySelectorAll("[data-i]"),function(el){var k=el.getAttribute("data-i");if(!(k in FR))FR[k]=el.innerHTML;});
+  [].forEach.call(document.querySelectorAll("[data-ia]"),function(el){el.getAttribute("data-ia").split(",").forEach(function(p){var a=p.split(":");if(!(a[1] in FR))FR[a[1]]=el.getAttribute(a[0]);});});
+  T.FR=FR;
+  var cur="FR";
+  function t(k){return (T[cur]&&T[cur][k]!=null)?T[cur][k]:FR[k];}
+  function apply(l){
+    if(LANGS.indexOf(l)<0)l="FR";cur=l;
+    document.documentElement.lang=l.toLowerCase();
+    document.title=t("title");document.getElementById("meta-desc").content=t("desc");
+    [].forEach.call(document.querySelectorAll("[data-i]"),function(el){var v=t(el.getAttribute("data-i"));if(el.innerHTML!==v)el.innerHTML=v;});
+    [].forEach.call(document.querySelectorAll("[data-ia]"),function(el){el.getAttribute("data-ia").split(",").forEach(function(p){var a=p.split(":");el.setAttribute(a[0],t(a[1]));});});
+    [].forEach.call(document.querySelectorAll(".lang button"),function(b){var on=b.getAttribute("data-l")===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
+  }
+  function set(l){apply(l);try{localStorage.setItem("aqx_lang",l);}catch(e){}}
+  [].forEach.call(document.querySelectorAll(".lang"),function(box){
+    LANGS.forEach(function(l){var b=document.createElement("button");b.type="button";b.textContent=l;b.setAttribute("data-l",l);b.setAttribute("lang",l.toLowerCase());b.setAttribute("aria-label",NAMES[l]);b.setAttribute("title",NAMES[l]);
+      b.addEventListener("click",function(e){e.stopPropagation();set(l);});box.appendChild(b);});
+  });
+  var start=null;
+  try{start=localStorage.getItem("aqx_lang");}catch(e){}
+  if(LANGS.indexOf(start)<0){var nl=(navigator.languages&&navigator.languages[0])||navigator.language||"fr";nl=String(nl).slice(0,2).toUpperCase();start=LANGS.indexOf(nl)>=0?nl:"FR";}
+  apply(start);
+  return {t:t,get:function(){return cur;}};
+})();
+</script>
 
 <script>
 (function(){
@@ -370,7 +625,7 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
     if(o){if(menu.hidden){menu.hidden=false;mS.set(0);}mS.to(1,{response:.3});}
     else mS.to(0,{response:.25,done:function(){menu.hidden=true;}});}
   mb.addEventListener("click",function(e){e.stopPropagation();menuOpen(mb.getAttribute("aria-expanded")!=="true");});
-  menu.addEventListener("click",function(){menuOpen(false);});
+  menu.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a"))menuOpen(false);});
   document.addEventListener("pointerdown",function(e){if(mb.getAttribute("aria-expanded")==="true"&&!menu.contains(e.target)&&!mb.contains(e.target))menuOpen(false);});
 
   /* product sheet */
@@ -396,18 +651,20 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
 
   /* notify form: inline validation next to the field */
   var f=document.getElementById("notify"),em=document.getElementById("email"),err=document.getElementById("email-err"),ok=document.getElementById("ok");
-  var se=document.getElementById("send-err"),btn=f.querySelector('button[type="submit"]'),busy=false;
+  var se=document.getElementById("send-err"),btn=f.querySelector('button[type="submit"]'),busy=false,T=AQX_LANG.t;
   f.addEventListener("submit",function(e){e.preventDefault();if(busy)return;
     var valid=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim());
     err.hidden=valid;se.hidden=true;em.setAttribute("aria-invalid",String(!valid));
     var cs=document.getElementById("consent"),ce=document.getElementById("consent-err");ce.hidden=cs.checked;
     if(!valid){em.focus();return;}
     if(!cs.checked){cs.focus();return;}
-    busy=true;btn.disabled=true;btn.textContent="Envoi…";
-    var body=new URLSearchParams({email:em.value.trim(),website:f.website.value,product:"bac-3ml",consent:"1"});
+    busy=true;btn.disabled=true;btn.textContent=T("fm.send");
+    /* the language is added to the product code (bac-3ml-en, -de, -nl) so the launch e-mail can be sent in the right language */
+    var L=AQX_LANG.get(),prod="bac-3ml"+(L==="FR"?"":"-"+L.toLowerCase());
+    var body=new URLSearchParams({email:em.value.trim(),website:f.website.value,product:prod,consent:"1"});
     fetch("notify.php",{method:"POST",body:body}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){
       if(!d||!d.ok)throw 0;ok.hidden=false;f.querySelector(".row").hidden=true;document.getElementById("email-hint").hidden=true;
-    }).catch(function(){se.hidden=false;}).then(function(){busy=false;btn.disabled=false;btn.textContent="Me prévenir";});});
+    }).catch(function(){se.hidden=false;}).then(function(){busy=false;btn.disabled=false;btn.textContent=T("fm.b");});});
   em.addEventListener("input",function(){if(!err.hidden&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())){err.hidden=true;em.removeAttribute("aria-invalid");}});
 })();
 </script>

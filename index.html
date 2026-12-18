@@ -364,7 +364,7 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
 
 <script>
 /* Languages: French is written in the page (for search engines); EN, DE, NL are swapped in by this script.
-   Choice is remembered on this device; first visit follows the browser language. */
+   The site opens in French; a language the visitor picks is remembered on this device. */
 var AQX_LANG=(function(){
   var LANGS=["FR","EN","DE","NL"],NAMES={FR:"Français",EN:"English",DE:"Deutsch",NL:"Nederlands"};
   var T={
@@ -617,14 +617,14 @@ NL:{
     [].forEach.call(document.querySelectorAll("[data-ia]"),function(el){el.getAttribute("data-ia").split(",").forEach(function(p){var a=p.split(":");el.setAttribute(a[0],t(a[1]));});});
     [].forEach.call(document.querySelectorAll(".lang button"),function(b){var on=b.getAttribute("data-l")===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
   }
-  function set(l){apply(l);try{localStorage.setItem("aqx_lang",l);}catch(e){}}
+  function set(l){apply(l);try{localStorage.setItem("aqx_lang2",l);}catch(e){}}
   [].forEach.call(document.querySelectorAll(".lang"),function(box){
     LANGS.forEach(function(l){var b=document.createElement("button");b.type="button";b.textContent=l;b.setAttribute("data-l",l);b.setAttribute("lang",l.toLowerCase());b.setAttribute("aria-label",NAMES[l]);b.setAttribute("title",NAMES[l]);
       b.addEventListener("click",function(e){e.stopPropagation();set(l);});box.appendChild(b);});
   });
   var start=null;
-  try{start=localStorage.getItem("aqx_lang");}catch(e){}
-  if(LANGS.indexOf(start)<0){var nl=(navigator.languages&&navigator.languages[0])||navigator.language||"fr";nl=String(nl).slice(0,2).toUpperCase();start=LANGS.indexOf(nl)>=0?nl:"FR";}
+  try{start=localStorage.getItem("aqx_lang2");}catch(e){}
+  if(LANGS.indexOf(start)<0)start="FR";   /* the site always opens in French */
   apply(start);
   return {t:t,get:function(){return cur;},refresh:function(){apply(cur);}};
 })();

@@ -114,7 +114,7 @@ button{font:inherit}
 .price{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;margin-top:6px}
 .price small{font-size:.875rem;font-weight:500;color:var(--ink2);letter-spacing:0}
 .prod .more{color:var(--cyan);font-weight:600;font-size:.9375rem;margin-top:4px}
-.prod.soon{cursor:default}
+.prod{width:100%}
 
 /* analyses */
 /* entry check (legal access, content stays in the page for search engines) */
@@ -240,7 +240,7 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
 <section class="sec" id="produits"><div class="wrap">
   <div class="sechead"><h2 data-i="p.t">Pour l'instant, un seul produit.</h2><p data-i="p.s">L'eau bactériostatique en 3 ml. Le 10 ml et l'eau à l'acide acétique viendront ensuite, chacun avec ses propres analyses.</p></div>
   <div class="products">
-    <button class="prod main press" data-open="bac" data-ia="aria-label:p1.a" aria-label="Eau bactériostatique 3 ml, voir le détail">
+    <button class="prod main press" data-open="bac" data-ia="aria-label:p1.a" aria-label="Eau bactériostatique 3 ml, me prévenir">
       <span class="art photo"><img src="img/kit-3ml-web.jpg" data-ia="alt:p1.alt" alt="Kit de 10 flacons d'eau bactériostatique Aqualyx 3 ml" width="1600" height="893" loading="eager"></span>
       <span class="body">
         <span class="status"><span class="dot"></span><span data-i="st.pend">Analyses à venir</span></span>
@@ -248,11 +248,11 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
         <span class="sub" data-i="p1.s">Eau stérile · 0,9 % d'alcool benzylique · flacons de 3 ml</span>
         <span class="price"><span data-i="p1.pr">79,99 €</span> <small data-i="kit">le kit de 10 · livraison offerte</small></span>
         <span class="sub" data-i="p1.u">soit 8 € le flacon · 2,67 € le ml</span>
-        <span class="more" data-i="more">Voir le détail →</span>
+        <span class="more" data-i="more">Me prévenir →</span>
       </span>
     </button>
     <div style="display:grid;gap:16px">
-    <div class="prod soon" data-ia="aria-label:p2.a" aria-label="Eau bactériostatique 10 ml, bientôt">
+    <button class="prod soon press" type="button" data-open="bac10" data-ia="aria-label:p2.a" aria-label="Eau bactériostatique 10 ml, bientôt, me prévenir">
       <span class="art photo"><img src="img/kit-10ml-web.jpg" data-ia="alt:p2.alt" alt="Kit de 10 flacons d'eau bactériostatique Aqualyx 10 ml" width="1600" height="893" loading="lazy"></span>
       <span class="body">
         <span class="status soon"><span class="dot"></span><span data-i="st.soon">Bientôt</span></span>
@@ -260,9 +260,10 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
         <span class="sub" data-i="p2.s">10 flacons de 10 ml, soit 100 ml.</span>
         <span class="price"><span data-i="p2.pr">94,99 €</span> <small data-i="kit">le kit de 10 · livraison offerte</small></span>
         <span class="sub" data-i="p2.u">soit 9,50 € le flacon · 0,95 € le ml</span>
+        <span class="more" data-i="more">Me prévenir →</span>
       </span>
-    </div>
-    <div class="prod soon" data-ia="aria-label:p3.a" aria-label="Eau à l'acide acétique, bientôt">
+    </button>
+    <button class="prod soon press" type="button" data-open="acetic" data-ia="aria-label:p3.a" aria-label="Eau à l'acide acétique, bientôt, me prévenir">
       <span class="art photo"><img src="img/kit-acetic-web.jpg" data-ia="alt:p3.alt" alt="Kit de 10 flacons d'eau à l'acide acétique Aqualyx 3 ml" width="1600" height="893" loading="lazy"></span>
       <span class="body">
         <span class="status soon"><span class="dot"></span><span data-i="st.soon">Bientôt</span></span>
@@ -270,8 +271,9 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
         <span class="sub" data-i="p3.s">10 flacons de 3 ml. Mise en vente seulement avec ses propres analyses.</span>
         <span class="price"><span data-i="p3.pr">60 €</span> <small data-i="kit">le kit de 10 · livraison offerte</small></span>
         <span class="sub" data-i="p3.u">soit 6 € le flacon · 2 € le ml</span>
+        <span class="more" data-i="more">Me prévenir →</span>
       </span>
-    </div>
+    </button>
     </div>
   </div>
 </div></section>
@@ -336,18 +338,18 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title" hidden>
   <div class="dz" id="dz"><div class="grab" aria-hidden="true"></div>
-    <div class="sh-top"><div class="mini" id="sh-mini"><img src="img/vial-3ml-web.jpg" data-ia="alt:sh.alt" alt="Flacon Aqualyx 3 ml" width="92" height="92"></div><div><span class="status"><span class="dot"></span><span data-i="st.pend">Analyses à venir</span></span><h3 id="sh-title" data-i="p1.t">Eau bactériostatique</h3><div class="hint" style="font-size:.9375rem" data-i="sh.h">Kit de 10 flacons de 3 ml · 79,99 € · livraison offerte</div></div></div>
+    <div class="sh-top"><div class="mini" id="sh-mini"><img id="sh-img" src="img/vial-3ml-web.jpg" data-ia="alt:sh.alt" alt="Flacon Aqualyx 3 ml" width="92" height="92"></div><div><span class="status" id="sh-st"><span class="dot"></span><span id="sh-stt" data-i="st.pend">Analyses à venir</span></span><h3 id="sh-title" data-i="p1.t">Eau bactériostatique</h3><div class="hint" style="font-size:.9375rem" id="sh-h" data-i="sh.h">Kit de 10 flacons de 3 ml · 79,99 € · livraison offerte</div></div></div>
   </div>
   <dl class="specs">
-    <dt data-i="sp1">Composition</dt><dd data-i="sp1v">Eau stérile, alcool benzylique 0,9 %</dd>
-    <dt data-i="sp2">Format</dt><dd data-i="sp2v">10 flacons de 3 ml, bouchon serti</dd>
-    <dt data-i="sp3">Analyses</dt><dd data-i="sp3v">Identité, concentration, pureté, endotoxines, stérilité</dd>
-    <dt data-i="sp4">Conservation</dt><dd data-i="sp4v">Température ambiante, à l'abri de la lumière</dd>
+    <dt data-i="sp1">Composition</dt><dd id="sh-v1" data-i="sp1v">Eau stérile, alcool benzylique 0,9 %</dd>
+    <dt data-i="sp2">Format</dt><dd id="sh-v2" data-i="sp2v">10 flacons de 3 ml, bouchon serti</dd>
+    <dt data-i="sp3">Analyses</dt><dd id="sh-v3" data-i="sp3v">Identité, concentration, pureté, endotoxines, stérilité</dd>
+    <dt id="sh-c1" data-i="sp4">Conservation</dt><dd id="sh-c2" data-i="sp4v">Température ambiante, à l'abri de la lumière</dd>
     <dt data-i="sp5">Usage</dt><dd data-i="sp5v">Laboratoire uniquement</dd>
   </dl>
   <div class="buy">
     <form class="notify" id="notify" novalidate>
-      <label for="email" data-i="fm.l">Être prévenu à la publication des analyses</label>
+      <label for="email" id="sh-l" data-i="fm.l">Être prévenu à la publication des analyses</label>
       <div class="row"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" data-ia="placeholder:fm.ph" placeholder="vous@exemple.com" aria-describedby="email-hint email-err"><button class="btn btn-p press" type="submit" data-i="fm.b">Me prévenir</button></div>
       <label class="consent"><input type="checkbox" id="consent" name="consent" value="1" aria-describedby="consent-err"><span data-i="fm.cs">Je confirme avoir 18 ans ou plus et que ma demande concerne un usage en laboratoire uniquement.</span></label>
       <span class="err" id="consent-err" role="alert" hidden data-i="fm.ce">Cochez cette case pour continuer.</span>
@@ -383,13 +385,13 @@ EN:{
 "h.p1":"Kits of 10 vials","h.p2":"Free shipping in France","h.p3":"Laboratory use only",
 "p.t":"One product, for now.",
 "p.s":"Bacteriostatic water in 3 ml. The 10 ml and acetic acid water will follow, each with its own tests.",
-"p1.a":"Bacteriostatic water 3 ml, see details","p1.alt":"Kit of 10 Aqualyx bacteriostatic water 3 ml vials",
+"p1.a":"Bacteriostatic water 3 ml, notify me","p1.alt":"Kit of 10 Aqualyx bacteriostatic water 3 ml vials",
 "st.pend":"Tests pending","st.soon":"Coming soon",
 "p1.t":"Bacteriostatic water","p1.s":"Sterile water · 0.9% benzyl alcohol · 3 ml vials",
-"p1.pr":"€79.99","kit":"per kit of 10 · free shipping","p1.u":"that's €8 per vial · €2.67 per ml","more":"See details →",
-"p2.a":"Bacteriostatic water 10 ml, coming soon","p2.alt":"Kit of 10 Aqualyx bacteriostatic water 10 ml vials",
+"p1.pr":"€79.99","kit":"per kit of 10 · free shipping","p1.u":"that's €8 per vial · €2.67 per ml","more":"Notify me →",
+"p2.a":"Bacteriostatic water 10 ml, coming soon, notify me","p2.alt":"Kit of 10 Aqualyx bacteriostatic water 10 ml vials",
 "p2.t":"Bacteriostatic water 10 ml","p2.s":"10 vials of 10 ml, i.e. 100 ml.","p2.pr":"€94.99","p2.u":"that's €9.50 per vial · €0.95 per ml",
-"p3.a":"Acetic acid water, coming soon","p3.alt":"Kit of 10 Aqualyx acetic acid water 3 ml vials",
+"p3.a":"Acetic acid water, coming soon, notify me","p3.alt":"Kit of 10 Aqualyx acetic acid water 3 ml vials",
 "p3.t":"Acetic acid water 0.6%","p3.s":"10 vials of 3 ml. On sale only once it has its own test results.","p3.pr":"€60","p3.u":"that's €6 per vial · €2 per ml",
 "a.t":"The five tests every lot must pass",
 "a.s":"Most bacteriostatic water is sold without any report at all. Here, a lot without its five results does not ship.",
@@ -433,7 +435,15 @@ EN:{
 "fm.h":"One e-mail only, on the day it goes on sale. Your address is deleted afterwards (<a href=\"#confidentialite\" style=\"color:inherit\">privacy</a>).",
 "fm.ee":"This e-mail address is not valid.",
 "fm.se":"Sending failed. Please try again in a moment.",
-"fm.ok":"Done, you will be notified."
+"fm.ok":"Done, you will be notified.",
+"sh2.h":"Kit of 10 × 10 ml vials · €94.99 · free shipping",
+"sh3.h":"Kit of 10 × 3 ml vials · €60 · free shipping",
+"sp1v3":"Water, acetic acid 0.6%",
+"sp2v2":"10 vials of 10 ml, crimped cap",
+"sp3v3":"Published before it goes on sale",
+"fm.l2":"Get notified when it goes on sale",
+"sh2.alt":"Aqualyx 10 ml kit",
+"sh3.alt":"Aqualyx acetic acid water kit"
 },
 DE:{
 "title":"Aqualyx Lab Solutions · Bakteriostatisches Wasser für das Labor",
@@ -452,13 +462,13 @@ DE:{
 "h.p1":"Kits mit 10 Fläschchen","h.p2":"Kostenloser Versand in Frankreich","h.p3":"Nur für den Laborgebrauch",
 "p.t":"Vorerst ein einziges Produkt.",
 "p.s":"Bakteriostatisches Wasser in 3 ml. Die 10-ml-Variante und das Essigsäurewasser folgen, jeweils mit eigenen Analysen.",
-"p1.a":"Bakteriostatisches Wasser 3 ml, Details ansehen","p1.alt":"Kit mit 10 Fläschchen bakteriostatischem Wasser Aqualyx 3 ml",
+"p1.a":"Bakteriostatisches Wasser 3 ml, benachrichtigen","p1.alt":"Kit mit 10 Fläschchen bakteriostatischem Wasser Aqualyx 3 ml",
 "st.pend":"Analysen folgen","st.soon":"Demnächst",
 "p1.t":"Bakteriostatisches Wasser","p1.s":"Steriles Wasser · 0,9 % Benzylalkohol · Fläschchen à 3 ml",
-"p1.pr":"79,99 €","kit":"pro 10er-Kit · kostenloser Versand","p1.u":"also 8 € pro Fläschchen · 2,67 € pro ml","more":"Details ansehen →",
-"p2.a":"Bakteriostatisches Wasser 10 ml, demnächst","p2.alt":"Kit mit 10 Fläschchen bakteriostatischem Wasser Aqualyx 10 ml",
+"p1.pr":"79,99 €","kit":"pro 10er-Kit · kostenloser Versand","p1.u":"also 8 € pro Fläschchen · 2,67 € pro ml","more":"Benachrichtigen →",
+"p2.a":"Bakteriostatisches Wasser 10 ml, demnächst, benachrichtigen","p2.alt":"Kit mit 10 Fläschchen bakteriostatischem Wasser Aqualyx 10 ml",
 "p2.t":"Bakteriostatisches Wasser 10 ml","p2.s":"10 Fläschchen à 10 ml, also 100 ml.","p2.pr":"94,99 €","p2.u":"also 9,50 € pro Fläschchen · 0,95 € pro ml",
-"p3.a":"Essigsäurewasser, demnächst","p3.alt":"Kit mit 10 Fläschchen Essigsäurewasser Aqualyx 3 ml",
+"p3.a":"Essigsäurewasser, demnächst, benachrichtigen","p3.alt":"Kit mit 10 Fläschchen Essigsäurewasser Aqualyx 3 ml",
 "p3.t":"Essigsäurewasser 0,6 %","p3.s":"10 Fläschchen à 3 ml. Verkauf erst mit eigenen Analysen.","p3.pr":"60 €","p3.u":"also 6 € pro Fläschchen · 2 € pro ml",
 "a.t":"Die fünf Kontrollen, die jede Charge bestehen muss",
 "a.s":"Das meiste bakteriostatische Wasser wird ganz ohne Bericht verkauft. Hier wird eine Charge ohne ihre fünf Ergebnisse nicht versandt.",
@@ -502,7 +512,15 @@ DE:{
 "fm.h":"Nur eine E-Mail, am Tag des Verkaufsstarts. Danach wird Ihre Adresse gelöscht (<a href=\"#confidentialite\" style=\"color:inherit\">Datenschutz</a>).",
 "fm.ee":"Diese E-Mail-Adresse ist ungültig.",
 "fm.se":"Der Versand ist fehlgeschlagen. Bitte versuchen Sie es gleich noch einmal.",
-"fm.ok":"Vermerkt, Sie werden benachrichtigt."
+"fm.ok":"Vermerkt, Sie werden benachrichtigt.",
+"sh2.h":"Kit mit 10 Fläschchen à 10 ml · 94,99 € · kostenloser Versand",
+"sh3.h":"Kit mit 10 Fläschchen à 3 ml · 60 € · kostenloser Versand",
+"sp1v3":"Wasser, Essigsäure 0,6 %",
+"sp2v2":"10 Fläschchen à 10 ml, Bördelkappe",
+"sp3v3":"Werden vor dem Verkaufsstart veröffentlicht",
+"fm.l2":"Benachrichtigung zum Verkaufsstart",
+"sh2.alt":"Aqualyx-Kit 10 ml",
+"sh3.alt":"Aqualyx-Kit Essigsäurewasser"
 },
 NL:{
 "title":"Aqualyx Lab Solutions · Bacteriostatisch water voor het laboratorium",
@@ -521,13 +539,13 @@ NL:{
 "h.p1":"Kits van 10 flesjes","h.p2":"Gratis verzending in Frankrijk","h.p3":"Alleen voor laboratoriumgebruik",
 "p.t":"Voorlopig één product.",
 "p.s":"Bacteriostatisch water in 3 ml. De 10 ml en het azijnzuurwater volgen later, elk met eigen analyses.",
-"p1.a":"Bacteriostatisch water 3 ml, bekijk de details","p1.alt":"Kit van 10 flesjes bacteriostatisch water Aqualyx 3 ml",
+"p1.a":"Bacteriostatisch water 3 ml, op de hoogte blijven","p1.alt":"Kit van 10 flesjes bacteriostatisch water Aqualyx 3 ml",
 "st.pend":"Analyses volgen","st.soon":"Binnenkort",
 "p1.t":"Bacteriostatisch water","p1.s":"Steriel water · 0,9 % benzylalcohol · flesjes van 3 ml",
-"p1.pr":"€\u00a079,99","kit":"per kit van 10 · gratis verzending","p1.u":"dus €\u00a08 per flesje · €\u00a02,67 per ml","more":"Bekijk de details →",
-"p2.a":"Bacteriostatisch water 10 ml, binnenkort","p2.alt":"Kit van 10 flesjes bacteriostatisch water Aqualyx 10 ml",
+"p1.pr":"€\u00a079,99","kit":"per kit van 10 · gratis verzending","p1.u":"dus €\u00a08 per flesje · €\u00a02,67 per ml","more":"Houd mij op de hoogte →",
+"p2.a":"Bacteriostatisch water 10 ml, binnenkort, op de hoogte blijven","p2.alt":"Kit van 10 flesjes bacteriostatisch water Aqualyx 10 ml",
 "p2.t":"Bacteriostatisch water 10 ml","p2.s":"10 flesjes van 10 ml, dus 100 ml.","p2.pr":"€\u00a094,99","p2.u":"dus €\u00a09,50 per flesje · €\u00a00,95 per ml",
-"p3.a":"Azijnzuurwater, binnenkort","p3.alt":"Kit van 10 flesjes azijnzuurwater Aqualyx 3 ml",
+"p3.a":"Azijnzuurwater, binnenkort, op de hoogte blijven","p3.alt":"Kit van 10 flesjes azijnzuurwater Aqualyx 3 ml",
 "p3.t":"Azijnzuurwater 0,6 %","p3.s":"10 flesjes van 3 ml. Pas te koop met eigen analyses.","p3.pr":"€\u00a060","p3.u":"dus €\u00a06 per flesje · €\u00a02 per ml",
 "a.t":"De vijf controles die elke batch moet doorstaan",
 "a.s":"Het meeste bacteriostatisch water wordt zonder enig rapport verkocht. Hier wordt een batch zonder zijn vijf resultaten niet verzonden.",
@@ -571,12 +589,23 @@ NL:{
 "fm.h":"Eén e-mail, op de dag van de verkoopstart. Daarna wordt uw adres verwijderd (<a href=\"#confidentialite\" style=\"color:inherit\">privacy</a>).",
 "fm.ee":"Dit e-mailadres is niet geldig.",
 "fm.se":"Verzenden is mislukt. Probeer het zo meteen opnieuw.",
-"fm.ok":"Genoteerd, u krijgt een bericht."
+"fm.ok":"Genoteerd, u krijgt een bericht.",
+"sh2.h":"Kit van 10 flesjes van 10 ml · €\u00a094,99 · gratis verzending",
+"sh3.h":"Kit van 10 flesjes van 3 ml · €\u00a060 · gratis verzending",
+"sp1v3":"Water, azijnzuur 0,6 %",
+"sp2v2":"10 flesjes van 10 ml, krimpdop",
+"sp3v3":"Gepubliceerd vóór de verkoopstart",
+"fm.l2":"Een bericht krijgen bij de verkoopstart",
+"sh2.alt":"Aqualyx-kit 10 ml",
+"sh3.alt":"Aqualyx-kit azijnzuurwater"
 }};
   /* French = what is written in the page, read once at start */
   var FR={"title":document.title,"desc":document.getElementById("meta-desc").content,"lang":"Langue","fm.send":"Envoi…"};
   [].forEach.call(document.querySelectorAll("[data-i]"),function(el){var k=el.getAttribute("data-i");if(!(k in FR))FR[k]=el.innerHTML;});
   [].forEach.call(document.querySelectorAll("[data-ia]"),function(el){el.getAttribute("data-ia").split(",").forEach(function(p){var a=p.split(":");if(!(a[1] in FR))FR[a[1]]=el.getAttribute(a[0]);});});
+  /* French texts that are not written in the page (other product sheets) */
+  var FRX={"sh2.h":"Kit de 10 flacons de 10 ml · 94,99 € · livraison offerte","sh3.h":"Kit de 10 flacons de 3 ml · 60 € · livraison offerte","sp1v3":"Eau, acide acétique 0,6 %","sp2v2":"10 flacons de 10 ml, bouchon serti","sp3v3":"Publiées avant la mise en vente","fm.l2":"Être prévenu de la mise en vente","sh2.alt":"Kit Aqualyx 10 ml","sh3.alt":"Kit Aqualyx eau à l'acide acétique"};
+  for(var x in FRX)if(!(x in FR))FR[x]=FRX[x];
   T.FR=FR;
   var cur="FR";
   function t(k){return (T[cur]&&T[cur][k]!=null)?T[cur][k]:FR[k];}
@@ -597,7 +626,7 @@ NL:{
   try{start=localStorage.getItem("aqx_lang");}catch(e){}
   if(LANGS.indexOf(start)<0){var nl=(navigator.languages&&navigator.languages[0])||navigator.language||"fr";nl=String(nl).slice(0,2).toUpperCase();start=LANGS.indexOf(nl)>=0?nl:"FR";}
   apply(start);
-  return {t:t,get:function(){return cur;}};
+  return {t:t,get:function(){return cur;},refresh:function(){apply(cur);}};
 })();
 </script>
 
@@ -631,12 +660,30 @@ NL:{
   /* product sheet */
   var sheet=document.getElementById("sheet"),scrim=document.getElementById("scrim"),dz=document.getElementById("dz"),H=0,last=null;
   var y=new Spring(function(v){sheet.style.transform="translateY("+v+"px)";scrim.style.opacity=String(H?Math.max(0,Math.min(1,1-v/H)):0);});
-  function open(src){var was=sheet.hidden;last=src;sheet.hidden=false;H=sheet.offsetHeight+20;
+  /* one sheet, filled for the product that was tapped */
+  var PR={
+    bac:{code:"bac-3ml",img:"img/vial-3ml-web.jpg",alt:"sh.alt",st:"st.pend",soon:false,t:"p1.t",h:"sh.h",v1:"sp1v",v2:"sp2v",v3:"sp3v",cons:true,l:"fm.l"},
+    bac10:{code:"bac-10ml",img:"img/kit-10ml-web.jpg",alt:"sh2.alt",st:"st.soon",soon:true,t:"p2.t",h:"sh2.h",v1:"sp1v",v2:"sp2v2",v3:"sp3v",cons:true,l:"fm.l2"},
+    acetic:{code:"acetic-3ml",img:"img/kit-acetic-web.jpg",alt:"sh3.alt",st:"st.soon",soon:true,t:"p3.t",h:"sh3.h",v1:"sp1v3",v2:"sp2v",v3:"sp3v3",cons:false,l:"fm.l2"}
+  },curP=PR.bac;
+  function $(id){return document.getElementById(id);}
+  function fill(key){var p=PR[key]||PR.bac;curP=p;
+    $("sh-img").src=p.img;$("sh-img").setAttribute("data-ia","alt:"+p.alt);
+    $("sh-st").classList.toggle("soon",p.soon);$("sh-stt").setAttribute("data-i",p.st);
+    $("sh-title").setAttribute("data-i",p.t);$("sh-h").setAttribute("data-i",p.h);
+    $("sh-v1").setAttribute("data-i",p.v1);$("sh-v2").setAttribute("data-i",p.v2);$("sh-v3").setAttribute("data-i",p.v3);
+    $("sh-c1").hidden=$("sh-c2").hidden=!p.cons;$("sh-l").setAttribute("data-i",p.l);
+    AQX_LANG.refresh();
+    /* fresh form for each product */
+    $("ok").hidden=true;$("send-err").hidden=true;$("email-err").hidden=true;$("consent-err").hidden=true;
+    document.querySelector("#notify .row").hidden=false;$("email-hint").hidden=false;}
+  window.AQX_PRODUCT=function(){return curP.code;};
+  function open(src){fill(src.getAttribute("data-open"));var was=sheet.hidden;last=src;sheet.hidden=false;H=sheet.offsetHeight+20;
     document.documentElement.style.overflow="hidden";scrim.style.pointerEvents="auto";
     if(was){sheet.scrollTop=0;y.set(H);}y.to(0,{response:.38});}
   function close(v){scrim.style.pointerEvents="none";document.documentElement.style.overflow="";
     y.to(H,{response:.32,velocity:v||0,done:function(){sheet.hidden=true;last&&last.focus({preventScroll:true});}});}
-  document.querySelector('[data-open="bac"]').addEventListener("click",function(){open(this);});
+  [].forEach.call(document.querySelectorAll("[data-open]"),function(b){b.addEventListener("click",function(){open(this);});});
   scrim.addEventListener("click",function(){close();});
   addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(!sheet.hidden)close();if(mb.getAttribute("aria-expanded")==="true")menuOpen(false);});
 
@@ -660,7 +707,7 @@ NL:{
     if(!cs.checked){cs.focus();return;}
     busy=true;btn.disabled=true;btn.textContent=T("fm.send");
     /* the language is added to the product code (bac-3ml-en, -de, -nl) so the launch e-mail can be sent in the right language */
-    var L=AQX_LANG.get(),prod="bac-3ml"+(L==="FR"?"":"-"+L.toLowerCase());
+    var L=AQX_LANG.get(),prod=AQX_PRODUCT()+(L==="FR"?"":"-"+L.toLowerCase());
     var body=new URLSearchParams({email:em.value.trim(),website:f.website.value,product:prod,consent:"1"});
     fetch("notify.php",{method:"POST",body:body}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){
       if(!d||!d.ok)throw 0;ok.hidden=false;f.querySelector(".row").hidden=true;document.getElementById("email-hint").hidden=true;

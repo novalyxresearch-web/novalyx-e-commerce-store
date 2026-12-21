@@ -1,6 +1,276 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "entries": [
+    {
+      "id": "2026-12-16-semaglutide-cv-meta",
+      "date": "2026-12-16",
+      "products": [
+        "semaglutide"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43197738/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1080/14017431.2026.2780974"
+        }
+      ],
+      "title": {
+        "fr": "Sémaglutide : méta-analyse des essais sur les événements cardiovasculaires",
+        "en": "Semaglutide: meta-analysis of trials on cardiovascular events",
+        "de": "Semaglutid: Metaanalyse der Studien zu kardiovaskulären Ereignissen",
+        "nl": "Semaglutide: meta-analyse van studies naar cardiovasculaire voorvallen"
+      },
+      "summary": {
+        "fr": "Cette revue systématique regroupe 27 essais randomisés comparant le sémaglutide au placebo (27 169 participants sous sémaglutide, 23 004 sous placebo) et analyse différents critères cardiovasculaires, pour les formes sous-cutanée et orale. L'hétérogénéité entre études varie selon les analyses.",
+        "en": "This systematic review pools 27 randomised trials comparing semaglutide with placebo (27,169 participants on semaglutide, 23,004 on placebo) and analyses several cardiovascular endpoints for the subcutaneous and oral forms. Heterogeneity between studies varies across analyses.",
+        "de": "Diese systematische Übersicht fasst 27 randomisierte Studien zum Vergleich von Semaglutid mit Placebo zusammen (27.169 Teilnehmende unter Semaglutid, 23.004 unter Placebo) und wertet verschiedene kardiovaskuläre Endpunkte für die subkutane und die orale Form aus. Die Heterogenität zwischen den Studien variiert je nach Analyse.",
+        "nl": "Dit systematische overzicht bundelt 27 gerandomiseerde studies die semaglutide met placebo vergelijken (27.169 deelnemers met semaglutide, 23.004 met placebo) en analyseert verschillende cardiovasculaire eindpunten voor de subcutane en orale vorm. De heterogeniteit tussen studies verschilt per analyse."
+      }
+    },
+    {
+      "id": "2026-12-16-semaglutide-tirzepatide-registry",
+      "date": "2026-12-16",
+      "products": [
+        "semaglutide",
+        "slupp322"
+      ],
+      "sources": [
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT07993648"
+        },
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT07994389"
+        },
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT07990619"
+        }
+      ],
+      "title": {
+        "fr": "Sémaglutide et tirzépatide : trois nouveaux essais enregistrés",
+        "en": "Semaglutide and tirzepatide: three newly registered trials",
+        "de": "Semaglutid und Tirzepatid: drei neu registrierte Studien",
+        "nl": "Semaglutide en tirzepatide: drie nieuw geregistreerde studies"
+      },
+      "summary": {
+        "fr": "Trois fiches récemment publiées : un essai de phase 4 de la Mayo Clinic sur la motricité gastrique (sémaglutide, tirzépatide, placebo ; 12 participants, recrutement en cours) ; un essai de phase 2 sur des biomarqueurs mammaires avec le tirzépatide (100 participants, promoteur Michael Pollak, financements notamment publics et caritatifs, pas encore ouvert) ; un essai de phase 1 au Népal sur un patch à micro-aiguilles de sémaglutide (34 participants, avec des collaborateurs pharmaceutiques, pas encore ouvert). Aucun résultat à ce stade.",
+        "en": "Three recently posted records: a Mayo Clinic phase 4 trial on gastric motility (semaglutide, tirzepatide, placebo; 12 participants, recruiting); a phase 2 trial on breast biomarkers with tirzepatide (100 participants, sponsor Michael Pollak, backers including public and charitable funders, not yet recruiting); a phase 1 trial in Nepal of a semaglutide microneedle patch (34 participants, with pharmaceutical collaborators, not yet recruiting). No results at this stage.",
+        "de": "Drei kürzlich veröffentlichte Einträge: eine Phase-4-Studie der Mayo Clinic zur Magenmotorik (Semaglutid, Tirzepatid, Placebo; 12 Teilnehmende, Rekrutierung läuft); eine Phase-2-Studie zu Brust-Biomarkern mit Tirzepatid (100 Teilnehmende, Sponsor Michael Pollak, u. a. öffentliche und gemeinnützige Förderer, noch nicht rekrutierend); eine Phase-1-Studie in Nepal zu einem Semaglutid-Mikronadelpflaster (34 Teilnehmende, mit Partnern aus der Pharmaindustrie, noch nicht rekrutierend). Noch keine Ergebnisse.",
+        "nl": "Drie recent gepubliceerde registraties: een fase 4-studie van de Mayo Clinic naar de maagmotoriek (semaglutide, tirzepatide, placebo; 12 deelnemers, werving loopt); een fase 2-studie naar borstbiomarkers met tirzepatide (100 deelnemers, sponsor Michael Pollak, met onder meer publieke en liefdadige financiers, werving nog niet gestart); een fase 1-studie in Nepal met een semaglutidepleister met micronaalden (34 deelnemers, met farmaceutische partners, werving nog niet gestart). Nog geen resultaten."
+      }
+    },
+    {
+      "id": "2026-12-14-retatrutide-grey-market-liver-cases",
+      "date": "2026-12-14",
+      "products": [
+        "glp3rt"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43186940/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.jhep.2026.12.005"
+        }
+      ],
+      "title": {
+        "fr": "Rétatrutide : des cas d'atteinte hépatique signalés avec des produits du marché gris",
+        "en": "Retatrutide: liver injury cases reported with grey-market products",
+        "de": "Retatrutid: Fälle von Leberschäden bei Produkten vom Graumarkt berichtet",
+        "nl": "Retatrutide: gevallen van leverschade gemeld bij producten van de grijze markt"
+      },
+      "summary": {
+        "fr": "Une lettre publiée dans le Journal of Hepatology présente une série de cas de lésions hépatiques d'origine médicamenteuse survenues après l'usage récent de peptides du marché gris contenant du rétatrutide, dans l'État de Victoria (Australie). Aucun résumé n'est disponible dans PubMed ; une série de cas ne permet pas d'établir un lien de causalité.",
+        "en": "A letter in the Journal of Hepatology presents a case series of drug-induced liver injury following recent use of grey-market peptides containing retatrutide in Victoria, Australia. No abstract is available in PubMed; a case series cannot establish causality.",
+        "de": "Ein Brief im Journal of Hepatology beschreibt eine Fallserie arzneimittelbedingter Leberschäden nach kürzlicher Anwendung von Graumarkt-Peptiden mit Retatrutid im australischen Bundesstaat Victoria. In PubMed liegt kein Abstract vor; eine Fallserie kann keine Kausalität belegen.",
+        "nl": "Een brief in het Journal of Hepatology beschrijft een reeks gevallen van door geneesmiddelen veroorzaakte leverschade na recent gebruik van grijzemarktpeptiden met retatrutide in de Australische deelstaat Victoria. In PubMed is geen samenvatting beschikbaar; een casusreeks kan geen oorzakelijk verband aantonen."
+      }
+    },
+    {
+      "id": "2026-12-14-unregulated-peptides-urology-review",
+      "date": "2026-12-14",
+      "products": [
+        "bpc157",
+        "tb500",
+        "ipamorelin",
+        "cjc1295",
+        "sermorelin",
+        "igf1lr3",
+        "pt141",
+        "melanotanii"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43209787/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.5489/cuaj.10071"
+        }
+      ],
+      "title": {
+        "fr": "Peptides non réglementés : une revue destinée aux urologues",
+        "en": "Unregulated peptides: a review aimed at urologists",
+        "de": "Nicht regulierte Peptide: eine Übersicht für Urologen",
+        "nl": "Niet-gereguleerde peptiden: een overzicht voor urologen"
+      },
+      "summary": {
+        "fr": "Cette revue narrative canadienne examine plusieurs peptides promus en ligne, dont le BPC-157, le TB-500, l'ipamoréline, le CJC-1295, la sermoréline et le Melanotan II. Les auteurs jugent les données humaines absentes ou limitées pour plusieurs d'entre eux, rappellent des signalements de toxicité pour le Melanotan II et soulignent les risques liés à l'identité, à la stérilité et au dosage des produits non autorisés.",
+        "en": "This Canadian narrative review examines several peptides promoted online, including BPC-157, TB-500, ipamorelin, CJC-1295, sermorelin and Melanotan II. The authors find human data absent or limited for several of them, note reported toxicity for Melanotan II and highlight risks related to the identity, sterility and dose accuracy of unauthorised products.",
+        "de": "Diese kanadische narrative Übersicht untersucht mehrere online beworbene Peptide, darunter BPC-157, TB-500, Ipamorelin, CJC-1295, Sermorelin und Melanotan II. Die Autoren halten die Humandaten für mehrere davon für fehlend oder begrenzt, verweisen auf berichtete Toxizität von Melanotan II und betonen Risiken bei Identität, Sterilität und Dosiergenauigkeit nicht zugelassener Produkte.",
+        "nl": "Dit Canadese narratieve overzicht bekijkt verschillende online gepromote peptiden, waaronder BPC-157, TB-500, ipamoreline, CJC-1295, sermoreline en Melanotan II. Volgens de auteurs ontbreken gegevens bij mensen of zijn ze beperkt voor meerdere daarvan; ze wijzen op gemelde toxiciteit van Melanotan II en op risico's rond identiteit, steriliteit en doseernauwkeurigheid van niet-toegelaten producten."
+      }
+    },
+    {
+      "id": "2026-12-14-ll37-phoq-signalling",
+      "date": "2026-12-14",
+      "products": [
+        "ll37"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43184306/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1128/jb.00536-26"
+        }
+      ],
+      "title": {
+        "fr": "LL-37 : comment une bactérie détecte ce peptide, étude in vitro",
+        "en": "LL-37: how a bacterium senses the peptide, an in vitro study",
+        "de": "LL-37: wie ein Bakterium das Peptid wahrnimmt, eine In-vitro-Studie",
+        "nl": "LL-37: hoe een bacterie het peptide waarneemt, een in-vitrostudie"
+      },
+      "summary": {
+        "fr": "Publiée dans le Journal of Bacteriology, cette étude in vitro examine l'activation du système de signalisation PhoQ-PhoP d'Escherichia coli par le LL-37 et des fragments dérivés. Elle rapporte que cette activation est distincte de l'activité bactéricide et s'accompagne, à des concentrations sublétales, d'un allongement des cellules bactériennes.",
+        "en": "Published in the Journal of Bacteriology, this in vitro study examines how LL-37 and derived fragments activate the PhoQ-PhoP signalling system of Escherichia coli. It reports that this activation is separable from bactericidal activity and, at sublethal concentrations, comes with elongation of bacterial cells.",
+        "de": "Die im Journal of Bacteriology veröffentlichte In-vitro-Studie untersucht, wie LL-37 und davon abgeleitete Fragmente das PhoQ-PhoP-Signalsystem von Escherichia coli aktivieren. Demnach ist diese Aktivierung von der bakteriziden Wirkung trennbar und geht bei subletalen Konzentrationen mit einer Verlängerung der Bakterienzellen einher.",
+        "nl": "Deze in-vitrostudie in het Journal of Bacteriology onderzoekt hoe LL-37 en afgeleide fragmenten het PhoQ-PhoP-signaalsysteem van Escherichia coli activeren. Volgens de studie staat die activatie los van de bacteriedodende activiteit en gaat ze bij subletale concentraties gepaard met verlenging van de bacteriecellen."
+      }
+    },
+    {
+      "id": "2026-12-13-semaglutide-tirzepatide-t1d-meta",
+      "date": "2026-12-13",
+      "products": [
+        "semaglutide",
+        "slupp322"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43181990/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1177/15209156261510520"
+        }
+      ],
+      "title": {
+        "fr": "Sémaglutide et tirzépatide dans le diabète de type 1 : une méta-analyse",
+        "en": "Semaglutide and tirzepatide in type 1 diabetes: a meta-analysis",
+        "de": "Semaglutid und Tirzepatid bei Typ-1-Diabetes: eine Metaanalyse",
+        "nl": "Semaglutide en tirzepatide bij diabetes type 1: een meta-analyse"
+      },
+      "summary": {
+        "fr": "Revue systématique de 14 études (4 randomisées, 10 observationnelles) portant sur le suivi continu du glucose et des paramètres métaboliques chez des adultes atteints de diabète de type 1. Les auteurs qualifient la certitude des preuves de très faible et jugent les données de sécurité comparative insuffisantes.",
+        "en": "Systematic review of 14 studies (4 randomised, 10 observational) on continuous glucose monitoring and metabolic measures in adults with type 1 diabetes. The authors rate the certainty of evidence as very low and consider comparative safety data insufficient.",
+        "de": "Systematische Übersicht über 14 Studien (4 randomisiert, 10 beobachtend) zu kontinuierlicher Glukosemessung und Stoffwechselwerten bei Erwachsenen mit Typ-1-Diabetes. Die Autoren stufen die Evidenzsicherheit als sehr niedrig ein und halten die vergleichenden Sicherheitsdaten für unzureichend.",
+        "nl": "Systematisch overzicht van 14 studies (4 gerandomiseerd, 10 observationeel) over continue glucosemeting en metabole parameters bij volwassenen met diabetes type 1. De auteurs beoordelen de bewijszekerheid als zeer laag en vinden de vergelijkende veiligheidsgegevens onvoldoende."
+      }
+    },
+    {
+      "id": "2026-11-19-retatrutide-transcend-t2d3-completed",
+      "date": "2026-11-19",
+      "products": [
+        "glp3rt"
+      ],
+      "sources": [
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT06297603"
+        }
+      ],
+      "title": {
+        "fr": "Rétatrutide : l'essai TRANSCEND-T2D-3 est terminé",
+        "en": "Retatrutide: the TRANSCEND-T2D-3 trial is completed",
+        "de": "Retatrutid: Studie TRANSCEND-T2D-3 abgeschlossen",
+        "nl": "Retatrutide: studie TRANSCEND-T2D-3 is afgerond"
+      },
+      "summary": {
+        "fr": "Le registre indique désormais « terminé » pour cet essai de phase 3 randomisé, en double aveugle contre placebo, mené chez 341 adultes atteints de diabète de type 2 et d'insuffisance rénale modérée ou sévère. Promoteur et fabricant : Eli Lilly. Aucun résultat n'est publié sur la fiche à ce jour.",
+        "en": "The registry now lists as completed this randomised, double-blind, placebo-controlled phase 3 trial in 341 adults with type 2 diabetes and moderate or severe kidney impairment. Sponsor and manufacturer: Eli Lilly. No results are posted on the record so far.",
+        "de": "Das Register führt diese randomisierte, doppelblinde, placebokontrollierte Phase-3-Studie mit 341 Erwachsenen mit Typ-2-Diabetes und mittelschwerer oder schwerer Nierenfunktionsstörung nun als abgeschlossen. Sponsor und Hersteller: Eli Lilly. Ergebnisse sind im Eintrag bisher nicht veröffentlicht.",
+        "nl": "Het register vermeldt deze gerandomiseerde, dubbelblinde, placebogecontroleerde fase 3-studie bij 341 volwassenen met diabetes type 2 en een matige of ernstige nierfunctiestoornis nu als afgerond. Sponsor en fabrikant: Eli Lilly. Er staan nog geen resultaten op de registratiepagina."
+      }
+    },
+    {
+      "id": "2026-11-05-ss31-chondrogenesis-in-vitro",
+      "date": "2026-11-05",
+      "products": [
+        "ss31"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43186628/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.redox.2026.104473"
+        }
+      ],
+      "title": {
+        "fr": "SS-31 (élamiprétide) étudié in vitro dans des cellules liées au cartilage",
+        "en": "SS-31 (elamipretide) studied in vitro in cartilage-related cells",
+        "de": "SS-31 (Elamipretid) in vitro an knorpelbezogenen Zellen untersucht",
+        "nl": "SS-31 (elamipretide) in vitro onderzocht in kraakbeengerelateerde cellen"
+      },
+      "summary": {
+        "fr": "Étude in vitro, sur une lignée cellulaire et des cellules souches mésenchymateuses humaines exposées à des cytokines inflammatoires. Les auteurs ont mesuré le stress oxydatif, la fonction mitochondriale et la différenciation chondrogénique en présence de SS-31. Ces observations cellulaires ne permettent aucune conclusion chez l'humain.",
+        "en": "In vitro study in a cell line and human mesenchymal stem cells exposed to inflammatory cytokines. The authors measured oxidative stress, mitochondrial function and chondrogenic differentiation in the presence of SS-31. These cell-based observations allow no conclusion in humans.",
+        "de": "In-vitro-Studie an einer Zelllinie und humanen mesenchymalen Stammzellen unter Einfluss entzündlicher Zytokine. Gemessen wurden oxidativer Stress, Mitochondrienfunktion und chondrogene Differenzierung in Gegenwart von SS-31. Aus diesen Zellbeobachtungen lassen sich keine Schlüsse für den Menschen ziehen.",
+        "nl": "In-vitrostudie met een cellijn en menselijke mesenchymale stamcellen die aan ontstekingscytokinen werden blootgesteld. De auteurs maten oxidatieve stress, mitochondriale functie en chondrogene differentiatie in aanwezigheid van SS-31. Deze celwaarnemingen laten geen conclusies voor de mens toe."
+      }
+    },
+    {
+      "id": "2026-09-30-tb500-metabolite-preclinical",
+      "date": "2026-09-30",
+      "products": [
+        "tb500"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43208256/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.34133/bmr.0418"
+        }
+      ],
+      "title": {
+        "fr": "TB-500 : étude préclinique d'un de ses métabolites",
+        "en": "TB-500: preclinical study of one of its metabolites",
+        "de": "TB-500: präklinische Studie zu einem seiner Metaboliten",
+        "nl": "TB-500: preklinische studie naar een van de metabolieten"
+      },
+      "summary": {
+        "fr": "Étude préclinique (cellules et modèle animal de cicatrisation) sur la N-acétyl-leucyl-lysine, principal métabolite identifié du TB-500. Les auteurs proposent que le peptide agisse en partie comme un précurseur de ce métabolite. Il s'agit d'une hypothèse, sans donnée chez l'humain. Référence récemment indexée dans PubMed.",
+        "en": "Preclinical study (cells and an animal wound-healing model) of N-acetyl-leucyl-lysine, the main identified metabolite of TB-500. The authors propose that the peptide acts partly as a precursor of this metabolite. This is a hypothesis, with no human data. Recently indexed in PubMed.",
+        "de": "Präklinische Studie (Zellen und ein Tiermodell der Wundheilung) zu N-Acetyl-Leucyl-Lysin, dem wichtigsten identifizierten Metaboliten von TB-500. Die Autoren vermuten, dass das Peptid teilweise als Vorstufe dieses Metaboliten wirkt. Es handelt sich um eine Hypothese ohne Humandaten. Kürzlich in PubMed indexiert.",
+        "nl": "Preklinische studie (cellen en een diermodel voor wondgenezing) naar N-acetyl-leucyl-lysine, de voornaamste geïdentificeerde metaboliet van TB-500. De auteurs stellen dat het peptide deels als voorloper van deze metaboliet werkt. Dit is een hypothese, zonder gegevens bij mensen. Onlangs in PubMed geïndexeerd."
+      }
+    },
     {
       "id": "2026-12-12-survodutide-synchronize-cvot",
       "date": "2026-12-12",

@@ -1720,7 +1720,7 @@ const KIT_SIZE = 10;
 const LAB_VERIFY = "https://janoshik.com/verify/";   // page de vérification des rapports du laboratoire (Janoshik)
 const WHOLESALE = {
   glp3rt:    { "5mg": 100, "10mg": 140 },
-  ghk:       { "50mg": 120 },
+  ghk:       { "50mg": 100 },
   motsc:     { "10mg": 150 },
   bpc157:    { "10mg": 160 },
   tb500:     { "5mg": 170 },

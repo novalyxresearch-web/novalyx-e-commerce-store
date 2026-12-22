@@ -38,9 +38,16 @@ const MIN_QTY = {"bpc157_5mg": 2, "bpc157_10mg": 2, "tb500_5mg": 3, "tb500_10mg"
 
 const ZONE_RATE = { FR: 7.9, OM: 14.9, EU: 16.9, CHUK: 20.9, USCA: 37.9, WORLD: 37.9 };   // Colissimo 2026 + emballage, payés par le client
 const BAC_ONLY_FR = 5.9;
-/* Option « Livraison sécurisée » (France métropolitaine) : Colissimo remis contre signature, option R2 (indemnisation 200 €).
-   ⚠ Garder identique à SIGNATURE_FR dans src/App.jsx. */
+/* Option « Livraison sécurisée » (une seule case pour le client, quel que soit le pays) :
+   - France et Outre-mer : Colissimo remis contre signature, option R2 (indemnisation 200 €) → +5 €.
+   - Europe et international : la signature est déjà incluse ; on ajoute l'assurance ad valorem,
+     1 € par tranche de 100 € de marchandise (avant remises), plafond 1 000 € → +1 à +10 €.
+   ⚠ Garder identique à secureFee dans src/App.jsx. */
 export const SIGNATURE_FR = 5;
+export const secureFee = (zone, gross) => (zone === "FR" || zone === "OM") ? SIGNATURE_FR : Math.min(10, Math.max(1, Math.ceil(gross / 100)));
+export const secureNote = (zone, gross) => (zone === "FR" || zone === "OM")
+  ? "Colissimo CONTRE SIGNATURE, option R2 (assurée 200 €)"
+  : "Colissimo International avec assurance AD VALOREM " + Math.min(1000, Math.max(100, Math.ceil(gross / 100) * 100)) + " € (signature déjà incluse)";
 const FREE_SHIP_MIN = 0;            // 0 = jamais de livraison offerte (vente en gros) ; frais payés par le client selon le pays
 const MAX_LINES = 30;
 const MAX_QTY = 20;
@@ -124,9 +131,9 @@ export function computeOrder(items, zone, promoCode, pay, signature) {
   const grossSubtotal = round2(lines.reduce((s, l) => s + l.gross, 0));
   if (FREE_SHIP_MIN > 0 && eu && grossSubtotal >= FREE_SHIP_MIN) shipping = 0;
   else if (lines.every((l) => l.id === "bac-water") && zone === "FR") shipping = BAC_ONLY_FR;
-  const sig = signature === true && zone === "FR";
-  if (sig) shipping = round2(shipping + SIGNATURE_FR);
-  return { lines, subtotal, shipping, total: round2(subtotal + shipping), promo, btcRate, signature: sig };
+  const sig = signature === true;
+  if (sig) shipping = round2(shipping + secureFee(zone, grossSubtotal));
+  return { lines, subtotal, shipping, total: round2(subtotal + shipping), promo, btcRate, signature: sig, secureNote: sig ? secureNote(zone, grossSubtotal) : "" };
 }
 
 export default async function handler(req, res) {
@@ -188,7 +195,7 @@ export default async function handler(req, res) {
           lang: String((body && body.lang) || "FR"),
           subtotal: order.subtotal,
           shipping: order.shipping,
-          signature: order.signature ? "Livraison contre signature (R2, assurée 200 €)" : undefined,
+          signature: order.secureNote || undefined,
           summary: desc.slice(0, 500),
           promo: order.promo ? order.promo.code : (order.btcRate ? "BITCOIN-5" : undefined),
           source: clean(body.source, 200) || undefined,

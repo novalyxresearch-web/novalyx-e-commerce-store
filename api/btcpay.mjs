@@ -43,7 +43,7 @@ export function buildFromInvoice(ev, ownerTo, replyTo, site) {
       m.source ? "Source de la visite : " + m.source : null,
       "Nouveaux lots par e-mail : " + (m.news === "1" ? "oui (ajouté à Reach)" : "non"),
       `Zone de livraison : ${m.zone || "?"}`,
-      m.signature ? "⚠ LIVRAISON SÉCURISÉE : Colissimo CONTRE SIGNATURE, option R2 (assurée 200 €), déjà payée par le client." : null,
+      m.signature ? "⚠ LIVRAISON SÉCURISÉE (déjà payée par le client) : " + m.signature : null,
       `TOTAL : ${eur(total)}`, "",
       "À expédier à :", ...addr.filter(Boolean), m.buyerPhone ? "Tél. " + m.buyerPhone : null, `Email : ${m.buyerEmail}`, "",
       "À faire : préparer le colis, expédier, puis envoyer le numéro de suivi au client (répondre à cet e-mail écrit directement au client).",

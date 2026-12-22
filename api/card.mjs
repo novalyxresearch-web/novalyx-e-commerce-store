@@ -75,8 +75,9 @@ export default async function handler(req, res) {
     p.append(`line_items[${i}][quantity]`, "1");
     p.append(`line_items[${i}][price_data][currency]`, "eur");
     p.append(`line_items[${i}][price_data][unit_amount]`, cents(order.shipping));
-    p.append(`line_items[${i}][price_data][product_data][name]`, order.signature ? (FR ? "Livraison suivie contre signature" : "Tracked shipping, signature on delivery") : (FR ? "Livraison suivie" : "Tracked shipping"));
-    if (order.signature) p.append(`line_items[${i}][price_data][product_data][description]`, FR ? "Colis remis en main propre · assuré 200 €" : "Handed over in person · insured up to €200");
+    const domestic = body.zone === "FR" || body.zone === "OM";
+    p.append(`line_items[${i}][price_data][product_data][name]`, order.signature ? (domestic ? (FR ? "Livraison suivie contre signature" : "Tracked shipping, signature on delivery") : (FR ? "Livraison suivie assurée" : "Tracked shipping, insured")) : (FR ? "Livraison suivie" : "Tracked shipping"));
+    if (order.signature) p.append(`line_items[${i}][price_data][product_data][description]`, domestic ? (FR ? "Colis remis en main propre · assuré 200 €" : "Handed over in person · insured up to €200") : (FR ? "Remis contre signature · assuré à la valeur de la commande" : "Signature on delivery · insured for the order value"));
   }
 
   // Adresse et commande visibles dans le tableau de bord Stripe (paiement → métadonnées)
@@ -87,7 +88,7 @@ export default async function handler(req, res) {
     promo: order.promo ? order.promo.code : "",
     source: clean(body.source, 200),
     news: body.news === true ? "1" : "",
-    signature: order.signature ? "Livraison contre signature (R2, assurée 200 €)" : "",
+    signature: order.secureNote || "",
     acks: body.acks ? "18+ pro recherche-seule CGV " + new Date().toISOString() : "",
     summary: order.lines.map((l) => (names[l.id + "|" + l.size] || l.id) + " " + l.size + " x" + l.qty).join(", ").slice(0, 490),
   };

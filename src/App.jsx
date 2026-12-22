@@ -36,7 +36,9 @@ const SHIP_ZONES = [
 ];
 const ZONE_RATE = { FR: 7.9, OM: 14.9, EU: 16.9, CHUK: 20.9, USCA: 37.9, WORLD: 37.9 };   // OM : Colissimo Outre-mer 500 g (12,02 à 12,21 €) + emballage ; tarifs Colissimo 2026 + emballage (offerte dès 100 € en France/UE)
 const BAC_ONLY_FR = 5.9;   // eau bactériostatique commandée seule, en France (Colissimo 250 g)
-const SIGNATURE_FR = 5;    // option « Livraison sécurisée » : Colissimo contre signature, option R2 (assurée 200 €). ⚠ Identique à SIGNATURE_FR dans api/checkout.mjs
+const SIGNATURE_FR = 5;    // option « Livraison sécurisée » : Colissimo contre signature, option R2 (assurée 200 €). ⚠ Identique à api/checkout.mjs
+// France et Outre-mer : +5 € (signature + R2). Ailleurs : signature déjà incluse, assurance 1 € par 100 € de marchandise, plafond 10 €.
+const secureFee = (zone, gross) => (zone === "FR" || zone === "OM") ? SIGNATURE_FR : Math.min(10, Math.max(1, Math.ceil(gross / 100)));
 const ZONE_LINKS = {
   "glp3rt_5mg": {
     FR: "https://buy.stripe.com/3cIcN55BV9Fgb1QgAA2Ry1c",
@@ -3253,7 +3255,7 @@ const Cart = ({ cart, cur, onClose, onRemove, lang }) => {
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState("");
   const [zone, setZone] = useState("FR");
-  const [sigOpt, setSigOpt] = useState(false);   // option livraison contre signature (France seulement)
+  const [sigOpt, setSigOpt] = useState(false);   // option « Livraison sécurisée » (signature et/ou assurance selon le pays)
   const [btcErr, setBtcErr] = useState("");
   const [cardErr, setCardErr] = useState("");
   const [busy, setBusy] = useState("");
@@ -3286,8 +3288,10 @@ const Cart = ({ cart, cur, onClose, onRemove, lang }) => {
   const shipEst = cart.length === 1 ? shipCost(cart[0], zone) : null;
   const zoneRow = SHIP_ZONES.find(z => z[0] === zone) || SHIP_ZONES[0];
   const checkout = async () => { setLoading(true); try { await goToStripeCheckout(cart, zone); } finally { setLoading(false); } };
-  const sig = sigOpt && zone === "FR";
-  const ship = Math.round((cartShipping(cart, zone, gross) + (sig ? SIGNATURE_FR : 0)) * 100) / 100; // seuil calculé avant le code promo
+  const sig = sigOpt;
+  const domestic = zone === "FR" || zone === "OM";
+  const secFee = secureFee(zone, gross);
+  const ship = Math.round((cartShipping(cart, zone, gross) + (sig ? secFee : 0)) * 100) / 100; // seuil calculé avant le code promo
   const grand = Math.round((total + ship) * 100) / 100;
   const btcGrand = Math.round((btcTotal + ship) * 100) / 100;
   const btcSave = Math.round((grand - btcGrand) * 100) / 100;
@@ -3379,13 +3383,11 @@ const Cart = ({ cart, cur, onClose, onRemove, lang }) => {
                 </select>
               </div>
               {CONFIG.BTC_ON ? (<>
-                {zone === "FR" && (
-                  <label className="check" style={{ margin: "2px 0 8px" }}>
-                    <input type="checkbox" checked={sigOpt} onChange={e => setSigOpt(e.target.checked)} />
-                    <span><b>{FR ? "Livraison sécurisée" : "Secure delivery"}</b> (+{price(SIGNATURE_FR, cur, lang)}) · {FR ? "colis remis en main propre contre signature et assuré jusqu'à 200 €" : "parcel handed over against signature and insured up to €200"}</span>
-                  </label>
-                )}
-                <div className="spec"><span>{sig ? (FR ? "Livraison contre signature" : "Shipping, signature on delivery") : (FR ? "Livraison" : "Shipping")}</span><span>{ship === 0 ? (FR ? "Offerte" : "Free") : price(ship, cur, lang)}</span></div>
+                <label className="check" style={{ margin: "2px 0 8px" }}>
+                  <input type="checkbox" checked={sigOpt} onChange={e => setSigOpt(e.target.checked)} />
+                  <span><b>{FR ? "Livraison sécurisée" : "Secure delivery"}</b> (+{price(secFee, cur, lang)}) · {domestic ? (FR ? "colis remis en main propre contre signature et assuré jusqu'à 200 €" : "parcel handed over against signature and insured up to €200") : (FR ? "colis assuré à la valeur de votre commande, remis contre signature" : "parcel insured for the value of your order, handed over against signature")}</span>
+                </label>
+                <div className="spec"><span>{sig ? (FR ? "Livraison sécurisée" : "Secure delivery") : (FR ? "Livraison" : "Shipping")}</span><span>{ship === 0 ? (FR ? "Offerte" : "Free") : price(ship, cur, lang)}</span></div>
                 {freeLeft > 0 && (
                   <div className="freebar">
                     <div className="freebar-txt">{FR ? <>Plus que <b>{price(freeLeft, cur, lang)}</b> pour la livraison offerte</> : <>Only <b>{price(freeLeft, cur, lang)}</b> away from free shipping</>}</div>
@@ -4298,7 +4300,7 @@ const ShippingPage = ({ lang }) => {
           </div>
         ))}
       </div>
-      <p className="muted" style={{ fontSize: 13, marginTop: 10 }}>{CONFIG.BTC_ON ? (FR ? "La livraison est payante : les frais sont à la charge du client, selon le pays (Colissimo suivi). Eau bactériostatique commandée seule : 5,90 € en France. En France métropolitaine, option « Livraison sécurisée » à +5 € : colis remis en main propre contre signature et assuré jusqu'à 200 €. Nous n'expédions pas vers la Russie ni la Biélorussie." : "Shipping is paid by the customer and depends on the country (tracked Colissimo). Bacteriostatic water ordered on its own: €5.90 in France. In mainland France, a “Secure delivery” option is available for +€5: parcel handed over against signature and insured up to €200. We do not ship to Russia or Belarus.") : (FR ? "Livraison offerte en France et dans l'UE pour les Packs de 2 et de 3 de GLP-3RT. Eau bactériostatique : 3,99 € en France et dans l'UE. Nous n'expédions pas vers la Russie ni la Biélorussie." : "Free shipping in France and the EU on GLP-3RT Packs of 2 and 3. Bacteriostatic water: €3.99 in France and the EU. We do not ship to Russia or Belarus.")}</p>
+      <p className="muted" style={{ fontSize: 13, marginTop: 10 }}>{CONFIG.BTC_ON ? (FR ? "La livraison est payante : les frais sont à la charge du client, selon le pays (Colissimo suivi). Eau bactériostatique commandée seule : 5,90 € en France. Option « Livraison sécurisée » : en France et en Outre-mer, +5 € pour un colis remis en main propre contre signature et assuré jusqu'à 200 € ; ailleurs, colis assuré à la valeur de la commande (1 € par tranche de 100 €, 10 € au maximum), la signature étant déjà incluse. Nous n'expédions pas vers la Russie ni la Biélorussie." : "Shipping is paid by the customer and depends on the country (tracked Colissimo). Bacteriostatic water ordered on its own: €5.90 in France. “Secure delivery” option: in France and its overseas territories, +€5 for a parcel handed over against signature and insured up to €200; elsewhere, the parcel is insured for the order value (€1 per €100, €10 maximum), signature already included. We do not ship to Russia or Belarus.") : (FR ? "Livraison offerte en France et dans l'UE pour les Packs de 2 et de 3 de GLP-3RT. Eau bactériostatique : 3,99 € en France et dans l'UE. Nous n'expédions pas vers la Russie ni la Biélorussie." : "Free shipping in France and the EU on GLP-3RT Packs of 2 and 3. Bacteriostatic water: €3.99 in France and the EU. We do not ship to Russia or Belarus.")}</p>
       <h3>{FR ? "Commandes hors Union européenne" : "Orders outside the European Union"}</h3>
       <p>{FR ? "Les envois hors UE se font aux risques de l'acheteur. Il lui appartient de vérifier que les produits peuvent être importés légalement dans son pays et de régler les éventuels droits et taxes. Novalyx Research n'agit pas en tant qu'importateur. Les colis saisis, refusés ou détruits par les autorités douanières hors UE ne sont pas remboursables." : "Shipments outside the EU are at the buyer's risk. The buyer must check that the products may be lawfully imported and pay any duties or taxes. Novalyx Research does not act as importer of record. Parcels seized, refused or destroyed by customs outside the EU are non-refundable."}</p>
       <h3>{FR ? "Déclaration d'usage" : "Use declaration"}</h3>

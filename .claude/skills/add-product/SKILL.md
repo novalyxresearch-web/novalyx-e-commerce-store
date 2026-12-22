@@ -19,11 +19,12 @@ The owner works from his phone only and has no PC: he sees the site exactly as a
 ## 2. Photo (the step that was skipped)
 The shop sells kits of 10, so every product card and sheet shows a **kit-of-10 photo** from `public/products/kit/<id>-<dose>.jpg`, and the id+dose must be added to `KIT_PHOTOS` in App.jsx. A single-vial photo under a "KIT DE 10 FLACONS" caption is wrong.
 
-Making a kit photo when none exists:
-- Start from an existing kit photo with a product name of similar length (same base photo, same lighting), e.g. `kit/tesamorelin-5-mg.jpg` for an 11-letter name.
-- Erase only the product-specific text (name, dose line) with inpainting; find old-text pixels by diffing against 2-3 other kit photos.
-- Rewrite the text with the label fonts: name in Source Serif 4 SemiBold (white), dose in Poppins Bold (pink), "LYOPHILIZED PEPTIDE" in Poppins Medium. Same height and left alignment as the original, never wider than the space before the QR code.
-- Back row: the labels are seen partly through the front vials' glass. Draw the new text only where the label is visible (full strength on clean label, about half through glass, none on metal or stopper).
+Making a kit photo when none exists (the owner wants ElevenLabs used for this, as for the other kits):
+- Attach an existing kit photo as reference in ElevenLabs (e.g. `https://novalyxresearch.com/products/kit/ghk-50-mg.jpg`) and edit it with **Nano Banana Pro (`gemini-3-pro-image`), aspect ratio 1:1**, asking to change only the name and the dose, spelled letter by letter. About 1,830 credits: give the cost and get the owner's OK first. Cheaper models (Seedream) misspell the small text and output 16:9.
+- AI image models misspell small text ("RESEERCH", "LYOPNILIZED"). The result stays aligned with the reference, so keep **only the big name and the dose** from the AI image, and take everything else from the real kit photo: logo, "RESEARCH · PARIS", "LYOPHILIZED PEPTIDE", the storage line, QR code, red band. Check each "600 mg"-type dose digit by digit in zoom; if one is damaged, copy a clean one from another vial.
+- Back-row labels (seen through the front vials' glass): take them from a clean composite or the real photo, never from AI small text.
+- Use the product name exactly as the owner gives it (e.g. "Glutathion", French spelling, no E).
+- Fallback without ElevenLabs: erase the name and dose by inpainting, then rewrite them in the label fonts (Source Serif 4, wght about 470, opsz 32, white, centred under the logo, rising about 1.7°; dose in Poppins Bold pink, rising about 2.6°).
 
 Look at the result before anything else. Every point must pass:
 - [ ] Name spelled right, same font and size as the other kits, text straight and level

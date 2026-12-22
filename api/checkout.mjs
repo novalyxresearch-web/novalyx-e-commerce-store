@@ -26,7 +26,8 @@ const PRICES = {
  "kpv": { "10mg": 130 },
  "formula03": { "70mg total": 310 },
  "formula04": { "80mg total": 380 },
- "tesamorelin": { "5mg": 230 }
+ "tesamorelin": { "5mg": 230 },
+ "glutathione": { "600mg": 100 }
 };
 // MODE GROS : chaque quantité = un KIT de 10 flacons. Pas de remise par quantité, pas de minimum.
 

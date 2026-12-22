@@ -1730,6 +1730,7 @@ const WHOLESALE = {
   formula03: { "70mg total": 310 },
   formula04: { "80mg total": 380 },
   tesamorelin: { "5mg": 230 },
+  glutathione: { "600mg": 100 },
 };
 const PRODUCTS = PRODUCTS_ALL.filter(p => WHOLESALE[p.id]).map(p => ({
   ...p,

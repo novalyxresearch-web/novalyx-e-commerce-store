@@ -38,6 +38,9 @@ const MIN_QTY = {"bpc157_5mg": 2, "bpc157_10mg": 2, "tb500_5mg": 3, "tb500_10mg"
 
 const ZONE_RATE = { FR: 7.9, OM: 14.9, EU: 16.9, CHUK: 20.9, USCA: 37.9, WORLD: 37.9 };   // Colissimo 2026 + emballage, payés par le client
 const BAC_ONLY_FR = 5.9;
+/* Option « Livraison sécurisée » (France métropolitaine) : Colissimo remis contre signature, option R2 (indemnisation 200 €).
+   ⚠ Garder identique à SIGNATURE_FR dans src/App.jsx. */
+export const SIGNATURE_FR = 5;
 const FREE_SHIP_MIN = 0;            // 0 = jamais de livraison offerte (vente en gros) ; frais payés par le client selon le pays
 const MAX_LINES = 30;
 const MAX_QTY = 20;
@@ -95,7 +98,7 @@ export const FIRST_ORDER_MSG = { FR: "Le code BIENVENUE10 est réservé à une p
 /* Remise de 5 % pour un paiement en Bitcoin (frais évités, paiement définitif). Pas de cumul avec un code promo : le code, toujours ≥ 5 %, s'applique seul. */
 export const BTC_DISCOUNT = 0.05;
 
-export function computeOrder(items, zone, promoCode, pay) {
+export function computeOrder(items, zone, promoCode, pay, signature) {
   const promo = promoOf(promoCode);
   const btcRate = pay === "btc" && !promo ? BTC_DISCOUNT : 0;
   if (!Array.isArray(items) || items.length === 0 || items.length > MAX_LINES) throw new Error("panier invalide");
@@ -121,7 +124,9 @@ export function computeOrder(items, zone, promoCode, pay) {
   const grossSubtotal = round2(lines.reduce((s, l) => s + l.gross, 0));
   if (FREE_SHIP_MIN > 0 && eu && grossSubtotal >= FREE_SHIP_MIN) shipping = 0;
   else if (lines.every((l) => l.id === "bac-water") && zone === "FR") shipping = BAC_ONLY_FR;
-  return { lines, subtotal, shipping, total: round2(subtotal + shipping), promo, btcRate };
+  const sig = signature === true && zone === "FR";
+  if (sig) shipping = round2(shipping + SIGNATURE_FR);
+  return { lines, subtotal, shipping, total: round2(subtotal + shipping), promo, btcRate, signature: sig };
 }
 
 export default async function handler(req, res) {
@@ -134,7 +139,7 @@ export default async function handler(req, res) {
   const lang = body && body.lang === "EN" ? "EN" : "FR";
 
   let order;
-  try { order = computeOrder(body && body.items, body && body.zone, body && body.promo, "btc"); }
+  try { order = computeOrder(body && body.items, body && body.zone, body && body.promo, "btc", body && body.signature === true); }
   catch (e) { return res.status(400).json({ error: e.message }); }
 
   // Client : email + adresse de livraison, transmis à BTCPay (emails automatiques + expédition)
@@ -183,6 +188,7 @@ export default async function handler(req, res) {
           lang: String((body && body.lang) || "FR"),
           subtotal: order.subtotal,
           shipping: order.shipping,
+          signature: order.signature ? "Livraison contre signature (R2, assurée 200 €)" : undefined,
           summary: desc.slice(0, 500),
           promo: order.promo ? order.promo.code : (order.btcRate ? "BITCOIN-5" : undefined),
           source: clean(body.source, 200) || undefined,

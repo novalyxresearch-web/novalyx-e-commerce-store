@@ -33,6 +33,7 @@ export function buildOwnerMail(s, to) {
       m.source ? "Source de la visite : " + m.source : null,
       "Nouveaux lots par e-mail : " + (m.news === "1" ? "oui (ajouté à Reach)" : "non"),
       `Zone de livraison : ${m.zone || "?"}`,
+      m.signature ? "⚠ LIVRAISON SÉCURISÉE : Colissimo CONTRE SIGNATURE, option R2 (assurée 200 €), déjà payée par le client." : null,
       `TOTAL ENCAISSÉ : ${eur(total)}`, "",
       "À expédier à :", ...addr, `Email : ${m.email || (s.customer_details && s.customer_details.email) || "?"}`, "",
       "À faire : préparer le colis, expédier, puis envoyer le numéro de suivi au client (répondre à cet e-mail écrit directement au client).",
@@ -42,7 +43,7 @@ export function buildOwnerMail(s, to) {
 }
 
 /* Mail de confirmation pour le client, à partir d'une session Stripe payée (lignes lues chez Stripe, pas dans le navigateur). */
-const SHIP_NAMES = ["Livraison suivie", "Tracked shipping"];
+const SHIP_NAMES = ["Livraison suivie", "Tracked shipping", "Livraison suivie contre signature", "Tracked shipping, signature on delivery"];
 export function buildCustomerFromSession(s, replyTo, site) {
   const m = s.metadata || {};
   const items = (s.line_items && s.line_items.data) || [];

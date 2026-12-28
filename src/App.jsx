@@ -2260,6 +2260,12 @@ const POLISH_CSS = `
 .pcard-price{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .pcard-btc{line-height:1.45}
 .qa{margin-top:16px}
+.hero-bg{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 30%,rgba(0,0,0,.55) 52%,#000 72%);mask-image:linear-gradient(90deg,transparent 0%,transparent 30%,rgba(0,0,0,.55) 52%,#000 72%)}
+.hero-bg.on{opacity:.75}
+
+.hero > .wrap{position:relative;z-index:1}
+.tilt{transition:transform .45s cubic-bezier(.2,.9,.25,1);transform-style:preserve-3d;will-change:transform;border-radius:18px}
+@media (prefers-reduced-motion: reduce){.hero-bg{display:none}.tilt{transition:none}}
 @media(min-width:760px){.modal-vial{justify-content:flex-start!important;align-items:center;padding-top:48px}.modal-vial > *{position:sticky;top:28px}}
 @media (prefers-reduced-motion: reduce){.pcard-vial img{transition:none}.pcard:hover .pcard-vial img{transform:none}}
 `;
@@ -2823,6 +2829,49 @@ const Footer = ({ go, lang, onCookies }) => {
   );
 };
 
+/* ─── EFFETS 3D (skill 3d-motion) ─────────────────────────
+   Fond « réseau moléculaire » animé derrière le hero (ordi uniquement, chargé après la page, coupé si
+   l'onglet est caché ou si le visiteur demande moins d'animations) + inclinaison 3D légère au survol. */
+const motionOK = () => typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const useTilt = (max = 7) => {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current; if (!el || !motionOK() || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let raf = 0;
+    const move = (e) => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { el.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg)`; }); };
+    const leave = () => { cancelAnimationFrame(raf); el.style.transform = ""; };
+    el.addEventListener("pointermove", move); el.addEventListener("pointerleave", leave);
+    return () => { cancelAnimationFrame(raf); el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); };
+  }, [max]);
+  return ref;
+};
+const Tilt = ({ max, className = "", children }) => { const ref = useTilt(max); return <div ref={ref} className={"tilt " + className}>{children}</div>; };
+const HeroBg = () => {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!motionOK() || window.innerWidth < 900) return;
+    let fx = null, dead = false, timer = 0;
+    const start = () => {
+      if (dead || fx || document.hidden || !ref.current) return;
+      Promise.all([import("three"), import("vanta/dist/vanta.net.min")]).then(([THREE, NET]) => {
+        if (dead || fx || !ref.current) return;
+        const make = NET.default || NET;
+        fx = make({ el: ref.current, THREE, mouseControls: true, touchControls: false, gyroControls: false, minHeight: 200, minWidth: 200, scale: 1, scaleMobile: 1,
+          color: 0xB0627A, backgroundColor: 0xFAEDEB, backgroundAlpha: 0, points: 9, maxDistance: 19, spacing: 17, showDots: true });
+        if (fx && fx.renderer && fx.renderer.setPixelRatio) fx.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        requestAnimationFrame(() => ref.current && ref.current.classList.add("on"));
+      }).catch(() => {});
+    };
+    const stop = () => { if (fx) { fx.destroy(); fx = null; } if (ref.current) ref.current.classList.remove("on"); };
+    const vis = () => (document.hidden ? stop() : start());
+    timer = setTimeout(() => ("requestIdleCallback" in window ? window.requestIdleCallback(start, { timeout: 2500 }) : start()), 900);
+    document.addEventListener("visibilitychange", vis);
+    return () => { dead = true; clearTimeout(timer); stop(); document.removeEventListener("visibilitychange", vis); };
+  }, []);
+  return <div ref={ref} className="hero-bg" aria-hidden="true" />;
+};
+
 /* ─── PRODUCT CARD ───────────────────────────────────────── */
 
 /* ─── PRODUCT PHOTOS (fichiers dans public/products/) ─── */
@@ -2937,7 +2986,7 @@ const ProductCard = ({ p, cur, onClick, lang }) => {
         <span className="tag">{tp(lang, p.category)}</span>
         {coa ? <span className="chip-coa">COA {coa.size}{coa.purity ? ` · ${pct(coa.purity, lang)}` : ""}</span> : !inStock(p, main.size) && <span className="chip-soon">{canBuy(p) ? (FR ? "Précommande" : "Pre-order") : (FR ? "À venir" : "Coming soon")}</span>}
       </div>
-      <div className="pcard-vial"><ProductPhoto p={p} size={main.size} h={190} /></div>
+      <div className="pcard-vial"><Tilt max={6}><ProductPhoto p={p} size={main.size} h={190} /></Tilt></div>
       <div className="pcard-name">{pn(p)}</div>
       <div className="pcard-sizes">{WS ? <>{FR ? "Kit de 10 flacons" : "Kit of 10 vials"} · {visVariants(p).map(v => v.size).join(" · ")}</> : isKit(p.id) ? (FR ? "GLP-3RT 5 mg + eau bactériostatique · 2 formats" : "GLP-3RT 5 mg + bacteriostatic water · 2 formats") : <>{visVariants(p).map(v => v.size).join(" · ")} · {FR ? "lyophilisé" : "lyophilised"}</>}</div>
       {coa && coa.batch && <div className="pcard-lot">{FR ? "Lot" : "Batch"} {coa.batch} · {FR ? "analysé par Janoshik" : "analysed by Janoshik"}</div>}
@@ -3545,6 +3594,7 @@ const Home = ({ go, cur, openProduct, lang }) => {
     <div>
       {/* HERO */}
       <section className="hero">
+        <HeroBg />
         <div className="wrap hero-grid">
           <div className="hero-text">
             <div className="eyebrow" style={{ marginBottom: 22 }}>Novalyx Research — Paris</div>

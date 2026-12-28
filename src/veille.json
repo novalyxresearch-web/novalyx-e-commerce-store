@@ -1,6 +1,382 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "entries": [
+    {
+      "id": "2026-12-24-semaglutide-csf-alzheimer-phase3b",
+      "date": "2026-12-24",
+      "products": [
+        "semaglutide"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43240165/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.ebiom.2026.106621"
+        },
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT05891496"
+        }
+      ],
+      "title": {
+        "fr": "Sémaglutide : étude exploratoire de phase 3b sur le liquide cérébrospinal dans la maladie d'Alzheimer débutante",
+        "en": "Semaglutide: exploratory phase 3b study of cerebrospinal fluid in early Alzheimer's disease",
+        "de": "Semaglutid: explorative Phase-3b-Studie zum Liquor bei beginnender Alzheimer-Krankheit",
+        "nl": "Semaglutide: verkennende fase 3b-studie naar hersenvocht bij beginnende ziekte van Alzheimer"
+      },
+      "summary": {
+        "fr": "Essai exploratoire randomisé, en double aveugle et contrôlé par placebo, mené sur 12 semaines chez 23 adultes de 55 à 75 ans atteints de maladie d'Alzheimer débutante (11 sous sémaglutide, 12 sous placebo). Les deux critères principaux, portant sur l'expression génique dans les cellules du liquide cérébrospinal et dans les cellules sanguines, ne différaient pas de façon statistiquement significative entre les groupes. Les analyses secondaires, exploratoires et post hoc (biomarqueurs, populations immunitaires) sont présentées par les auteurs comme génératrices d'hypothèses. Le financement n'est pas précisé dans le résumé PubMed.",
+        "en": "Randomised, double-blind, placebo-controlled exploratory trial over 12 weeks in 23 adults aged 55 to 75 with early Alzheimer's disease (11 on semaglutide, 12 on placebo). The two co-primary endpoints, gene expression in cerebrospinal fluid cells and in blood cells, did not differ statistically significantly between groups. Secondary, exploratory and post hoc analyses (biomarkers, immune-cell populations) are presented by the authors as hypothesis-generating. Funding is not stated in the PubMed abstract.",
+        "de": "Randomisierte, doppelblinde, placebokontrollierte explorative Studie über 12 Wochen mit 23 Erwachsenen im Alter von 55 bis 75 Jahren mit beginnender Alzheimer-Krankheit (11 unter Semaglutid, 12 unter Placebo). Die beiden primären Endpunkte, die Genexpression in Liquorzellen und in Blutzellen, unterschieden sich zwischen den Gruppen nicht statistisch signifikant. Sekundäre, explorative und Post-hoc-Analysen (Biomarker, Immunzellpopulationen) werden von den Autoren als hypothesengenerierend dargestellt. Die Finanzierung geht aus der PubMed-Zusammenfassung nicht hervor.",
+        "nl": "Gerandomiseerde, dubbelblinde, placebogecontroleerde verkennende studie van 12 weken bij 23 volwassenen van 55 tot 75 jaar met beginnende ziekte van Alzheimer (11 met semaglutide, 12 met placebo). De twee primaire eindpunten, genexpressie in cellen van het hersenvocht en in bloedcellen, verschilden niet statistisch significant tussen de groepen. Secundaire, verkennende en post-hocanalyses (biomarkers, immuuncelpopulaties) worden door de auteurs als hypothesevormend gepresenteerd. De financiering staat niet in de PubMed-samenvatting."
+      }
+    },
+    {
+      "id": "2026-12-22-tirzepatide-synergy-nash-genetics",
+      "date": "2026-12-22",
+      "products": [
+        "slupp322"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43228328/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.jhep.2026.12.014"
+        },
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT04166773"
+        }
+      ],
+      "title": {
+        "fr": "Tirzépatide : variants génétiques PNPLA3, HSD17B13 et TM6SF2 dans une analyse post hoc de SYNERGY-NASH",
+        "en": "Tirzepatide: PNPLA3, HSD17B13 and TM6SF2 variants in a post hoc analysis of SYNERGY-NASH",
+        "de": "Tirzepatid: PNPLA3-, HSD17B13- und TM6SF2-Varianten in einer Post-hoc-Analyse von SYNERGY-NASH",
+        "nl": "Tirzepatide: PNPLA3-, HSD17B13- en TM6SF2-varianten in een post-hocanalyse van SYNERGY-NASH"
+      },
+      "summary": {
+        "fr": "Analyse post hoc de l'essai de phase 2 SYNERGY-NASH (patients atteints de MASH avec fibrose significative, 52 semaines, tirzépatide ou placebo) : le génotype était disponible pour 131 des 190 participants randomisés. Les auteurs ont comparé, selon trois variants génétiques, les évolutions des critères histologiques, de la graisse hépatique et du poids. Une interaction significative n'est rapportée que pour PNPLA3 et la résolution de la MASH ; les autres interactions ne sont pas significatives. Analyse exploratoire sur sous-groupes ; financement non précisé dans le résumé PubMed.",
+        "en": "Post hoc analysis of the phase 2 SYNERGY-NASH trial (patients with MASH and significant fibrosis, 52 weeks, tirzepatide or placebo): genotype data were available for 131 of 190 randomised participants. The authors compared changes in histological endpoints, liver fat and body weight across three genetic variants. A significant interaction is reported only for PNPLA3 and MASH resolution; the other interactions were not significant. Exploratory subgroup analysis; funding is not stated in the PubMed abstract.",
+        "de": "Post-hoc-Analyse der Phase-2-Studie SYNERGY-NASH (Patientinnen und Patienten mit MASH und signifikanter Fibrose, 52 Wochen, Tirzepatid oder Placebo): Genotypdaten lagen für 131 von 190 randomisierten Teilnehmenden vor. Die Autoren verglichen Veränderungen histologischer Endpunkte, des Leberfetts und des Körpergewichts nach drei genetischen Varianten. Eine signifikante Interaktion wird nur für PNPLA3 und die MASH-Auflösung berichtet; die übrigen Interaktionen waren nicht signifikant. Explorative Subgruppenanalyse; die Finanzierung geht aus der PubMed-Zusammenfassung nicht hervor.",
+        "nl": "Post-hocanalyse van de fase 2-studie SYNERGY-NASH (patiënten met MASH en significante fibrose, 52 weken, tirzepatide of placebo): van 131 van de 190 gerandomiseerde deelnemers waren genotypegegevens beschikbaar. De auteurs vergeleken veranderingen in histologische eindpunten, leververvetting en lichaamsgewicht per genetische variant. Alleen voor PNPLA3 en MASH-resolutie wordt een significante interactie gemeld; de overige interacties waren niet significant. Verkennende subgroepanalyse; de financiering staat niet in de PubMed-samenvatting."
+      }
+    },
+    {
+      "id": "2026-12-08-survodutide-jacc-synchronize-series",
+      "date": "2026-12-08",
+      "products": [
+        "survodutide"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43219002/"
+        },
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43219003/"
+        },
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43219001/"
+        },
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43219004/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.jacc.2026.11.050"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.jacc.2026.11.051"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.jacc.2026.11.049"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.jacc.2026.11.052"
+        }
+      ],
+      "title": {
+        "fr": "Survodutide : quatre publications du programme SYNCHRONIZE dans le Journal of the American College of Cardiology",
+        "en": "Survodutide: four SYNCHRONIZE programme papers in the Journal of the American College of Cardiology",
+        "de": "Survodutid: vier Veröffentlichungen des SYNCHRONIZE-Programms im Journal of the American College of Cardiology",
+        "nl": "Survodutide: vier publicaties uit het SYNCHRONIZE-programma in het Journal of the American College of Cardiology"
+      },
+      "summary": {
+        "fr": "Le JACC a publié en ligne le 8 décembre quatre articles issus du programme de phase 3 : SYNCHRONIZE-1 (adultes obèses sans diabète), SYNCHRONIZE-2 (obésité et diabète de type 2), SYNCHRONIZE-MASLD (obésité et stéatose hépatique) et SYNCHRONIZE-CVOT (critères cardiovasculaires). Les résumés ne sont pas disponibles sur PubMed ; seules les références sont donc indexées ici. Les adresses des auteurs correspondants renvoient à Boehringer Ingelheim, fabricant du survodutide et promoteur du programme. Une publication des résultats principaux de SYNCHRONIZE-CVOT dans The Lancet est déjà référencée dans cette rubrique.",
+        "en": "On 8 December the JACC published online four papers from the phase 3 programme: SYNCHRONIZE-1 (adults with obesity without diabetes), SYNCHRONIZE-2 (obesity and type 2 diabetes), SYNCHRONIZE-MASLD (obesity and fatty liver disease) and SYNCHRONIZE-CVOT (cardiovascular endpoints). Abstracts are not available on PubMed, so only the references are indexed here. The corresponding authors are affiliated with Boehringer Ingelheim, the manufacturer of survodutide and sponsor of the programme. The main SYNCHRONIZE-CVOT report in The Lancet is already listed in this section.",
+        "de": "Das JACC hat am 8. Dezember online vier Artikel aus dem Phase-3-Programm veröffentlicht: SYNCHRONIZE-1 (Erwachsene mit Adipositas ohne Diabetes), SYNCHRONIZE-2 (Adipositas und Typ-2-Diabetes), SYNCHRONIZE-MASLD (Adipositas und Fettlebererkrankung) und SYNCHRONIZE-CVOT (kardiovaskuläre Endpunkte). Zusammenfassungen sind in PubMed nicht verfügbar, daher werden hier nur die Referenzen aufgeführt. Die korrespondierenden Autoren sind bei Boehringer Ingelheim tätig, dem Hersteller von Survodutid und Sponsor des Programms. Der Hauptbericht zu SYNCHRONIZE-CVOT in The Lancet ist in dieser Rubrik bereits aufgeführt.",
+        "nl": "Het JACC publiceerde op 8 december online vier artikelen uit het fase 3-programma: SYNCHRONIZE-1 (volwassenen met obesitas zonder diabetes), SYNCHRONIZE-2 (obesitas en type 2-diabetes), SYNCHRONIZE-MASLD (obesitas en leververvetting) en SYNCHRONIZE-CVOT (cardiovasculaire eindpunten). Samenvattingen zijn niet beschikbaar op PubMed, daarom worden hier alleen de referenties opgenomen. De corresponderende auteurs zijn verbonden aan Boehringer Ingelheim, fabrikant van survodutide en sponsor van het programma. Het hoofdverslag van SYNCHRONIZE-CVOT in The Lancet staat al in deze rubriek."
+      }
+    },
+    {
+      "id": "2026-12-08-tirzepatide-cv-outcomes-meta-jacc",
+      "date": "2026-12-08",
+      "products": [
+        "slupp322"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43218982/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.jacc.2026.11.028"
+        }
+      ],
+      "title": {
+        "fr": "Tirzépatide : revue systématique et méta-analyse des essais sur les événements cardiovasculaires dans le diabète de type 2",
+        "en": "Tirzepatide: systematic review and meta-analysis of trials on cardiovascular outcomes in type 2 diabetes",
+        "de": "Tirzepatid: systematische Übersicht und Metaanalyse von Studien zu kardiovaskulären Ereignissen bei Typ-2-Diabetes",
+        "nl": "Tirzepatide: systematische review en meta-analyse van studies naar cardiovasculaire uitkomsten bij type 2-diabetes"
+      },
+      "summary": {
+        "fr": "Revue systématique et méta-analyse d'essais contrôlés randomisés consacrée aux critères cardiovasculaires du tirzépatide chez des personnes atteintes de diabète de type 2, publiée en ligne dans le JACC le 8 décembre. Le résumé n'est pas disponible sur PubMed ; les résultats chiffrés ne sont donc pas repris ici. Se reporter à l'article pour la méthodologie et les conclusions des auteurs.",
+        "en": "Systematic review and meta-analysis of randomised controlled trials on cardiovascular outcomes with tirzepatide in people with type 2 diabetes, published online in the JACC on 8 December. The abstract is not available on PubMed, so numerical results are not reproduced here. Readers should consult the article for the methods and the authors' conclusions.",
+        "de": "Systematische Übersicht und Metaanalyse randomisierter kontrollierter Studien zu kardiovaskulären Ereignissen unter Tirzepatid bei Menschen mit Typ-2-Diabetes, am 8. Dezember online im JACC erschienen. Die Zusammenfassung ist in PubMed nicht verfügbar, daher werden Zahlenergebnisse hier nicht wiedergegeben. Methodik und Schlussfolgerungen der Autoren sind dem Artikel zu entnehmen.",
+        "nl": "Systematische review en meta-analyse van gerandomiseerde gecontroleerde studies naar cardiovasculaire uitkomsten met tirzepatide bij mensen met type 2-diabetes, op 8 december online gepubliceerd in het JACC. De samenvatting is niet beschikbaar op PubMed, daarom worden cijfermatige resultaten hier niet weergegeven. Raadpleeg het artikel voor de methode en de conclusies van de auteurs."
+      }
+    },
+    {
+      "id": "2026-12-23-cagrisema-fda-approval-jama",
+      "date": "2026-12-23",
+      "products": [
+        "cagrilintide",
+        "semaglutide",
+        "novalyxformula07cagrisema"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43231561/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1001/jama.2026.29270"
+        }
+      ],
+      "title": {
+        "fr": "Sémaglutide + cagrilintide : la FDA approuve l'association, selon un article d'actualité du JAMA",
+        "en": "Semaglutide + cagrilintide: FDA approves the combination, according to a JAMA news article",
+        "de": "Semaglutid + Cagrilintid: FDA genehmigt die Kombination, laut einem Nachrichtenartikel im JAMA",
+        "nl": "Semaglutide + cagrilintide: FDA keurt de combinatie goed, volgens een nieuwsartikel in JAMA"
+      },
+      "summary": {
+        "fr": "Un article d'actualité du JAMA (23 décembre) relaie l'autorisation par la FDA d'une association de sémaglutide et de cagrilintide pour la prise en charge du poids, annoncée vers le 17 décembre selon la presse spécialisée. Il s'agit d'un article journalistique, sans données d'étude ; l'autorisation concerne un médicament de laboratoire et ne s'applique pas aux produits vendus par Novalyx, strictement destinés à la recherche in vitro.",
+        "en": "A JAMA news article (23 December) reports the FDA's authorisation of a semaglutide and cagrilintide combination for weight management, announced around 17 December according to trade press. It is a journalistic piece without study data; the authorisation concerns a pharmaceutical product and does not apply to the items sold by Novalyx, which are strictly for in vitro research use.",
+        "de": "Ein Nachrichtenartikel im JAMA (23. Dezember) berichtet über die Zulassung einer Kombination aus Semaglutid und Cagrilintid zur Gewichtsregulierung durch die FDA, die laut Fachpresse um den 17. Dezember bekannt gegeben wurde. Es handelt sich um einen journalistischen Beitrag ohne Studiendaten; die Zulassung betrifft ein Arzneimittel und gilt nicht für die von Novalyx verkauften Produkte, die ausschließlich für die In-vitro-Forschung bestimmt sind.",
+        "nl": "Een nieuwsartikel in JAMA (23 december) meldt dat de FDA een combinatie van semaglutide en cagrilintide voor gewichtsbeheersing heeft goedgekeurd, volgens de vakpers rond 17 december aangekondigd. Het is een journalistiek stuk zonder studiegegevens; de goedkeuring betreft een geneesmiddel en geldt niet voor de producten van Novalyx, die uitsluitend bestemd zijn voor in-vitro-onderzoek."
+      }
+    },
+    {
+      "id": "2026-12-26-semaglutide-preservative-biophysics",
+      "date": "2026-12-26",
+      "products": [
+        "semaglutide"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43242585/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1021/acs.molpharmaceut.6c01068"
+        }
+      ],
+      "title": {
+        "fr": "Sémaglutide : interactions avec les conservateurs phénol et alcool benzylique (diffusion des rayons X, RMN, simulation)",
+        "en": "Semaglutide: interactions with the preservatives phenol and benzyl alcohol (X-ray scattering, NMR, simulation)",
+        "de": "Semaglutid: Wechselwirkungen mit den Konservierungsmitteln Phenol und Benzylalkohol (Röntgenstreuung, NMR, Simulation)",
+        "nl": "Semaglutide: interacties met de conserveermiddelen fenol en benzylalcohol (röntgenverstrooiing, NMR, simulatie)"
+      },
+      "summary": {
+        "fr": "Étude physico-chimique en laboratoire combinant diffusion des rayons X aux petits angles, RMN et dynamique moléculaire. Les auteurs comparent la manière dont le phénol et l'alcool benzylique s'associent aux oligomères de sémaglutide : le phénol s'agrège davantage autour du peptide, avec davantage de liaisons hydrogène et d'interactions π, notamment avec le résidu Trp25. Travail de formulation, sans volet clinique ni animal.",
+        "en": "Laboratory physicochemical study combining small-angle X-ray scattering, NMR and molecular dynamics. The authors compare how phenol and benzyl alcohol associate with semaglutide oligomers: more phenol aggregates around the peptide, with more hydrogen bonding and pi-stacking, notably involving residue Trp25. Formulation science, with no clinical or animal component.",
+        "de": "Physikochemische Laborstudie mit Kleinwinkel-Röntgenstreuung, NMR und Molekulardynamik. Die Autoren vergleichen, wie sich Phenol und Benzylalkohol an Semaglutid-Oligomere anlagern: Phenol aggregiert stärker um das Peptid, mit mehr Wasserstoffbrücken und π-Wechselwirkungen, insbesondere am Rest Trp25. Formulierungswissenschaft ohne klinischen oder tierexperimentellen Teil.",
+        "nl": "Fysisch-chemische laboratoriumstudie met röntgenverstrooiing onder kleine hoek, NMR en moleculaire dynamica. De auteurs vergelijken hoe fenol en benzylalcohol zich aan semaglutide-oligomeren binden: fenol aggregeert sterker rond het peptide, met meer waterstofbruggen en pi-interacties, met name bij residu Trp25. Formuleringsonderzoek zonder klinische of dierlijke component."
+      }
+    },
+    {
+      "id": "2026-12-19-semaglutide-toxicity-systematic-review",
+      "date": "2026-12-19",
+      "products": [
+        "semaglutide"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43216644/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.taap.2026.118149"
+        }
+      ],
+      "title": {
+        "fr": "Sémaglutide : revue systématique de la toxicité en usage thérapeutique et non thérapeutique",
+        "en": "Semaglutide: systematic review of toxicity in therapeutic and non-therapeutic use",
+        "de": "Semaglutid: systematische Übersicht zur Toxizität bei therapeutischer und nicht-therapeutischer Anwendung",
+        "nl": "Semaglutide: systematische review van toxiciteit bij therapeutisch en niet-therapeutisch gebruik"
+      },
+      "summary": {
+        "fr": "Revue systématique (PRISMA, 68 articles) comparant le profil de toxicité du sémaglutide selon l'usage, thérapeutique ou non. Les auteurs rapportent surtout des effets indésirables digestifs, d'intensité le plus souvent légère, dépendants de la dose ; ils soulignent que le faible nombre d'études sur l'usage non thérapeutique, surtout des cas cliniques, empêche toute comparaison solide et appelle à la prudence.",
+        "en": "Systematic review (PRISMA, 68 articles) comparing the toxicity profile of semaglutide in therapeutic versus non-therapeutic use. The authors report mainly gastrointestinal adverse reactions, mostly mild and dose-dependent; they stress that the small number of studies on non-therapeutic use, largely case reports, prevents a robust comparison and calls for cautious interpretation.",
+        "de": "Systematische Übersicht (PRISMA, 68 Artikel), die das Toxizitätsprofil von Semaglutid bei therapeutischer und nicht-therapeutischer Anwendung vergleicht. Die Autoren berichten überwiegend über meist leichte, dosisabhängige gastrointestinale Nebenwirkungen; sie betonen, dass die geringe Zahl von Studien zur nicht-therapeutischen Anwendung, überwiegend Fallberichte, einen belastbaren Vergleich verhindert und zur Vorsicht bei der Interpretation mahnt.",
+        "nl": "Systematische review (PRISMA, 68 artikelen) die het toxiciteitsprofiel van semaglutide bij therapeutisch en niet-therapeutisch gebruik vergelijkt. De auteurs melden vooral maag-darmbijwerkingen, meestal licht en dosisafhankelijk; zij benadrukken dat het kleine aantal studies over niet-therapeutisch gebruik, grotendeels casuïstiek, een robuuste vergelijking verhindert en voorzichtige interpretatie vereist."
+      }
+    },
+    {
+      "id": "2026-12-25-semaglutide-step-gallbladder-pooled",
+      "date": "2026-12-25",
+      "products": [
+        "semaglutide"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43241917/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.diabet.2026.101818"
+        }
+      ],
+      "title": {
+        "fr": "Sémaglutide : événements biliaires et pancréatite aiguë dans une analyse groupée du programme STEP",
+        "en": "Semaglutide: gallbladder events and acute pancreatitis in a pooled analysis of the STEP programme",
+        "de": "Semaglutid: Gallenblasenereignisse und akute Pankreatitis in einer gepoolten Analyse des STEP-Programms",
+        "nl": "Semaglutide: galblaasgebeurtenissen en acute pancreatitis in een gepoolde analyse van het STEP-programma"
+      },
+      "summary": {
+        "fr": "Analyse groupée de 16 jeux de données placebo-contrôlés du programme STEP (12 essais pour les événements biliaires, 6 pour les pancréatites adjudiquées). Les événements biliaires rapportés étaient survenus chez 82/3 541 participants sous sémaglutide contre 23/2 225 sous placebo (rapport de risque 2,09 ; IC à 95 % : 1,31 à 3,34). Les pancréatites aiguës étaient trop rares (4 contre 1 cas) pour une estimation fiable du risque relatif. Travail d'auteurs académiques ; financement non précisé dans le résumé.",
+        "en": "Pooled analysis of 16 placebo-controlled datasets from the STEP programme (12 trials for gallbladder events, 6 for adjudicated pancreatitis). Reported gallbladder events occurred in 82/3,541 participants on semaglutide versus 23/2,225 on placebo (risk ratio 2.09; 95% CI 1.31 to 3.34). Acute pancreatitis was too rare (4 versus 1 cases) for a reliable relative-risk estimate. Work by academic authors; funding is not stated in the abstract.",
+        "de": "Gepoolte Analyse von 16 placebokontrollierten Datensätzen des STEP-Programms (12 Studien für Gallenblasenereignisse, 6 für adjudizierte Pankreatitis). Gemeldete Gallenblasenereignisse traten bei 82/3.541 Teilnehmenden unter Semaglutid auf, gegenüber 23/2.225 unter Placebo (Risikoverhältnis 2,09; 95%-KI 1,31 bis 3,34). Akute Pankreatitis war zu selten (4 gegenüber 1 Fall) für eine verlässliche Schätzung des relativen Risikos. Arbeit akademischer Autoren; die Finanzierung geht aus der Zusammenfassung nicht hervor.",
+        "nl": "Gepoolde analyse van 16 placebogecontroleerde datasets uit het STEP-programma (12 studies voor galblaasgebeurtenissen, 6 voor geadjudiceerde pancreatitis). Gemelde galblaasgebeurtenissen kwamen voor bij 82/3.541 deelnemers met semaglutide tegenover 23/2.225 met placebo (risicoratio 2,09; 95%-BI 1,31 tot 3,34). Acute pancreatitis was te zeldzaam (4 tegenover 1 geval) voor een betrouwbare schatting van het relatieve risico. Werk van academische auteurs; de financiering staat niet in de samenvatting."
+      }
+    },
+    {
+      "id": "2026-12-27-tirzepatide-neuroinflammation-mice-preclinical",
+      "date": "2026-12-27",
+      "products": [
+        "slupp322"
+      ],
+      "sources": [
+        {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43243845/"
+        },
+        {
+          "name": "DOI",
+          "url": "https://doi.org/10.1016/j.pbb.2026.174319"
+        }
+      ],
+      "title": {
+        "fr": "Tirzépatide : étude préclinique chez la souris dans un modèle de neuro-inflammation",
+        "en": "Tirzepatide: preclinical mouse study in a neuroinflammation model",
+        "de": "Tirzepatid: präklinische Mausstudie in einem Neuroinflammationsmodell",
+        "nl": "Tirzepatide: preklinische muizenstudie in een model van neuro-inflammatie"
+      },
+      "summary": {
+        "fr": "Étude préclinique chez la souris mâle : après injection intracérébroventriculaire de lipopolysaccharide ou de sérum physiologique, les animaux ont reçu du tirzépatide ou un véhicule pendant sept jours, puis ont été évalués en champ ouvert et en labyrinthe en Y. Les auteurs décrivent une atténuation des modifications comportementales induites par l'inflammation chez les animaux traités et appellent à des travaux sur les mécanismes. Résultats chez l'animal uniquement, non transposables à l'humain.",
+        "en": "Preclinical study in male mice: after intracerebroventricular lipopolysaccharide or saline, animals received tirzepatide or vehicle for seven days and were assessed in the open field and Y-maze. The authors describe attenuation of inflammation-induced behavioural changes in treated animals and call for further work on mechanisms. Animal results only, not transferable to humans.",
+        "de": "Präklinische Studie an männlichen Mäusen: Nach intrazerebroventrikulärer Gabe von Lipopolysaccharid oder Kochsalzlösung erhielten die Tiere sieben Tage lang Tirzepatid oder Vehikel und wurden im Open-Field-Test und im Y-Labyrinth untersucht. Die Autoren beschreiben eine Abschwächung entzündungsbedingter Verhaltensänderungen bei behandelten Tieren und fordern weitere Arbeiten zu den Mechanismen. Ausschließlich Tierdaten, nicht auf den Menschen übertragbar.",
+        "nl": "Preklinische studie bij mannelijke muizen: na intracerebroventriculaire toediening van lipopolysaccharide of fysiologisch zout kregen de dieren zeven dagen tirzepatide of vehikel en werden zij getest in de open-veldtest en het Y-doolhof. De auteurs beschrijven een afzwakking van door ontsteking veroorzaakte gedragsveranderingen bij behandelde dieren en pleiten voor onderzoek naar de mechanismen. Uitsluitend dierlijke resultaten, niet overdraagbaar op mensen."
+      }
+    },
+    {
+      "id": "2026-12-28-tirzepatide-semaglutide-new-registry",
+      "date": "2026-12-28",
+      "products": [
+        "slupp322",
+        "semaglutide"
+      ],
+      "sources": [
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT08006466"
+        },
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT08004984"
+        }
+      ],
+      "title": {
+        "fr": "Tirzépatide et sémaglutide : deux nouveaux essais enregistrés",
+        "en": "Tirzepatide and semaglutide: two newly registered trials",
+        "de": "Tirzepatid und Semaglutid: zwei neu registrierte Studien",
+        "nl": "Tirzepatide en semaglutide: twee nieuw geregistreerde studies"
+      },
+      "summary": {
+        "fr": "Deux fiches récemment publiées : un essai de phase 1 à un seul bras de l'University of Texas Medical Branch sur le métabolisme glucidique de l'hippocampe par TEP chez 25 adultes cognitivement sains de 50 à 65 ans (tirzépatide ; pas encore en recrutement) ; et un essai pilote de phase 4 de l'Institut de recherche Vall d'Hebron (Barcelone) sur la résistance myocardique à l'insuline chez 60 adultes atteints de diabète de type 2, comparant sémaglutide et dapagliflozine (recrutement en cours). Promoteurs académiques ; fiches d'enregistrement, sans résultats.",
+        "en": "Two recently posted records: a single-arm phase 1 trial from the University of Texas Medical Branch on hippocampal glucose metabolism by PET in 25 cognitively healthy adults aged 50 to 65 (tirzepatide; not yet recruiting); and a phase 4 pilot trial from the Vall d'Hebron Research Institute (Barcelona) on myocardial insulin resistance in 60 adults with type 2 diabetes, comparing semaglutide and dapagliflozin (recruiting). Academic sponsors; registry records, no results.",
+        "de": "Zwei kürzlich veröffentlichte Registereinträge: eine einarmige Phase-1-Studie der University of Texas Medical Branch zum Glukosestoffwechsel des Hippocampus per PET bei 25 kognitiv gesunden Erwachsenen von 50 bis 65 Jahren (Tirzepatid; Rekrutierung noch nicht begonnen); und eine Phase-4-Pilotstudie des Vall d'Hebron Research Institute (Barcelona) zur myokardialen Insulinresistenz bei 60 Erwachsenen mit Typ-2-Diabetes, die Semaglutid und Dapagliflozin vergleicht (Rekrutierung läuft). Akademische Sponsoren; Registereinträge, keine Ergebnisse.",
+        "nl": "Twee onlangs gepubliceerde registratiefiches: een eenarmige fase 1-studie van de University of Texas Medical Branch naar de glucosestofwisseling van de hippocampus met PET bij 25 cognitief gezonde volwassenen van 50 tot 65 jaar (tirzepatide; werving nog niet gestart); en een fase 4-pilotstudie van het Vall d'Hebron Research Institute (Barcelona) naar myocardiale insulineresistentie bij 60 volwassenen met type 2-diabetes, waarin semaglutide en dapagliflozine worden vergeleken (werving loopt). Academische sponsors; registratiefiches, geen resultaten."
+      }
+    },
+    {
+      "id": "2026-12-16-survodutide-occupancy-phase1-status",
+      "date": "2026-12-16",
+      "products": [
+        "survodutide",
+        "semaglutide"
+      ],
+      "sources": [
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT05202353"
+        }
+      ],
+      "title": {
+        "fr": "Survodutide : essai de phase 1 d'imagerie (occupation des récepteurs) — fin de la période de collecte principale",
+        "en": "Survodutide: phase 1 imaging trial (receptor occupancy) — primary data collection period ends",
+        "de": "Survodutid: Phase-1-Bildgebungsstudie (Rezeptorbesetzung) — primäre Datenerhebung abgeschlossen",
+        "nl": "Survodutide: fase 1-beeldvormingsstudie (receptorbezetting) — primaire gegevensverzameling afgerond"
+      },
+      "summary": {
+        "fr": "Essai ouvert de phase 1 promu par Boehringer Ingelheim (30 adultes obèses, comparaison avec le sémaglutide) mesurant par TEP et IRM l'occupation des récepteurs du glucagon dans le foie et du GLP-1 dans le pancréas. Le registre indique désormais le statut « actif, ne recrute plus », avec une date d'achèvement du critère principal au 16 décembre 2026. Aucun résultat publié à ce jour.",
+        "en": "Open-label phase 1 trial sponsored by Boehringer Ingelheim (30 adults with obesity, compared with semaglutide) measuring, by PET and MRI, occupancy of glucagon receptors in the liver and GLP-1 receptors in the pancreas. The registry now lists the status as active, not recruiting, with primary completion dated 16 December 2026. No results published so far.",
+        "de": "Offene Phase-1-Studie, gesponsert von Boehringer Ingelheim (30 Erwachsene mit Adipositas, Vergleich mit Semaglutid), die mittels PET und MRT die Besetzung von Glukagonrezeptoren in der Leber und GLP-1-Rezeptoren in der Bauchspeicheldrüse misst. Das Register führt den Status nun als „aktiv, keine Rekrutierung“, mit Abschluss des primären Endpunkts am 16. Dezember 2026. Bislang keine veröffentlichten Ergebnisse.",
+        "nl": "Open-label fase 1-studie gesponsord door Boehringer Ingelheim (30 volwassenen met obesitas, vergeleken met semaglutide) waarin met PET en MRI de bezetting van glucagonreceptoren in de lever en GLP-1-receptoren in de alvleesklier wordt gemeten. Het register vermeldt nu de status 'actief, werft niet meer', met afronding van het primaire eindpunt op 16 december 2026. Tot nu toe geen gepubliceerde resultaten."
+      }
+    },
+    {
+      "id": "2026-12-20-mazdutide-adolescents-glory-young-status",
+      "date": "2026-12-20",
+      "products": [
+        "mazdutide"
+      ],
+      "sources": [
+        {
+          "name": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT07255209"
+        }
+      ],
+      "title": {
+        "fr": "Mazdutide : l'essai de phase 3 GLORY-YOUNG chez l'adolescent ne recrute plus",
+        "en": "Mazdutide: the phase 3 GLORY-YOUNG trial in adolescents is no longer recruiting",
+        "de": "Mazdutid: Die Phase-3-Studie GLORY-YOUNG bei Jugendlichen rekrutiert nicht mehr",
+        "nl": "Mazdutide: de fase 3-studie GLORY-YOUNG bij adolescenten werft niet meer"
+      },
+      "summary": {
+        "fr": "Essai de phase 3 randomisé, en double aveugle et contrôlé par placebo, promu par Innovent Biologics (Suzhou), chez 180 adolescents chinois de 12 à 17 ans présentant une obésité ou un surpoids ; critère principal : variation de l'IMC. Le registre indique désormais le statut « actif, ne recrute plus » (180 participants inclus) ; l'achèvement du critère principal est prévu en octobre 2027. Aucun résultat publié.",
+        "en": "Randomised, double-blind, placebo-controlled phase 3 trial sponsored by Innovent Biologics (Suzhou) in 180 Chinese adolescents aged 12 to 17 with obesity or overweight; primary endpoint: change in BMI. The registry now lists the status as active, not recruiting (180 participants enrolled); primary completion is expected in October 2027. No results published.",
+        "de": "Randomisierte, doppelblinde, placebokontrollierte Phase-3-Studie, gesponsert von Innovent Biologics (Suzhou), mit 180 chinesischen Jugendlichen von 12 bis 17 Jahren mit Adipositas oder Übergewicht; primärer Endpunkt: Veränderung des BMI. Das Register führt den Status nun als „aktiv, keine Rekrutierung“ (180 Teilnehmende eingeschlossen); der Abschluss des primären Endpunkts ist für Oktober 2027 geplant. Keine veröffentlichten Ergebnisse.",
+        "nl": "Gerandomiseerde, dubbelblinde, placebogecontroleerde fase 3-studie, gesponsord door Innovent Biologics (Suzhou), bij 180 Chinese adolescenten van 12 tot 17 jaar met obesitas of overgewicht; primair eindpunt: verandering van de BMI. Het register vermeldt nu de status 'actief, werft niet meer' (180 deelnemers ingesloten); afronding van het primaire eindpunt wordt verwacht in oktober 2027. Geen gepubliceerde resultaten."
+      }
+    },
     {
       "id": "2026-12-16-semaglutide-cv-meta",
       "date": "2026-12-16",

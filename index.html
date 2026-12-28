@@ -132,6 +132,14 @@ footer summary{font-size:.9375rem;min-height:48px;color:var(--ink)}footer detail
 .navr .lang{display:none}@media(min-width:820px){.navr .lang{display:flex}}
 .lang-m{display:flex;justify-content:flex-end;margin:-6px 0 6px}@media(min-width:820px){.lang-m{display:none}}
 </style>
+<style id="motion-css">
+/* Effets 3D doux (skill 3d-motion) : Glykéa reste calme et rassurant, pas de fond animé */
+.tilt3d{transition:transform .5s cubic-bezier(.2,.9,.25,1),box-shadow .5s ease;will-change:transform}
+.p.tilt3d:hover{box-shadow:0 18px 40px rgba(16,80,52,.10)}
+.p .img img{transition:transform .6s cubic-bezier(.2,.9,.25,1)}
+@media (hover:hover) and (pointer:fine){.p:hover .img img{transform:scale(1.04)}}
+@media (prefers-reduced-motion: reduce){.tilt3d,.p .img img{transition:none}.p:hover .img img{transform:none}}
+</style>
 </head>
 <body>
 <div class="strip" data-i="strip">Boutique en préparation · Produits marqués CE · Basée à Paris</div>
@@ -413,6 +421,18 @@ NL:{
       .then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){if(!d||!d.ok)throw 0;done();})
       .catch(function(){se.hidden=false;}).then(function(){busy=false;btn.disabled=false;btn.textContent=GLK_LANG.t("fm.b");});});
   em.addEventListener("input",function(){if(!err.hidden&&re.test(em.value.trim())){err.hidden=true;em.removeAttribute("aria-invalid");}});
+})();
+</script>
+<script id="motion-js">
+/* Inclinaison 3D légère au survol (souris uniquement, désactivée si le visiteur demande moins d'animations). */
+(function(){
+  if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  function tilt(el, max){ var raf = 0; el.classList.add("tilt3d");
+    el.addEventListener("pointermove", function(e){ var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(function(){ el.style.transform = "perspective(1000px) rotateX(" + (-y * max).toFixed(2) + "deg) rotateY(" + (x * max).toFixed(2) + "deg)"; }); });
+    el.addEventListener("pointerleave", function(){ cancelAnimationFrame(raf); el.style.transform = ""; }); }
+  document.querySelectorAll(".p").forEach(function(el){ tilt(el, 3); });
+  var h = document.querySelector(".heroart"); if (h) tilt(h, 4);
 })();
 </script>
 </body>

@@ -7,9 +7,19 @@
 <meta name="description" id="meta-desc" content="Eau bactériostatique 0,9 % d'alcool benzylique en kit de 10 flacons de 3 ml, pour usage en laboratoire. Chaque lot analysé par un laboratoire indépendant avant la vente.">
 <meta name="theme-color" content="#040C1C">
 <link rel="canonical" href="https://aqualyxlab.com/">
-<meta property="og:type" content="website"><meta property="og:title" content="Aqualyx Lab Solutions"><meta property="og:description" content="L'eau de laboratoire, analysée avant d'être vendue."><meta property="og:url" content="https://aqualyxlab.com/"><meta property="og:image" content="https://aqualyxlab.com/img/kit-3ml-web.jpg">
+<meta property="og:type" content="website"><meta property="og:title" content="Aqualyx Lab Solutions"><meta property="og:description" content="L'eau de laboratoire, analysée avant d'être vendue."><meta property="og:url" content="https://aqualyxlab.com/"><meta property="og:image" content="https://aqualyxlab.com/img/kit-3ml-v2.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style id="motion-css">
+/* Effets 3D (skill 3d-motion) : réseau moléculaire animé dans le hero (ordi), inclinaison légère des cartes */
+.hero-net{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 38% 60% at 50% 55%,transparent 0%,transparent 55%,rgba(0,0,0,.6) 80%,#000 100%);mask-image:radial-gradient(ellipse 38% 60% at 50% 55%,transparent 0%,transparent 55%,rgba(0,0,0,.6) 80%,#000 100%)}
+.hero-net.on{opacity:.85}
+.hero > *:not(.hero-net):not(.hex){position:relative;z-index:1}
+.hex{transition:opacity 1.2s ease}
+.hero.net-on .hex{opacity:0}
+.tilt3d{transition:transform .45s cubic-bezier(.2,.9,.25,1);will-change:transform}
+@media (prefers-reduced-motion: reduce){.hero-net{display:none}.tilt3d{transition:none}}
+</style>
 </head>
 <body>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t" hidden>
@@ -241,7 +251,7 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
   <div class="sechead"><h2 data-i="p.t">Pour l'instant, un seul produit.</h2><p data-i="p.s">L'eau bactériostatique en 3 ml. Le 10 ml et l'eau à l'acide acétique viendront ensuite, chacun avec ses propres analyses.</p></div>
   <div class="products">
     <button class="prod main press" data-open="bac" data-ia="aria-label:p1.a" aria-label="Eau bactériostatique 3 ml, me prévenir">
-      <span class="art photo"><img src="img/kit-3ml-web.jpg" data-ia="alt:p1.alt" alt="Kit de 10 flacons d'eau bactériostatique Aqualyx 3 ml" width="1600" height="893" loading="eager"></span>
+      <span class="art photo"><img src="img/kit-3ml-v2.jpg" data-ia="alt:p1.alt" alt="Kit de 10 flacons d'eau bactériostatique Aqualyx 3 ml" width="1600" height="893" loading="eager"></span>
       <span class="body">
         <span class="status"><span class="dot"></span><span data-i="st.pend">Analyses à venir</span></span>
         <h3 data-i="p1.t">Eau bactériostatique</h3>
@@ -253,7 +263,7 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
     </button>
     <div style="display:grid;gap:16px">
     <button class="prod soon press" type="button" data-open="bac10" data-ia="aria-label:p2.a" aria-label="Eau bactériostatique 10 ml, bientôt, me prévenir">
-      <span class="art photo"><img src="img/kit-10ml-web.jpg" data-ia="alt:p2.alt" alt="Kit de 10 flacons d'eau bactériostatique Aqualyx 10 ml" width="1600" height="893" loading="lazy"></span>
+      <span class="art photo"><img src="img/kit-10ml-v2.jpg" data-ia="alt:p2.alt" alt="Kit de 10 flacons d'eau bactériostatique Aqualyx 10 ml" width="1600" height="893" loading="lazy"></span>
       <span class="body">
         <span class="status soon"><span class="dot"></span><span data-i="st.soon">Bientôt</span></span>
         <h3 data-i="p2.t">Eau bactériostatique 10 ml</h3>
@@ -264,7 +274,7 @@ footer .fl a{color:var(--ink2);display:inline-flex;align-items:center;min-height
       </span>
     </button>
     <button class="prod soon press" type="button" data-open="acetic" data-ia="aria-label:p3.a" aria-label="Eau à l'acide acétique, bientôt, me prévenir">
-      <span class="art photo"><img src="img/kit-acetic-web.jpg" data-ia="alt:p3.alt" alt="Kit de 10 flacons d'eau à l'acide acétique Aqualyx 3 ml" width="1600" height="893" loading="lazy"></span>
+      <span class="art photo"><img src="img/kit-acetic-v2.jpg" data-ia="alt:p3.alt" alt="Kit de 10 flacons d'eau à l'acide acétique Aqualyx 3 ml" width="1600" height="893" loading="lazy"></span>
       <span class="body">
         <span class="status soon"><span class="dot"></span><span data-i="st.soon">Bientôt</span></span>
         <h3 data-i="p3.t">Eau à l'acide acétique 0,6 %</h3>
@@ -663,8 +673,8 @@ NL:{
   /* one sheet, filled for the product that was tapped */
   var PR={
     bac:{code:"bac-3ml",img:"img/vial-3ml-web.jpg",alt:"sh.alt",st:"st.pend",soon:false,t:"p1.t",h:"sh.h",v1:"sp1v",v2:"sp2v",v3:"sp3v",cons:true,l:"fm.l"},
-    bac10:{code:"bac-10ml",img:"img/kit-10ml-web.jpg",alt:"sh2.alt",st:"st.soon",soon:true,t:"p2.t",h:"sh2.h",v1:"sp1v",v2:"sp2v2",v3:"sp3v",cons:true,l:"fm.l2"},
-    acetic:{code:"acetic-3ml",img:"img/kit-acetic-web.jpg",alt:"sh3.alt",st:"st.soon",soon:true,t:"p3.t",h:"sh3.h",v1:"sp1v3",v2:"sp2v",v3:"sp3v3",cons:false,l:"fm.l2"}
+    bac10:{code:"bac-10ml",img:"img/kit-10ml-v2.jpg",alt:"sh2.alt",st:"st.soon",soon:true,t:"p2.t",h:"sh2.h",v1:"sp1v",v2:"sp2v2",v3:"sp3v",cons:true,l:"fm.l2"},
+    acetic:{code:"acetic-3ml",img:"img/kit-acetic-v2.jpg",alt:"sh3.alt",st:"st.soon",soon:true,t:"p3.t",h:"sh3.h",v1:"sp1v3",v2:"sp2v",v3:"sp3v3",cons:false,l:"fm.l2"}
   },curP=PR.bac;
   function $(id){return document.getElementById(id);}
   function fill(key){var p=PR[key]||PR.bac;curP=p;
@@ -731,5 +741,37 @@ NL:{
     main.forEach(function(el){el.removeAttribute("inert");});document.documentElement.style.overflow="";
     g.classList.add("out");setTimeout(function(){g.hidden=true;},300);});
 })();</script>
+<script id="motion-js">
+/* Effets 3D : ordi uniquement, chargés après la page, coupés si l'onglet est caché ou si le visiteur demande moins d'animations. */
+(function(){
+  var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (rm) return;
+  var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (fine) document.querySelectorAll(".prod").forEach(function(el){
+    var raf = 0, max = 3.5; el.classList.add("tilt3d");
+    el.addEventListener("pointermove", function(e){ var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(function(){ el.style.transform = "perspective(1100px) rotateX(" + (-y * max).toFixed(2) + "deg) rotateY(" + (x * max).toFixed(2) + "deg)"; }); });
+    el.addEventListener("pointerleave", function(){ cancelAnimationFrame(raf); el.style.transform = ""; });
+  });
+  var hero = document.querySelector(".hero");
+  if (!hero || window.innerWidth < 900) return;
+  var box = document.createElement("div"); box.className = "hero-net"; box.setAttribute("aria-hidden", "true"); hero.insertBefore(box, hero.firstChild);
+  var fx = null, loading = false;
+  function load(src){ return new Promise(function(ok, ko){ var s = document.createElement("script"); s.src = src; s.async = true; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
+  function start(){
+    if (fx || loading || document.hidden) return; loading = true;
+    (window.THREE ? Promise.resolve() : load("js/three.r134.min.js")).then(function(){ return window.VANTA && window.VANTA.NET ? null : load("js/vanta.net.min.js"); }).then(function(){
+      loading = false; if (fx || document.hidden) return;
+      fx = window.VANTA.NET({ el: box, THREE: window.THREE, mouseControls: true, touchControls: false, gyroControls: false, minHeight: 200, minWidth: 200, scale: 1, scaleMobile: 1,
+        color: 0x2F8CFF, backgroundColor: 0x040C1C, backgroundAlpha: 0, points: 10, maxDistance: 20, spacing: 17, showDots: true });
+      if (fx && fx.renderer && fx.renderer.setPixelRatio) fx.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      requestAnimationFrame(function(){ box.classList.add("on"); hero.classList.add("net-on"); });
+    }).catch(function(){ loading = false; });
+  }
+  function stop(){ if (fx) { fx.destroy(); fx = null; } box.classList.remove("on"); hero.classList.remove("net-on"); }
+  document.addEventListener("visibilitychange", function(){ document.hidden ? stop() : start(); });
+  setTimeout(function(){ "requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 2500 }) : start(); }, 900);
+})();
+</script>
 </body>
 </html>

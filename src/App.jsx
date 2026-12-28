@@ -1998,6 +1998,8 @@ const price = (eur, cur, lang) => {
   if (cur === "EUR") return COMMA_LANGS.includes(lang) ? `${n.replace(".", ",")} €` : `€${n}`;
   return `${c.symbol}${n}`;
 };
+/* Prix d'affichage sur les cartes : « 100 € » au lieu de « 100,00 € » quand le montant tombe juste. */
+const priceShort = (eur, cur, lang) => { const t = price(eur, cur, lang); return t.replace(/[.,]00(?=\s?€|$)/, ""); };
 const fmtDate = (iso, lang) => {
   if (!iso) return "—";
   const d = new Date(iso + "T12:00:00");
@@ -2244,6 +2246,23 @@ const useReveal = (on) => {
   }, [on]);
 };
 
+/* Couche finale « finition » : cartes produits de même hauteur, prix lisible, photos intégrées au fond rose. */
+const POLISH_CSS = `
+.best-row{align-items:stretch}
+.pcard{height:100%}
+.pcard-foot{margin-top:auto;padding-top:16px}
+.pcard-name{margin-top:2px}
+@media(min-width:980px){.best-row .pcard-top,.grid .pcard-top{min-height:62px;align-content:flex-start}}
+.pcard-vial{margin:16px 0 14px}
+.pcard-vial img{box-shadow:inset 0 0 0 1px rgba(154,85,96,.06);transition:transform .5s var(--ease-spring,ease)}
+@media (hover:hover){.pcard:hover .pcard-vial img{transform:scale(1.035)}}
+.pcard-plabel{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rose-ink,#94505B);margin-bottom:4px}
+.pcard-price{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.pcard-btc{line-height:1.45}
+.qa{margin-top:16px}
+@media(min-width:760px){.modal-vial{justify-content:flex-start!important;align-items:center;padding-top:48px}.modal-vial > *{position:sticky;top:28px}}
+@media (prefers-reduced-motion: reduce){.pcard-vial img{transition:none}.pcard:hover .pcard-vial img{transform:none}}
+`;
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,500;1,600&display=swap');
 :root{
@@ -2840,7 +2859,7 @@ const CountUp = ({ value, lang }) => {
 
 /* Produits mis en avant sur l'accueil (vitrine de flacons + rangée « Les plus demandés »). */
 const HERO_STACK = ["bpc157", "ghk", "glp3rt", "tb500", "nad"];
-const BESTSELLERS = ["glp3rt", "bpc157", "tb500", "ghk", "slupp322", "semaglutide", "nad", "novalyxformula06"];
+const BESTSELLERS = ["glp3rt", "ghk", "glutathione", "bpc157", "tb500", "slupp322", "semaglutide", "nad"];
 
 /* Photos produits « à la façon d'Apple » : le navigateur choisit la bonne taille (WebP 480 px pour les cartes,
    1200 px pour la fiche et le zoom), et reprend automatiquement la photo JPG d'origine si un fichier WebP manque. */
@@ -2894,7 +2913,7 @@ const QuickAdd = ({ p, cur, lang }) => {
   if (!add) return null;
   if (opts.length === 0) {
     /* Format avec « Me prévenir » : le bouton ouvre la fiche (le clic remonte à la carte), où se trouve le formulaire. */
-    if (visVariants(p).some(v => NOTIFY_ON(p, v.size))) return <div className="qa"><button type="button" className="qa-btn">{FR ? "Me prévenir" : "Notify me"} · {soonLabel(p, FR)}</button></div>;
+    if (visVariants(p).some(v => NOTIFY_ON(p, v.size))) return <div className="qa"><button type="button" className="qa-btn">{FR ? "Me prévenir de l'arrivée" : "Notify me on arrival"}</button></div>;
     return <div className="qa" onClick={(e) => e.stopPropagation()}><button type="button" className="qa-btn" disabled style={{ opacity: .6, cursor: "default" }}>{soonLabel(p, FR)}</button></div>;
   }
   const v = opts.find(o => o.size === sz) || opts[0];
@@ -2902,7 +2921,7 @@ const QuickAdd = ({ p, cur, lang }) => {
   return (
     <div className="qa" onClick={(e) => e.stopPropagation()}>
       {opts.length > 1 && <select className="qa-sel" value={v.size} onChange={(e) => setSz(e.target.value)} aria-label={FR ? "Choisir le format" : "Choose the size"}>{opts.map(o => <option key={o.size} value={o.size}>{o.size.replace("mg", " mg")} · {price(o.price, cur, lang)}{WS && !inStock(p, o.size) ? (FR ? " · précommande" : " · pre-order") : ""}</option>)}</select>}
-      <button type="button" className={"qa-btn" + (done ? " ok" : "")} onClick={go}>{done ? (FR ? "✓ Ajouté" : "✓ Added") : (WS && !inStock(p, v.size) ? (FR ? "Précommander" : "Pre-order") : (FR ? "Ajouter au panier" : "Add to cart"))}{!done && opts.length === 1 ? ` · ${price(v.price, cur, lang)}` : ""}</button>
+      <button type="button" className={"qa-btn" + (done ? " ok" : "")} onClick={go}>{done ? (FR ? "✓ Ajouté" : "✓ Added") : (WS && !inStock(p, v.size) ? (FR ? "Précommander" : "Pre-order") : (FR ? "Ajouter au panier" : "Add to cart"))}{!done && opts.length === 1 ? ` · ${priceShort(v.price, cur, lang)}` : ""}</button>
     </div>
   );
 };
@@ -2924,9 +2943,9 @@ const ProductCard = ({ p, cur, onClick, lang }) => {
       {coa && coa.batch && <div className="pcard-lot">{FR ? "Lot" : "Batch"} {coa.batch} · {FR ? "analysé par Janoshik" : "analysed by Janoshik"}</div>}
       <div className="pcard-foot">
         <div>
-          <div className="tag" style={{ marginBottom: 2 }}>{canBuy(p) ? (WS ? (FR ? "Prix du kit (10 flacons)" : "Kit price (10 vials)") : (FR ? "À partir de" : "From")) : (FR ? "À venir" : "Coming soon")}</div>
-          <div className="pcard-price">{price(min, cur, lang)}{WS && visVariants(p).length > 1 ? "+" : ""}</div>
-          {WS && <div className="pcard-btc">{(() => { const v1 = visVariants(p).find(v => inStock(p, v.size)); if (!v1 && !canBuy(p)) return soonLabel(p, FR); return v1 ? (FR ? `${lowStock(p, v1.size, true) || "En stock"} : ${v1.size} · soit ${price(Math.round(v1.price / KIT_SIZE * 100) / 100, cur, lang)} par flacon · vendu par kit de 10` : `${lowStock(p, v1.size, false) || "In stock"}: ${v1.size} · i.e. ${price(Math.round(v1.price / KIT_SIZE * 100) / 100, cur, lang)} per vial · sold by kit of 10`) : (FR ? `Précommande · soit ${price(Math.round(min / KIT_SIZE * 100) / 100, cur, lang)} par flacon · vendu par kit de 10` : `Pre-order · i.e. ${price(Math.round(min / KIT_SIZE * 100) / 100, cur, lang)} per vial · sold by kit of 10`); })()}</div>}
+          <div className="pcard-plabel">{WS ? (FR ? "Prix du kit" : "Kit price") : (FR ? "À partir de" : "From")}</div>
+          <div className="pcard-price">{WS && visVariants(p).length > 1 ? (FR ? "dès " : "from ") : ""}{priceShort(min, cur, lang)}</div>
+          {WS && <div className="pcard-btc">{(() => { const v1 = visVariants(p).find(v => inStock(p, v.size)); if (!v1 && !canBuy(p)) return soonLabel(p, FR); return v1 ? (FR ? `${lowStock(p, v1.size, true) || "En stock"} · ${priceShort(Math.round(v1.price / KIT_SIZE * 100) / 100, cur, lang)} le flacon` : `${lowStock(p, v1.size, false) || "In stock"} · ${priceShort(Math.round(v1.price / KIT_SIZE * 100) / 100, cur, lang)} per vial`) : (FR ? `Précommande · soit ${price(Math.round(min / KIT_SIZE * 100) / 100, cur, lang)} par flacon · vendu par kit de 10` : `Pre-order · i.e. ${price(Math.round(min / KIT_SIZE * 100) / 100, cur, lang)} per vial · sold by kit of 10`); })()}</div>}
           {CONFIG.BTC_ON && canBuy(p) && <div className="pcard-btc">{FR ? "−5 % si vous payez en Bitcoin" : "−5% when you pay with Bitcoin"}</div>}
           {!WS && CONFIG.BTC_ON && canBuy(p) && <div className="pcard-deal">{isKit(p.id) ? (FR ? "Moins cher qu'en achetant séparément" : "Cheaper than buying separately") : (FR ? "Jusqu'à −20 % dès 2 flacons" : "Up to −20% from 2 vials")}</div>}
         </div>
@@ -3598,7 +3617,7 @@ const Home = ({ go, cur, openProduct, lang }) => {
             <button className="link" onClick={() => go("products", "All")}>{FR ? "Tout le catalogue" : "Full catalogue"} →</button>
           </div>
           <div className="best-row">
-            {BESTSELLERS.map(id => PRODUCTS.find(x => x.id === id)).filter(Boolean).map(bp => <ProductCard key={bp.id} p={bp} cur={cur} lang={lang} onClick={() => openProduct(bp)} />)}
+            {BESTSELLERS.map(id => PRODUCTS.find(x => x.id === id)).filter(Boolean).slice(0, 4).map(bp => <ProductCard key={bp.id} p={bp} cur={cur} lang={lang} onClick={() => openProduct(bp)} />)}
           </div>
         </div>
       </section>
@@ -5355,6 +5374,7 @@ export default function App({ initialPath } = {}) {
       {CONFIG.THEME === "modern" && CONFIG.ROSE && <style>{ROSE_CSS}</style>}
       {CONFIG.THEME === "modern" && CONFIG.APPLE && <style>{APPLE_CSS}</style>}
       {hwOn() && <style>{HW_CSS}</style>}
+      {CONFIG.THEME === "modern" && <style>{POLISH_CSS}</style>}
       {hwOn() && <HalloweenBar lang={lang} />}
       {paidRef && (
         <div className="paid-banner" role="status">
@@ -5639,6 +5659,10 @@ const XL_DE = {
 "French company · Paris": "Französisches Unternehmen · Paris",
 "French · SIRET {#} {#} {#}": "Französisch · SIRET {#} {#} {#}",
 "From": "Ab",
+"from": "ab",
+"Notify me on arrival": "Bei Eintreffen benachrichtigen",
+"In stock · {#}€ per vial": "Auf Lager · {#} € pro Fläschchen",
+"Kit price": "Kitpreis",
 "Full catalogue": "Gesamter Katalog",
 "GH Research": "GH-Forschung",
 "GH secretagogue receptor research.": "Forschung zum GH-Sekretagog-Rezeptor.",
@@ -6536,6 +6560,10 @@ const XL_NL = {
 "Frequently asked questions": "Veelgestelde vragen",
 "Frequently bought with": "Vaak samen gekocht",
 "From": "Vanaf",
+"from": "vanaf",
+"Notify me on arrival": "Laat me weten bij aankomst",
+"In stock · {#}€ per vial": "Op voorraad · {#} € per flacon",
+"Kit price": "Kitprijs",
 "Full catalogue": "Volledige catalogus",
 "GH RESEARCH": "GH-ONDERZOEK",
 "GH Research": "GH-onderzoek",

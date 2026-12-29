@@ -2187,10 +2187,16 @@ html,body{background:#FAEDEB}
 /* Révèle en douceur les blocs quand ils entrent à l'écran (thème moderne uniquement). */
 /* Mots entiers partout : si un mot d'un titre est plus large que sa colonne (mots longs en allemand ou en
    néerlandais, adresse email…), le titre réduit sa taille juste assez pour que le mot tienne, au lieu d'être coupé. */
+/* Garde les mots composés (vous-même, méta-analyse, Île-de-France…) entiers : le navigateur ne coupe plus au trait d'union. */
+const keepWords = (v) => typeof v !== "string" || !/\S-\S/.test(v) ? v : v.split(/(\S*\S-\S\S*)/).map((t, i) => i % 2 ? <span className="nw" key={i}>{t}</span> : t);
 const FIT_SEL = "h1, h2, h3, .display, .h2, .index-name, .pcard-name, .fact-v, .hero-prod-name";
 const fitWords = (root) => {
   (root || document).querySelectorAll(FIT_SEL).forEach((el) => {
     if (!el.offsetParent) return;
+    // Textes traduits (DE/NL) : un « word joiner » invisible après chaque trait d'union entre deux lettres
+    // empêche la coupure « E-Mail- / Übersicht » (la police n'a pas de trait d'union insécable).
+    const hw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let hn;
+    while ((hn = hw.nextNode())) { const fixed = hn.data.replace(/(\p{L})-(?!\u2060)(?=\p{L})/gu, "$1-\u2060"); if (fixed !== hn.data) hn.data = fixed; }
     el.style.fontSize = "";
     const cs = getComputedStyle(el);
     // Largeur disponible : celle du premier bloc parent (les <span> n'ont pas de largeur propre)
@@ -2291,6 +2297,14 @@ a{color:inherit}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .eyebrow b{color:var(--green);font-weight:500}
 .display{font-family:var(--serif);font-weight:300;font-size:clamp(40px,7.2vw,80px);line-height:1.02;letter-spacing:-.025em}
+.nw{white-space:nowrap}
+.lead,.hero-text p{text-wrap:pretty}
+.hero-ptag{white-space:nowrap}
+@media(max-width:560px){.hero-ptag .ptag-more{display:none}}
+.pcard-price,.brand-sub{white-space:nowrap}
+@media(max-width:370px){.sheet .hero-prod{grid-template-columns:1fr;justify-items:start}.sheet .big-num{font-size:52px}.sheet .sheet-row{font-size:12.5px;gap:10px}.brand-sub{letter-spacing:.16em}}
+.cookie-in p .link{display:inline;min-height:0;padding:0;font-size:inherit;line-height:inherit;vertical-align:baseline}
+.display,h1,h2{text-wrap:balance}
 .display em{font-style:italic;color:var(--green)}
 .h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,48px);line-height:1.08;letter-spacing:-.02em}
 .h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;letter-spacing:-.01em}
@@ -3599,7 +3613,7 @@ const Home = ({ go, cur, openProduct, lang }) => {
           <div className="hero-text">
             <div className="eyebrow" style={{ marginBottom: 22 }}>Novalyx Research — Paris</div>
             <h1 className="display">
-              {FR ? <>Des peptides de recherche dont vous pouvez <em>vérifier l'analyse</em> vous-même.</> : <>Research peptides whose <em>analysis</em> you can check yourself.</>}
+              {FR ? <>Des peptides de recherche dont vous pouvez <em>vérifier l'analyse</em> <span className="nw">vous-même.</span></> : <>Research peptides whose <em>analysis</em> you can check yourself.</>}
             </h1>
             <p className="lead" style={{ marginTop: 26 }}>
               {FR ? "Peptides lyophilisés destinés aux laboratoires et aux chercheurs. Les analyses sont réalisées par un laboratoire indépendant et chaque rapport se vérifie publiquement, avec sa clé." : "Lyophilised peptides for laboratories and researchers. Analyses are performed by an independent laboratory, and every report can be verified publicly with its key."}
@@ -3621,7 +3635,7 @@ const Home = ({ go, cur, openProduct, lang }) => {
                   <div className="hero-prod-name" style={{ fontFamily: "var(--serif)", fontSize: 30, lineHeight: 1.05, whiteSpace: "nowrap" }}>GLP-3RT 5 mg</div>
                   <div className="mono muted" style={{ fontSize: 11.5, marginTop: 5 }}>{FR ? "Peptide lyophilisé · usage recherche" : "Lyophilised peptide · research use"}</div>
                   <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
-                    <span className="tag">{WS ? (FR ? "Prix du kit de 10 flacons" : "Price per kit of 10 vials") : (FR ? "À partir de" : "From")}</span>
+                    <span className="tag hero-ptag">{WS ? (FR ? <>Prix du kit<span className="ptag-more"> de 10 flacons</span></> : <>Kit price<span className="ptag-more"> (10 vials)</span></>) : (FR ? "À partir de" : "From")}</span>
                     <span className="pcard-price">{price(heroMin, cur, lang)}</span>
                   </div>
                 </div>
@@ -3652,7 +3666,7 @@ const Home = ({ go, cur, openProduct, lang }) => {
             [FR ? "Analyses" : "Analyses", FR ? `GLP-3RT : ${pct(COAS.glp3rt.purity, lang)} · Janoshik, clé publique` : `GLP-3RT: ${pct(COAS.glp3rt.purity, lang)} · Janoshik`],
             [FR ? "Paiement" : "Payment", CONFIG.BTC_ON ? (CONFIG.CARD_ON ? (CONFIG.TRANSFER_ON ? (FR ? "Carte, Bitcoin ou virement" : "Card, Bitcoin or bank transfer") : (FR ? "Carte bancaire ou Bitcoin" : "Card or Bitcoin")) : (FR ? "Bitcoin, facturé en euros" : "Bitcoin, billed in euros")) : (FR ? "Stripe, carte bancaire" : "Stripe, card")],
             [FR ? "Expédition" : "Shipping", CONFIG.BTC_ON ? (FR ? "En stock : 24 h en Île-de-France, 3 à 4 jours en France" : "In stock: 24 h Île-de-France, 3–4 days France") : (FR ? "Sous 24 h, suivie, emballage neutre" : "Within 24 h, tracked, plain packaging")],
-          ].map(([k, v]) => <div className={"fact" + (String(v).includes("@") ? " fact-wide" : "")} key={k}><div className="fact-k">{k}</div><div className="fact-v">{v}</div></div>)}
+          ].map(([k, v]) => <div className={"fact" + (String(v).includes("@") ? " fact-wide" : "")} key={k}><div className="fact-k">{k}</div><div className="fact-v">{keepWords(v)}</div></div>)}
         </div>
       </div>
 
@@ -3946,7 +3960,7 @@ const VeillePage = ({ lang, openProduct }) => {
   const ids = [...new Set(entries.flatMap(e => e.products || []))];
   const chips = ids.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
   const list = filter === "all" ? entries : entries.filter(e => (e.products || []).includes(filter));
-  const wrapText = { overflowWrap: "anywhere", hyphens: "auto", WebkitHyphens: "auto" };
+  const wrapText = { overflowWrap: "break-word" };
   return (
     <section className="sec" style={{ paddingTop: 56 }} lang={key}>
       <div className="wrap">
@@ -3983,7 +3997,7 @@ const VeillePage = ({ lang, openProduct }) => {
                   <span className="mono muted" style={{ fontSize: 12 }}>{fmtDate(e.date, lang)}</span>
                   {prods.map(p => <span key={p.id} className="tag" style={{ ...wrapText }}>{pn(p)}</span>)}
                 </div>
-                <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(19px,4.6vw,24px)", lineHeight: 1.25, margin: "0 0 10px", fontWeight: 500, ...wrapText }}>{title}</h2>
+                <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(19px,4.6vw,24px)", lineHeight: 1.25, margin: "0 0 10px", fontWeight: 500, ...wrapText }}>{keepWords(title)}</h2>
                 <p style={{ fontSize: 14.5, lineHeight: 1.7, color: "var(--ink2)", margin: "0 0 14px", ...wrapText }}>{summary}</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", alignItems: "center" }}>
                   {(e.sources || []).map(sc => (
@@ -4064,7 +4078,7 @@ const AboutPage = ({ go, lang }) => {
             ["SIRET", CONFIG.SIRET],
             [FR ? "Laboratoire d'analyse" : "Testing lab", "Janoshik Analytical"],
             [FR ? "Contact" : "Contact", CONFIG.EMAIL],
-          ].map(([k, v]) => <div className={"fact" + (String(v).includes("@") ? " fact-wide" : "")} key={k}><div className="fact-k">{k}</div><div className="fact-v" style={{ wordBreak: "break-word" }}>{v}</div></div>)}
+          ].map(([k, v]) => <div className={"fact" + (String(v).includes("@") ? " fact-wide" : "")} key={k}><div className="fact-k">{k}</div><div className="fact-v" style={{ wordBreak: "break-word" }}>{keepWords(v)}</div></div>)}
         </div>
         <div style={{ marginTop: 40, display: "flex", gap: 12, flexWrap: "wrap" }}>
           <button className="btn btn-ink" onClick={() => go("coa")}>{FR ? "Voir les analyses" : "See the analyses"}</button>
@@ -4182,7 +4196,7 @@ const AmbassadorPage = ({ lang }) => {
             ["For your audience", "An instant discount at checkout."],
             ["For you", "A commission on every order placed with your code."],
             ["Tracking", "A monthly email recap of the sales your code generated."],
-          ]).map(([k, v]) => <div className={"fact" + (String(v).includes("@") ? " fact-wide" : "")} key={k}><div className="fact-k">{k}</div><div className="fact-v">{v}</div></div>)}
+          ]).map(([k, v]) => <div className={"fact" + (String(v).includes("@") ? " fact-wide" : "")} key={k}><div className="fact-k">{k}</div><div className="fact-v">{keepWords(v)}</div></div>)}
         </div>
 
         <div style={{ display: "grid", gap: 40 }} className="contact-grid">
@@ -4244,7 +4258,7 @@ const ContactPage = ({ lang }) => {
           )}
           <div className="facts" style={{ maxWidth: 640 }}>
             {[["Email", CONFIG.EMAIL], [FR ? "Réponse" : "Reply", FR ? "Sous 1 jour ouvré" : "Within 1 business day"], [FR ? "Ville" : "City", CONFIG.CITY], ["SIRET", CONFIG.SIRET]].map(([k, v]) => (
-              <div className={"fact" + (String(v).includes("@") ? " fact-wide" : "")} key={k}><div className="fact-k">{k}</div><div className="fact-v" style={{ wordBreak: "break-word" }}>{v}</div></div>
+              <div className={"fact" + (String(v).includes("@") ? " fact-wide" : "")} key={k}><div className="fact-k">{k}</div><div className="fact-v" style={{ wordBreak: "break-word" }}>{keepWords(v)}</div></div>
             ))}
           </div>
 

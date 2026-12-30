@@ -2049,7 +2049,7 @@ html,body{background:#fff}
 .buy-btn.btn-ink,.hero-cta .btn-ink,.drawer-in .btn-ink:last-child,.mbar .btn-ink{background:var(--green);color:#fff;box-shadow:0 8px 22px rgba(127,47,81,.35)}
 .buy-btn.btn-ink:hover,.hero-cta .btn-ink:hover,.drawer-in .btn-ink:last-child:hover,.mbar .btn-ink:hover{background:#6A2644}
 .nav{background:rgba(255,255,255,.86);border-bottom-color:var(--line2)}
-.nav-links button.on,.nav-links button:hover{border-color:var(--leaf)}
+.nav-links button.on,.nav-links a.on,.nav-links button:hover,.nav-links a:hover{border-color:var(--leaf)}
 .hero{background:radial-gradient(60% 50% at 88% 8%,rgba(127,47,81,.16),transparent 70%),radial-gradient(50% 45% at 6% 92%,rgba(42,15,28,.06),transparent 70%)}
 .grid{gap:16px;background:transparent;border:0}
 .pcard{border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(42,15,28,.04);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
@@ -2089,8 +2089,8 @@ const APPLE_CSS = `
 /* Boutons : pilule, retour au toucher immédiat (au moment où le doigt se pose) */
 .btn,.qa-btn,.fchip{border-radius:999px}
 .btn:hover{transform:none}
-.btn,.qa-btn,.fchip,.cart-btn,.burger,.mi,.pcard,.hero-prod,.lang button,.nav-links button,.x,.link{-webkit-tap-highlight-color:transparent;transition:transform 220ms var(--ease-spring),background .2s,color .2s,border-color .2s,box-shadow .2s}
-.btn:active,.qa-btn:active,.fchip:active,.cart-btn:active,.burger:active,.mi:active,.hero-prod:active,.lang button:active,.nav-links button:active,.x:active{transform:scale(.97);transition:transform 100ms ease-out}
+.btn,.qa-btn,.fchip,.cart-btn,.burger,.mi,.pcard,.hero-prod,.lang button,.nav-links button,.nav-links a,.x,.link{-webkit-tap-highlight-color:transparent;transition:transform 220ms var(--ease-spring),background .2s,color .2s,border-color .2s,box-shadow .2s}
+.btn:active,.qa-btn:active,.fchip:active,.cart-btn:active,.burger:active,.mi:active,.hero-prod:active,.lang button:active,.nav-links button:active,.nav-links a:active,.x:active{transform:scale(.97);transition:transform 100ms ease-out}
 .pcard:active{transform:scale(.98);transition:transform 100ms ease-out}
 /* Cartes : coins plus ronds, ombres douces, pas de « saut » au survol */
 .pcard{border-radius:24px}
@@ -2183,7 +2183,7 @@ html,body{background:#FAEDEB}
 .gate-card{box-shadow:0 24px 60px rgba(154,85,96,.16)}
 .fchip:not(.on){background:#FFFFFF}
 .fchip:not(.on):hover{border-color:var(--rose)}
-.nav-links button.on,.nav-links button:hover{border-color:var(--rose)}
+.nav-links button.on,.nav-links a.on,.nav-links button:hover,.nav-links a:hover{border-color:var(--rose)}
 `;
 /* Révèle en douceur les blocs quand ils entrent à l'écran (thème moderne uniquement). */
 /* Mots entiers partout : si un mot d'un titre est plus large que sa colonne (mots longs en allemand ou en
@@ -2293,6 +2293,8 @@ img,svg{max-width:100%;display:block}
 button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
 input,textarea,select{font-family:inherit;font-size:15px;color:var(--ink)}
 a{color:inherit}
+.nav-links a,.foot a.fl,a.pcard-name{text-decoration:none}
+a.pcard-name{display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 @media(min-width:900px){.wrap{padding:0 40px}}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
@@ -2346,8 +2348,8 @@ a{color:inherit}
 .brand-name{font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:.32em}
 .brand-sub{font-family:var(--mono);font-size:8.5px;letter-spacing:.22em;color:var(--green);margin-top:1px}
 .nav-links{display:none;gap:30px}
-.nav-links button{font-size:13.5px;color:var(--ink2);padding:6px 0;border-bottom:1px solid transparent}
-.nav-links button:hover,.nav-links button.on{color:var(--ink);border-color:var(--ink)}
+.nav-links button,.nav-links a{font-size:13.5px;color:var(--ink2);padding:6px 0;border-bottom:1px solid transparent}
+.nav-links button:hover,.nav-links a:hover,.nav-links button.on,.nav-links a.on{color:var(--ink);border-color:var(--ink)}
 .nav-tools{display:flex;align-items:center;gap:14px}
 .lang{display:none;font-family:var(--mono);font-size:11px;letter-spacing:.08em}
 .lang button{padding:4px 3px;color:var(--mute)} .lang button.on{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
@@ -2356,8 +2358,8 @@ a{color:inherit}
 .burger{width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;gap:5px;align-items:center}
 .burger span{width:20px;height:1.5px;background:var(--ink);display:block}
 @media(min-width:1180px){.nav-links{display:flex}.lang,.cur{display:flex}.burger{display:none}}
-.nav-links{flex-shrink:0}.nav-links button,.cart-btn{white-space:nowrap}
-@media(min-width:1180px) and (max-width:1499px){.nav-links{gap:14px}.nav-links button{font-size:12.5px}.nav-tools{gap:10px}.brand-sub{display:none}.cart-btn{padding:7px 10px}}
+.nav-links{flex-shrink:0}.nav-links button,.nav-links a,.cart-btn{white-space:nowrap}
+@media(min-width:1180px) and (max-width:1499px){.nav-links{gap:14px}.nav-links button,.nav-links a{font-size:12.5px}.nav-tools{gap:10px}.brand-sub{display:none}.cart-btn{padding:7px 10px}}
 .menu{position:fixed;inset:0;z-index:80;background:var(--paper);display:flex;flex-direction:column;padding:20px;overflow-y:auto;-webkit-text-size-adjust:100%}
 .menu-top{display:flex;justify-content:space-between;align-items:center;height:46px;margin-bottom:28px}
 .menu a,.menu .mi{font-family:var(--serif);font-size:clamp(20px,5.6vw,26px);font-weight:400;text-align:left;padding:12px 0;border-bottom:1px solid var(--line2);letter-spacing:-.01em}
@@ -2524,7 +2526,7 @@ a{color:inherit}
 .foot-grid{display:grid;gap:36px}
 @media(min-width:900px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
 .foot h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:400;margin-bottom:14px}
-.foot button,.foot a.dl{display:block;font-size:14px;color:var(--ink2);padding:4px 0;text-align:left}
+.foot button,.foot a.dl,.foot a.fl{display:block;font-size:14px;color:var(--ink2);padding:4px 0;text-align:left}
 .foot button:hover,.foot a.dl:hover{color:var(--green)}
 .foot-legal{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
 
@@ -2717,6 +2719,12 @@ const Vial = ({ name, size, tone = "#7F2F51", h = 180 }) => {
 };
 
 /* ─── NAV ────────────────────────────────────────────────── */
+/* Lien interne lisible par Google (vraie adresse href) qui garde la navigation instantanée du site. */
+const PageLink = ({ to, onGo, children, ...rest }) => (
+  <a href={to} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return; e.preventDefault(); onGo(); }} {...rest}>{children}</a>
+);
+const prodHref = (p) => "/produit/" + encodeURIComponent(p.id);
+
 const NAV_ITEMS = [
   ["products", "Catalogue", "Catalogue"],
   ["coa", "COA", "COA"],
@@ -2748,7 +2756,7 @@ const Nav = ({ page, go, cur, setCur, cartCount, openCart, lang, setLang }) => {
           </div>
           <div className="nav-links">
             {NAV_ITEMS.filter(([p]) => ["products", "coa", "learning", "about", "faq", "contact"].includes(p)).map(([p, fr, en]) => (
-              <button key={p} className={page === p ? "on" : ""} onClick={() => nav(p)}>{FR ? fr : en}</button>
+              <PageLink key={p} to={ROUTES[p] || "/"} className={page === p ? "on" : ""} onGo={() => nav(p)}>{FR ? fr : en}</PageLink>
             ))}
           </div>
           <div className="nav-tools">
@@ -2809,28 +2817,28 @@ const Footer = ({ go, lang, onCookies }) => {
           </div>
           <div>
             <h4>{FR ? "Catalogue" : "Catalogue"}</h4>
-            {CATEGORY_ORDER.filter(c => PRODUCTS.some(p => p.category === c)).slice(0, 5).map(c => <button key={c} onClick={() => go("products", c)}>{tp(lang, c)}</button>)}
-            <button onClick={() => go("products", "All")}>{FR ? "Tout le catalogue" : "Full catalogue"}</button>
+            {CATEGORY_ORDER.filter(c => PRODUCTS.some(p => p.category === c)).slice(0, 5).map(c => <PageLink key={c} className="fl" to={ROUTES.products} onGo={() => go("products", c)}>{tp(lang, c)}</PageLink>)}
+            <PageLink className="fl" to={ROUTES.products} onGo={() => go("products", "All")}>{FR ? "Tout le catalogue" : "Full catalogue"}</PageLink>
             <a className="dl" href={FR ? "/novalyx-catalogue.pdf" : "/novalyx-catalogue-en.pdf"} download>{FR ? "Télécharger le catalogue (PDF)" : "Download the catalogue (PDF)"}</a>
           </div>
           <div>
             <h4>Novalyx</h4>
-            <button onClick={() => go("coa")}>COA</button>
-            <button onClick={() => go("learning")}>{FR ? "Fiches composés" : "Compound notes"}</button>
-            <button onClick={() => go("veille")}>{FR ? "Veille scientifique" : "Scientific watch"}</button>
-            <button onClick={() => go("about")}>{FR ? "Méthode" : "Method"}</button>
-            <button onClick={() => go("shipping")}>{FR ? "Livraison" : "Shipping"}</button>
-            {CONFIG.BTC_ON && <button onClick={() => go("bitcoin")}>{FR ? "Payer en Bitcoin" : "Pay with Bitcoin"}</button>}
-            <button onClick={() => go("faq")}>FAQ</button>
-            <button onClick={() => go("ambassador")}>{FR ? "Ambassadeurs" : "Ambassadors"}</button>
-            <button onClick={() => go("contact")}>Contact</button>
+            <PageLink className="fl" to={ROUTES.coa} onGo={() => go("coa")}>COA</PageLink>
+            <PageLink className="fl" to={ROUTES.learning} onGo={() => go("learning")}>{FR ? "Fiches composés" : "Compound notes"}</PageLink>
+            <PageLink className="fl" to={ROUTES.veille} onGo={() => go("veille")}>{FR ? "Veille scientifique" : "Scientific watch"}</PageLink>
+            <PageLink className="fl" to={ROUTES.about} onGo={() => go("about")}>{FR ? "Méthode" : "Method"}</PageLink>
+            <PageLink className="fl" to={ROUTES.shipping} onGo={() => go("shipping")}>{FR ? "Livraison" : "Shipping"}</PageLink>
+            {CONFIG.BTC_ON && <PageLink className="fl" to={ROUTES.bitcoin} onGo={() => go("bitcoin")}>{FR ? "Payer en Bitcoin" : "Pay with Bitcoin"}</PageLink>}
+            <PageLink className="fl" to={ROUTES.faq} onGo={() => go("faq")}>FAQ</PageLink>
+            <PageLink className="fl" to={ROUTES.ambassador} onGo={() => go("ambassador")}>{FR ? "Ambassadeurs" : "Ambassadors"}</PageLink>
+            <PageLink className="fl" to={ROUTES.contact} onGo={() => go("contact")}>Contact</PageLink>
           </div>
           <div>
             <h4>{FR ? "Légal" : "Legal"}</h4>
-            <button onClick={() => go("terms")}>{FR ? "Conditions générales" : "Terms & Conditions"}</button>
-            <button onClick={() => go("privacy")}>{FR ? "Confidentialité" : "Privacy"}</button>
-            <button onClick={() => go("disclaimer")}>{FR ? "Avertissement" : "Disclaimer"}</button>
-            <button onClick={() => go("legal")}>{FR ? "Mentions légales" : "Legal notice"}</button>
+            <PageLink className="fl" to={ROUTES.terms} onGo={() => go("terms")}>{FR ? "Conditions générales" : "Terms & Conditions"}</PageLink>
+            <PageLink className="fl" to={ROUTES.privacy} onGo={() => go("privacy")}>{FR ? "Confidentialité" : "Privacy"}</PageLink>
+            <PageLink className="fl" to={ROUTES.disclaimer} onGo={() => go("disclaimer")}>{FR ? "Avertissement" : "Disclaimer"}</PageLink>
+            <PageLink className="fl" to={ROUTES.legal} onGo={() => go("legal")}>{FR ? "Mentions légales" : "Legal notice"}</PageLink>
             <button onClick={onCookies}>{FR ? "Gérer les cookies" : "Manage cookies"}</button>
           </div>
         </div>
@@ -3002,7 +3010,7 @@ const ProductCard = ({ p, cur, onClick, lang }) => {
         {coa ? <span className="chip-coa">COA {coa.size}{coa.purity ? ` · ${pct(coa.purity, lang)}` : ""}</span> : !inStock(p, main.size) && <span className="chip-soon">{canBuy(p) ? (FR ? "Précommande" : "Pre-order") : (FR ? "À venir" : "Coming soon")}</span>}
       </div>
       <div className="pcard-vial"><Tilt max={6}><ProductPhoto p={p} size={main.size} h={190} /></Tilt></div>
-      <div className="pcard-name">{pn(p)}</div>
+      <a className="pcard-name" href={prodHref(p)} tabIndex={-1} onClick={(e) => e.preventDefault()}>{pn(p)}</a>
       <div className="pcard-sizes">{WS ? <>{FR ? "Kit de 10 flacons" : "Kit of 10 vials"} · {visVariants(p).map(v => v.size).join(" · ")}</> : isKit(p.id) ? (FR ? "GLP-3RT 5 mg + eau bactériostatique · 2 formats" : "GLP-3RT 5 mg + bacteriostatic water · 2 formats") : <>{visVariants(p).map(v => v.size).join(" · ")} · {FR ? "lyophilisé" : "lyophilised"}</>}</div>
       {coa && coa.batch && <div className="pcard-lot">{FR ? "Lot" : "Batch"} {coa.batch} · {FR ? "analysé par Janoshik" : "analysed by Janoshik"}</div>}
       <div className="pcard-foot">
@@ -4049,7 +4057,7 @@ const LearningPage = ({ lang, openProduct }) => {
                 <div className="pcard-name" style={{ margin: "14px 0 10px" }}>{pn(p)}</div>
                 <p style={{ fontSize: 14, color: "var(--ink2)", lineHeight: 1.7, margin: 0 }}>{nature}</p>
                 {status && <p style={{ fontSize: 12.5, color: "var(--mute)", lineHeight: 1.6, margin: "12px 0 0" }}><b>{FR ? "Statut : " : "Status: "}</b>{status}</p>}
-                {openProduct && <button className="link" style={{ marginTop: "auto", paddingTop: 16, alignSelf: "flex-start" }} onClick={() => openProduct(p)}>{FR ? "Voir le produit" : "View product"} →</button>}
+                {openProduct && <PageLink className="link" style={{ marginTop: "auto", paddingTop: 16, alignSelf: "flex-start" }} to={prodHref(p)} onGo={() => openProduct(p)}>{FR ? "Voir" : "View"} {pn(p)} →</PageLink>}
               </div>
             );
           })}

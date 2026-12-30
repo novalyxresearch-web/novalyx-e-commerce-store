@@ -1720,17 +1720,17 @@ const KIT_SIZE = 10;
 const LAB_VERIFY = "https://janoshik.com/verify/";   // page de vérification des rapports du laboratoire (Janoshik)
 const WHOLESALE = {
   glp3rt:    { "5mg": 100, "10mg": 140 },
-  ghk:       { "50mg": 120 },
-  motsc:     { "10mg": 150 },
+  ghk:       { "50mg": 140 },
+  motsc:     { "10mg": 180 },
   bpc157:    { "10mg": 160 },
-  tb500:     { "5mg": 170 },
-  semax:     { "5mg": 130 },
-  selank:    { "5mg": 130 },
-  kpv:       { "10mg": 130 },
-  formula03: { "70mg total": 310 },
-  formula04: { "80mg total": 380 },
+  tb500:     { "5mg": 190 },
+  semax:     { "5mg": 140 },
+  selank:    { "5mg": 140 },
+  kpv:       { "10mg": 170 },
+  formula03: { "70mg total": 350 },
+  formula04: { "80mg total": 420 },
   tesamorelin: { "5mg": 230 },
-  glutathione: { "600mg": 100 },
+  glutathione: { "600mg": 180 },
 };
 const PRODUCTS = PRODUCTS_ALL.filter(p => WHOLESALE[p.id]).map(p => ({
   ...p,

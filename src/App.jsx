@@ -3196,7 +3196,7 @@ const ProductModal = ({ p, cur, onAdd, onOpenCart, onClose, lang }) => {
               <span className="tag">{tp(lang, p.category)} · {tp(lang, p.tag)}</span>
               <button className="x" onClick={onClose} aria-label={FR ? "Fermer" : "Close"}>✕</button>
             </div>
-            <h2 className="h2" style={{ fontSize: 40, margin: "6px 0 14px" }}>{pn(p)}</h2>
+            <h1 className="h2" style={{ fontSize: 40, margin: "6px 0 14px" }}>{pn(p)}</h1>
             <p style={{ color: "var(--ink2)", fontSize: 14.5, lineHeight: 1.75 }}>{FR && p.desc_fr ? p.desc_fr : p.desc}</p>
 
             <div className="kitbox">
@@ -3803,7 +3803,8 @@ const pushPath = (path, replace, state) => {
   try { window.history[replace ? "replaceState" : "pushState"](state || { nvx: 1 }, "", path); } catch (e) {}
 };
 
-const ProductsPage = ({ cur, openProduct, initialFilter, setProductFilter, lang }) => {
+const ProductsPage = ({ cur, openProduct, initialFilter, setProductFilter, lang, productOpen }) => {
+  const H = productOpen ? "h2" : "h1"; /* fiche produit ouverte : son nom devient le H1 de la page (Google) */
   const FR = lang === "FR";
   const [filter, setFilter] = useState(initialFilter || "All");
   useEffect(() => { if (initialFilter) setFilter(initialFilter); }, [initialFilter]);
@@ -3826,7 +3827,7 @@ const ProductsPage = ({ cur, openProduct, initialFilter, setProductFilter, lang 
     <section className="sec" style={{ paddingTop: 56 }}>
       <div className="wrap">
         <div className="eyebrow" style={{ marginBottom: 14 }}>{FR ? "Catalogue de recherche" : "Research catalogue"}</div>
-        <h1 className="display" style={{ fontSize: "clamp(38px,6vw,64px)", marginBottom: 18 }}>{filter === "All" ? (FR ? "Tous les composés" : "All compounds") : tp(lang, filter)}</h1>
+        <H className="display" style={{ fontSize: "clamp(38px,6vw,64px)", marginBottom: 18 }}>{filter === "All" ? (FR ? "Tous les composés" : "All compounds") : tp(lang, filter)}</H>
         <p className="lead" style={{ marginBottom: 36 }}>{FR ? "Peptides lyophilisés, fournis exclusivement pour la recherche in-vitro. Les rapports d'analyse publiés sont signalés par la mention COA." : "Lyophilised peptides supplied exclusively for in-vitro research. Published analysis reports are marked COA."}</p>
         <div className="search">
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={FR ? "Rechercher un composé (ex. BPC-157, Semax…)" : "Search a compound (e.g. BPC-157, Semax…)"} aria-label={FR ? "Rechercher un composé" : "Search a compound"} />
@@ -5415,7 +5416,7 @@ export default function App({ initialPath } = {}) {
 
   const pages = {
     home: <Home go={go} cur={cur} lang={lang} openProduct={openProduct} />,
-    products: <ProductsPage cur={cur} lang={lang} openProduct={openProduct} initialFilter={productFilter} setProductFilter={setProductFilter} />,
+    products: <ProductsPage cur={cur} lang={lang} openProduct={openProduct} initialFilter={productFilter} setProductFilter={setProductFilter} productOpen={!!product} />,
     coa: <COAPage lang={lang} openProduct={openProduct} />,
     learning: <LearningPage lang={lang} openProduct={openProduct} />,
     veille: <VeillePage lang={lang} openProduct={openProduct} />,

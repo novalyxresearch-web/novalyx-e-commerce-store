@@ -30,6 +30,15 @@ const productLd = (p) => {
   };
 };
 
+/* Accueil : qui est Novalyx (Organization) + le site (WebSite), pour la fiche de marque dans Google. */
+const siteLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": SITE + "/#org", name: "Novalyx Research", url: SITE + "/", logo: SITE + "/icon-512.png", email: "contact@novalyxresearch.com", address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" } },
+    { "@type": "WebSite", "@id": SITE + "/#site", name: "Novalyx Research", url: SITE + "/", inLanguage: "fr", publisher: { "@id": SITE + "/#org" } },
+  ],
+};
+
 let n = 0;
 for (const route of routes) {
   const { page, product } = parsePath(route);
@@ -47,6 +56,7 @@ for (const route of routes) {
     .replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${esc(desc)}"`);
   if (product) head = head.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"/g, `$1${imgFor(product)}"`).replace(/\s*<meta property="og:image:(?:width|height|alt)"[^>]*>/g, "");
   if (product) head = head.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(productLd(product)).replace(/</g, "\\u003c")}</script>\n  </head>`);
+  if (route === "/") head = head.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(siteLd).replace(/</g, "\\u003c")}</script>\n  </head>`);
   if (NOINDEX.has(route)) head = head.replace("</head>", `  <meta name="robots" content="noindex" />\n  </head>`);
   const out = head.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
   const file = route === "/" ? path.join(DIST, "index.html") : path.join(DIST, decodeURIComponent(route).replace(/^\//, "") + ".html");

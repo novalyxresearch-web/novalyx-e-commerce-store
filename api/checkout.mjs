@@ -24,10 +24,10 @@ const PRICES = {
  "semax": { "5mg": 140 },
  "selank": { "5mg": 140 },
  "kpv": { "10mg": 170 },
- "formula03": { "70mg total": 350 },
- "formula04": { "80mg total": 420 },
+ "formula03": { "70mg total": 380 },
+ "formula04": { "80mg total": 460 },
  "tesamorelin": { "5mg": 230 },
- "glutathione": { "600mg": 180 }
+ "glutathione": { "600mg": 200 }
 };
 // MODE GROS : chaque quantité = un KIT de 10 flacons. Pas de remise par quantité, pas de minimum.
 

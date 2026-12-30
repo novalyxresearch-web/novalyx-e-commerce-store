@@ -350,7 +350,8 @@ GLOBAL_FR["Purity (HPLC):"] = "Pureté (HPLC) :";
 GLOBAL_FR["Endotoxins:"] = "Endotoxines :";
 GLOBAL_FR["RESEARCH USE DECLARATION"] = "DÉCLARATION D'USAGE RECHERCHE";
 GLOBAL_FR["RESEARCH USE ONLY"] = "USAGE RECHERCHE UNIQUEMENT";
-GLOBAL_FR["Per-batch COA: identity, purity, net content, endotoxins. Published when the batch is received."] = "COA par lot : identité, pureté, quantité, endotoxines. Publié à réception du lot.";
+GLOBAL_FR["Per-batch COA (Janoshik): identity, purity, net content. Published when the batch is received."] = "COA par lot (Janoshik) : identité, pureté, quantité nette. Publié à réception du lot.";
+PRODUCT_FR["Per-batch COA (Janoshik): identity, purity, net content. Published when the batch is received."] = "COA par lot (Janoshik) : identité, pureté, quantité nette. Publié à réception du lot.";
 
 
 /* ─── PRODUCTS ───────────────────────────────────────────── */
@@ -1714,8 +1715,8 @@ const PRODUCTS_ALL = [
    Le prix indiqué est le prix du KIT (10 flacons). Pour ajouter / retirer une molécule : modifier WHOLESALE.
    ⚠ Les mêmes prix et formats sont dans api/checkout.mjs (PRICES) : ils doivent rester identiques. */
 const WS = true;
-/* Analyses prévues pour chaque lot en précommande (le rapport est publié à réception du lot). Le GLP-3RT 5 mg garde son rapport Janoshik. */
-const BATCH_TESTS_EN = "Per-batch COA: identity, purity, net content, endotoxins. Published when the batch is received.";
+/* Analyses prévues pour chaque lot à venir (le rapport est publié à réception du lot). Le GLP-3RT 5 mg garde son rapport Janoshik. */
+const BATCH_TESTS_EN = "Per-batch COA (Janoshik): identity, purity, net content. Published when the batch is received.";   // tests de base pour le 1er lot (pas d'endotoxines pour l'instant)
 const KIT_SIZE = 10;
 const LAB_VERIFY = "https://janoshik.com/verify/";   // page de vérification des rapports du laboratoire (Janoshik)
 const WHOLESALE = {
@@ -7318,4 +7319,4 @@ const XL_NL = {
 };
 
 /* Pour le build (pages lues par Google) */
-export { getSeo, productSeo, pageUrl, parsePath, PRODUCTS, ROUTES, CONFIG, COAS, photoFor };
+export { getSeo, productSeo, pageUrl, parsePath, PRODUCTS, ROUTES, CONFIG, COAS, photoFor, NAME_FR, PRODUCT_FR, AVAILABLE, STOCK_SIZES, CATEGORY_ORDER, CAT_DESC, visVariants };

@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 
 const DIST = path.resolve("dist");
 const ssr = await import(pathToFileURL(path.resolve("dist-ssr/entry-server.js")).href);
-const { render, getSeo, productSeo, pageUrl, parsePath, PRODUCTS, ROUTES, CONFIG, COAS, photoFor } = ssr;
+const { render, getSeo, productSeo, pageUrl, parsePath, PRODUCTS, ROUTES, CONFIG, COAS, photoFor, AVAILABLE, STOCK_SIZES } = ssr;
 const imgFor = (p) => { const f = photoFor(p.id, p.variants[0].size); return f && fs.existsSync(path.join(DIST, f)) ? SITE + f : SITE + "/og-image.jpg"; };
 const tpl = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -25,10 +25,24 @@ const productLd = (p) => {
     description: productSeo(p, "FR")[1],
     image: imgFor(p),
     url: SITE + "/produit/" + encodeURIComponent(p.id),
-    offers: { "@type": "AggregateOffer", priceCurrency: "EUR", lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length },
+    offers: { "@type": "AggregateOffer", priceCurrency: "EUR", lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length,
+      url: SITE + "/produit/" + encodeURIComponent(p.id), itemCondition: "https://schema.org/NewCondition",
+      // « En stock » seulement pour les formats réellement en stock au moment du build (le reste est « à venir »).
+      availability: AVAILABLE.includes(p.id) && (!STOCK_SIZES[p.id] || p.variants.some((v) => STOCK_SIZES[p.id].includes(v.size))) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      seller: { "@type": "Organization", name: "Novalyx Research", url: SITE + "/" } },
     ...(coa ? { additionalProperty: [{ "@type": "PropertyValue", name: "Pureté HPLC (Janoshik)", value: coa.purity + " %" }] } : {}),
   };
 };
+
+/* Fil d'Ariane (Accueil › Catalogue › Produit) : Google l'affiche à la place de l'adresse dans ses résultats. */
+const crumbLd = (p) => ({
+  "@context": "https://schema.org", "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: SITE + "/" },
+    { "@type": "ListItem", position: 2, name: "Catalogue", item: SITE + "/catalogue" },
+    { "@type": "ListItem", position: 3, name: p.name, item: SITE + "/produit/" + encodeURIComponent(p.id) },
+  ],
+});
 
 /* Accueil : qui est Novalyx (Organization) + le site (WebSite), pour la fiche de marque dans Google. */
 const siteLd = {
@@ -56,6 +70,7 @@ for (const route of routes) {
     .replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${esc(desc)}"`);
   if (product) head = head.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"/g, `$1${imgFor(product)}"`).replace(/\s*<meta property="og:image:(?:width|height|alt)"[^>]*>/g, "");
   if (product) head = head.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(productLd(product)).replace(/</g, "\\u003c")}</script>\n  </head>`);
+  if (product) head = head.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(crumbLd(product)).replace(/</g, "\\u003c")}</script>\n  </head>`);
   if (route === "/") head = head.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(siteLd).replace(/</g, "\\u003c")}</script>\n  </head>`);
   if (NOINDEX.has(route)) head = head.replace("</head>", `  <meta name="robots" content="noindex" />\n  </head>`);
   const out = head.replace('<div id="root"></div>', `<div id="root">${html}</div>`);

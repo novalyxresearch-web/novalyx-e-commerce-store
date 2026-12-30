@@ -2017,12 +2017,14 @@ const shortName = (n) => n.replace("Novalyx Formula ", "FORMULA ").replace(" (no
    Fond blanc, police géométrique du logo (Poppins) pour les titres, vert du logo
    pour les actions d'achat, cartes arrondies avec ombres, animations douces. */
 const MODERN_CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap');
+/* Poppins : chargée sans bloquer l'affichage, depuis index.html */
+/* Police de secours aux mêmes dimensions que Poppins : la page ne « saute » plus quand Poppins arrive (CLS). */
+@font-face{font-family:'Poppins Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Helvetica'),local('Roboto');size-adjust:109.7%;ascent-override:95.7%;descent-override:31.9%;line-gap-override:9.1%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
 :root{
   --paper:#FFFFFF; --surface:#FFFFFF; --soft:#F5F7FA; --ink:#2A0F1C; --ink2:#5A3A47; --mute:#667085;
   --line:#E4E8EE; --line2:#EEF1F5; --green:#7F2F51; --green-soft:#FBE9F0; --leaf:#7F2F51;
-  --serif:'Poppins',system-ui,-apple-system,sans-serif; --sans:'Poppins',system-ui,-apple-system,sans-serif;
-  --mono:'Poppins',system-ui,-apple-system,sans-serif;
+  --serif:'Poppins','Poppins Fallback',system-ui,-apple-system,sans-serif; --sans:'Poppins','Poppins Fallback',system-ui,-apple-system,sans-serif;
+  --mono:'Poppins','Poppins Fallback',system-ui,-apple-system,sans-serif;
 }
 .cart-btn{border-radius:10px;border-width:1.5px}
 .display em,.h2 em{font-style:italic;font-weight:600;color:var(--green)}
@@ -2244,8 +2246,10 @@ const useReveal = (on) => {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
     const SEL = ".sec .wrap > *:not(.grid):not(.filters), .grid > .pcard, .sheet, .fact, .btc-callout, .help-cta";
-    let raf = 0;
-    const tag = () => { raf = 0; document.querySelectorAll(SEL).forEach(el => { if (el.classList.contains("rv") || el.closest(".modal, .gate, .drawer, .menu, .cookie")) return; el.classList.add("rv"); io.observe(el); }); };
+    let raf = 0, first = true;
+    // Au premier chargement, ce qui est déjà à l'écran reste affiché tel quel (pas de fondu) :
+    // le texte arrive tout de suite, et Google mesure un affichage rapide (LCP).
+    const tag = () => { raf = 0; const vh = window.innerHeight; document.querySelectorAll(SEL).forEach(el => { if (el.classList.contains("rv") || el.closest(".modal, .gate, .drawer, .menu, .cookie")) return; if (first && el.getBoundingClientRect().top < vh) { el.classList.add("rv", "in"); return; } el.classList.add("rv"); io.observe(el); }); first = false; };
     tag();
     const mo = new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(tag); });
     mo.observe(document.body, { childList: true, subtree: true });
@@ -2277,11 +2281,13 @@ const POLISH_CSS = `
 @media (prefers-reduced-motion: reduce){.pcard-vial img{transition:none}.pcard:hover .pcard-vial img{transform:none}}
 `;
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,500;1,600&display=swap');
+/* Poppins : chargée sans bloquer l'affichage, depuis index.html */
+/* Police de secours aux mêmes dimensions que Poppins : la page ne « saute » plus quand Poppins arrive (CLS). */
+@font-face{font-family:'Poppins Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Helvetica'),local('Roboto');size-adjust:109.7%;ascent-override:95.7%;descent-override:31.9%;line-gap-override:9.1%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
 :root{
   --paper:#F5F3EE; --surface:#FFFFFF; --ink:#2A0F1C; --ink2:#4A3640; --mute:#6A7380;
   --line:#DCD7CC; --line2:#EAE6DD; --green:#7F2F51; --green-soft:#FBE9F0; --leaf:#7F2F51;
-  --serif:'Poppins',system-ui,-apple-system,sans-serif; --sans:'Poppins',system-ui,-apple-system,sans-serif; --mono:'Poppins',system-ui,-apple-system,sans-serif;
+  --serif:'Poppins','Poppins Fallback',system-ui,-apple-system,sans-serif; --sans:'Poppins','Poppins Fallback',system-ui,-apple-system,sans-serif; --mono:'Poppins','Poppins Fallback',system-ui,-apple-system,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 /* Langues à mots longs (allemand, néerlandais) : coupure propre avec trait d'union, colonnes jamais plus larges que l'écran. */
@@ -2295,6 +2301,10 @@ input,textarea,select{font-family:inherit;font-size:15px;color:var(--ink)}
 a{color:inherit}
 .nav-links a,.foot a.fl,a.pcard-name{text-decoration:none}
 a.pcard-name{display:block}
+a.brand,a.index-row{text-decoration:none;color:inherit}
+.foot-grid a.brand{min-height:0;width:auto}
+a.pl.btn,a.pl.index-row{line-height:normal}
+a.fchip{display:inline-flex;align-items:center;text-decoration:none;line-height:normal}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 @media(min-width:900px){.wrap{padding:0 40px}}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
@@ -2720,8 +2730,8 @@ const Vial = ({ name, size, tone = "#7F2F51", h = 180 }) => {
 
 /* ─── NAV ────────────────────────────────────────────────── */
 /* Lien interne lisible par Google (vraie adresse href) qui garde la navigation instantanée du site. */
-const PageLink = ({ to, onGo, children, ...rest }) => (
-  <a href={to} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return; e.preventDefault(); onGo(); }} {...rest}>{children}</a>
+const PageLink = ({ to, onGo, children, className, ...rest }) => (
+  <a href={to} className={className ? className + " pl" : undefined} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return; e.preventDefault(); onGo(); }} {...rest}>{children}</a>
 );
 const prodHref = (p) => "/produit/" + encodeURIComponent(p.id);
 
@@ -2747,13 +2757,13 @@ const Nav = ({ page, go, cur, setCur, cartCount, openCart, lang, setLang }) => {
     <>
       <nav className={"nav" + (edge ? " edge" : "")}>
         <div className="wrap nav-in">
-          <div className="brand" onClick={() => nav("home")}>
+          <PageLink className="brand" to="/" onGo={() => nav("home")}>
             <Logo />
             <div>
               <div className="brand-name">NOVALYX</div>
               <div className="brand-sub">RESEARCH · PARIS</div>
             </div>
-          </div>
+          </PageLink>
           <div className="nav-links">
             {NAV_ITEMS.filter(([p]) => ["products", "coa", "learning", "about", "faq", "contact"].includes(p)).map(([p, fr, en]) => (
               <PageLink key={p} to={ROUTES[p] || "/"} className={page === p ? "on" : ""} onGo={() => nav(p)}>{FR ? fr : en}</PageLink>
@@ -2802,9 +2812,9 @@ const Footer = ({ go, lang, onCookies }) => {
       <div className="wrap">
         <div className="foot-grid">
           <div>
-            <div className="brand" style={{ marginBottom: 16 }} onClick={() => go("home")}>
+            <PageLink className="brand" style={{ marginBottom: 16 }} to="/" onGo={() => go("home")}>
               <Logo s={30} /><div><div className="brand-name">NOVALYX</div><div className="brand-sub">ADVANCED RESEARCH COMPOUNDS</div></div>
-            </div>
+            </PageLink>
             <p className="muted" style={{ fontSize: 13.5, maxWidth: 320, lineHeight: 1.7 }}>
               {FR ? "Composés destinés exclusivement à la recherche in-vitro en laboratoire. Ni médicaments, ni compléments alimentaires." : "Compounds supplied exclusively for in-vitro laboratory research. Not medicines or dietary supplements."}
             </p>
@@ -3628,8 +3638,8 @@ const Home = ({ go, cur, openProduct, lang }) => {
               {FR ? "Peptides lyophilisés destinés aux laboratoires et aux chercheurs. Les analyses sont réalisées par un laboratoire indépendant et chaque rapport se vérifie publiquement, avec sa clé." : "Lyophilised peptides for laboratories and researchers. Analyses are performed by an independent laboratory, and every report can be verified publicly with its key."}
             </p>
             <div className="hero-actions">
-              <button className="btn btn-ink" onClick={() => go("products", "All")}>{FR ? "Voir le catalogue" : "View catalogue"} →</button>
-              <button className="btn btn-line" onClick={() => go("coa")}>{FR ? "Consulter les analyses" : "See the analyses"}</button>
+              <PageLink className="btn btn-ink" to={ROUTES.products} onGo={() => go("products", "All")}>{FR ? "Voir le catalogue" : "View catalogue"} →</PageLink>
+              <PageLink className="btn btn-line" to={ROUTES.coa} onGo={() => go("coa")}>{FR ? "Consulter les analyses" : "See the analyses"}</PageLink>
             </div>
           </div>
           <div className="sheet">
@@ -3660,7 +3670,7 @@ const Home = ({ go, cur, openProduct, lang }) => {
             <div className="sheet-row"><span>{FR ? "Date" : "Date"}</span><span>{fmtDate(hero.date, lang)}</span></div>
             <div className="sheet-row"><span>{FR ? "Clé de vérification" : "Verification key"}</span><span>{hero.key}</span></div>
             <div className="hero-cta">
-              {heroP && <button className="btn btn-ink" onClick={() => openProduct(heroP)}>{FR ? "Voir le produit" : "View product"} →</button>}
+              {heroP && <PageLink className="btn btn-ink" to={prodHref(heroP)} onGo={() => openProduct(heroP)}>{FR ? "Voir le produit" : "View product"} →</PageLink>}
               <a className="btn btn-line" href={coaLink(hero)} target="_blank" rel="noopener noreferrer">{FR ? "Vérifier sur Janoshik" : "Verify on Janoshik"} ↗</a>
             </div>
           </div>
@@ -3687,7 +3697,7 @@ const Home = ({ go, cur, openProduct, lang }) => {
               <div className="eyebrow">{FR ? "Les plus demandés" : "Most requested"}</div>
               <h2 className="h2" style={{ fontSize: "clamp(26px,4vw,38px)", marginTop: 8 }}>{FR ? "Commencez par l'essentiel." : "Start with the essentials."}</h2>
             </div>
-            <button className="link" onClick={() => go("products", "All")}>{FR ? "Tout le catalogue" : "Full catalogue"} →</button>
+            <PageLink className="link" to={ROUTES.products} onGo={() => go("products", "All")}>{FR ? "Tout le catalogue" : "Full catalogue"} →</PageLink>
           </div>
           <div className="best-row">
             {BESTSELLERS.map(id => PRODUCTS.find(x => x.id === id)).filter(Boolean).slice(0, 4).map(bp => <ProductCard key={bp.id} p={bp} cur={cur} lang={lang} onClick={() => openProduct(bp)} />)}
@@ -3711,7 +3721,7 @@ const Home = ({ go, cur, openProduct, lang }) => {
                   <li key={n}><span className="btc-mini-n">{n}</span><span><b>{t}</b><br /><span className="muted">{d}</span></span></li>
                 ))}
               </ol>
-              <button className="btn btn-ink" onClick={() => go("bitcoin")}>{FR ? "Voir le guide en 3 étapes" : "See the 3-step guide"} →</button>
+              <PageLink className="btn btn-ink" to={ROUTES.bitcoin} onGo={() => go("bitcoin")}>{FR ? "Voir le guide en 3 étapes" : "See the 3-step guide"} →</PageLink>
             </div>
           </div>
         </section>
@@ -3764,12 +3774,12 @@ const Home = ({ go, cur, openProduct, lang }) => {
             {cats.map((c, i) => {
               const n = PRODUCTS.filter(p => p.category === c).length;
               return (
-                <button key={c} className="index-row" onClick={() => go("products", c)}>
+                <PageLink key={c} className="index-row" to={ROUTES.products} onGo={() => go("products", c)}>
                   <span className="mono muted" style={{ fontSize: 12 }}>{String(i + 1).padStart(2, "0")}</span>
                   <span><span className="index-name">{tp(lang, c)}</span></span>
                   <span className="index-desc">{CAT_DESC[c] ? CAT_DESC[c][FR ? 0 : 1] : ""}</span>
                   <span className="mono muted" style={{ fontSize: 12 }}>{n} →</span>
-                </button>
+                </PageLink>
               );
             })}
           </div>
@@ -3894,7 +3904,7 @@ const COAPage = ({ lang, openProduct }) => {
                   <div className="coa-row" key={c.id + c.task}>
                     <div>
                       <div className="coa-label">{fmtDate(c.date, lang)} · {FR ? "Lot" : "Batch"} {c.batch}{c.latest ? (FR ? " · lot actuel" : " · current batch") : ""}</div>
-                      <button style={{ fontFamily: "var(--serif)", fontSize: 22, textAlign: "left" }} onClick={() => openProduct(p)}>{pn(p)} {c.size.replace("mg", " mg")}</button>
+                      <PageLink style={{ fontFamily: "var(--serif)", fontSize: 22, textAlign: "left", textDecoration: "none", display: "inline-block", lineHeight: "normal" }} to={prodHref(p)} onGo={() => openProduct(p)}>{pn(p)} {c.size.replace("mg", " mg")}</PageLink>
                       <div className="mono muted" style={{ fontSize: 11.5 }}>{FR ? "Nom sur le rapport" : "Name on report"} : {c.sample}</div>
                     </div>
                     <div><div className="coa-label">{FR ? "Pureté HPLC" : "HPLC purity"}</div><div className="mono">{pct(c.purity, lang)}</div></div>
@@ -3918,7 +3928,7 @@ const COAPage = ({ lang, openProduct }) => {
           <div className="eyebrow" style={{ marginBottom: 18 }}>{FR ? "COA à venir" : "COA pending"} ({pending.length})</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {pending.map(p => (
-              <button key={p.id} className="fchip" onClick={() => openProduct(p)}>{pn(p)}</button>
+              <PageLink key={p.id} className="fchip" to={prodHref(p)} onGo={() => openProduct(p)}>{pn(p)}</PageLink>
             ))}
           </div>
           <p className="muted" style={{ fontSize: 13, marginTop: 16, maxWidth: 680, lineHeight: 1.7 }}>
@@ -4013,7 +4023,7 @@ const VeillePage = ({ lang, openProduct }) => {
                   {(e.sources || []).map(sc => (
                     <a key={sc.url} className="link" href={sc.url} target="_blank" rel="noopener noreferrer" style={wrapText}>{U.src} : {sc.name} ↗</a>
                   ))}
-                  {prods.length === 1 && openProduct && <button className="link" onClick={() => openProduct(prods[0])}>{U.product} →</button>}
+                  {prods.length === 1 && openProduct && <PageLink className="link" to={prodHref(prods[0])} onGo={() => openProduct(prods[0])}>{U.product} →</PageLink>}
                 </div>
               </article>
             );
@@ -4091,8 +4101,8 @@ const AboutPage = ({ go, lang }) => {
           ].map(([k, v]) => <div className={"fact" + (String(v).includes("@") ? " fact-wide" : "")} key={k}><div className="fact-k">{k}</div><div className="fact-v" style={{ wordBreak: "break-word" }}>{keepWords(v)}</div></div>)}
         </div>
         <div style={{ marginTop: 40, display: "flex", gap: 12, flexWrap: "wrap" }}>
-          <button className="btn btn-ink" onClick={() => go("coa")}>{FR ? "Voir les analyses" : "See the analyses"}</button>
-          <button className="btn btn-line" onClick={() => go("products", "All")}>{FR ? "Catalogue" : "Catalogue"}</button>
+          <PageLink className="btn btn-ink" to={ROUTES.coa} onGo={() => go("coa")}>{FR ? "Voir les analyses" : "See the analyses"}</PageLink>
+          <PageLink className="btn btn-line" to={ROUTES.products} onGo={() => go("products", "All")}>{FR ? "Catalogue" : "Catalogue"}</PageLink>
         </div>
       </div>
     </section>
@@ -4159,7 +4169,7 @@ const FAQPage = ({ lang, go }) => {
               <div className="pcard-name" style={{ margin: 0 }}>{FR ? "Une autre question ?" : "Another question?"}</div>
               <p className="muted" style={{ margin: "6px 0 0", fontSize: 14.5 }}>{FR ? "Écrivez-nous : réponse sous un jour ouvré." : "Write to us: reply within one business day."}</p>
             </div>
-            <button className="btn btn-ink" onClick={() => go("contact")}>{FR ? "Nous contacter" : "Contact us"}</button>
+            <PageLink className="btn btn-ink" to={ROUTES.contact} onGo={() => go("contact")}>{FR ? "Nous contacter" : "Contact us"}</PageLink>
           </div>
         )}
       </div>
@@ -4417,7 +4427,7 @@ const CookieBanner = ({ lang, initial, onSave, go }) => {
           {FR
             ? "Nous utilisons des cookies indispensables au fonctionnement du site (panier, langue). Avec votre accord, nous utilisons aussi des cookies de mesure d'audience et de publicité pour améliorer le site et mesurer nos campagnes. Vous pouvez refuser ou modifier votre choix à tout moment. "
             : "We use cookies that are essential for the site to work (cart, language). With your consent, we also use audience-measurement and advertising cookies to improve the site and measure our campaigns. You can refuse or change your choice at any time. "}
-          <button className="link" onClick={() => go("privacy")}>{FR ? "En savoir plus" : "Learn more"}</button>
+          <PageLink className="link" to={ROUTES.privacy} onGo={() => go("privacy")}>{FR ? "En savoir plus" : "Learn more"}</PageLink>
         </p>
         {custom && (
           <div style={{ marginBottom: 12 }}>
@@ -5195,7 +5205,7 @@ const BitcoinGuide = ({ lang, go }) => {
         <a className="btn btn-ink" href={"mailto:" + CONFIG.EMAIL} style={{ justifyContent: "center", textDecoration: "none" }}><BtcIco d={ICO.mail} c="#fff" s={17} />&nbsp;{CONFIG.EMAIL}</a>
       </div>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 22 }}>
-        <button className="btn btn-ink" onClick={() => go("products", "All")}>{T("Voir le catalogue", "View catalogue")} →</button>
+        <PageLink className="btn btn-ink" to={ROUTES.products} onGo={() => go("products", "All")}>{T("Voir le catalogue", "View catalogue")} →</PageLink>
       </div>
     </section>
   );
@@ -5443,12 +5453,12 @@ export default function App({ initialPath } = {}) {
 
   return (
     <div key={lang} style={{ minHeight: "100vh", background: "var(--page, var(--paper))" }}>
-      <style>{CSS}</style>
-      {CONFIG.THEME === "modern" && <style>{MODERN_CSS}</style>}
-      {CONFIG.THEME === "modern" && CONFIG.ROSE && <style>{ROSE_CSS}</style>}
-      {CONFIG.THEME === "modern" && CONFIG.APPLE && <style>{APPLE_CSS}</style>}
-      {hwOn() && <style>{HW_CSS}</style>}
-      {CONFIG.THEME === "modern" && <style>{POLISH_CSS}</style>}
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      {CONFIG.THEME === "modern" && <style dangerouslySetInnerHTML={{ __html: MODERN_CSS }} />}
+      {CONFIG.THEME === "modern" && CONFIG.ROSE && <style dangerouslySetInnerHTML={{ __html: ROSE_CSS }} />}
+      {CONFIG.THEME === "modern" && CONFIG.APPLE && <style dangerouslySetInnerHTML={{ __html: APPLE_CSS }} />}
+      {hwOn() && <style dangerouslySetInnerHTML={{ __html: HW_CSS }} />}
+      {CONFIG.THEME === "modern" && <style dangerouslySetInnerHTML={{ __html: POLISH_CSS }} />}
       {hwOn() && <HalloweenBar lang={lang} />}
       {paidRef && (
         <div className="paid-banner" role="status">

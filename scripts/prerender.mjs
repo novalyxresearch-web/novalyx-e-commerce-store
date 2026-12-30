@@ -53,6 +53,7 @@ const siteLd = {
   ],
 };
 
+const today = new Date().toISOString().slice(0, 10);
 let n = 0;
 for (const route of routes) {
   const { page, product } = parsePath(route);
@@ -71,6 +72,7 @@ for (const route of routes) {
   if (product) head = head.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"/g, `$1${imgFor(product)}"`).replace(/\s*<meta property="og:image:(?:width|height|alt)"[^>]*>/g, "");
   if (product) head = head.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(productLd(product)).replace(/</g, "\\u003c")}</script>\n  </head>`);
   if (product) head = head.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(crumbLd(product)).replace(/</g, "\\u003c")}</script>\n  </head>`);
+  if (route === "/lire-un-coa") head = head.replace("</head>", `  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: title.replace(/ \| Novalyx.*$/, ""), description: desc, inLanguage: "fr", url, image: SITE + "/og-image.jpg", datePublished: "2026-12-30", dateModified: today, author: { "@type": "Organization", name: "Novalyx Research", url: SITE + "/" }, publisher: { "@type": "Organization", name: "Novalyx Research", logo: { "@type": "ImageObject", url: SITE + "/icon-512.png" } } }).replace(/</g, "\\u003c")}</script>\n  </head>`);
   if (route === "/") head = head.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(siteLd).replace(/</g, "\\u003c")}</script>\n  </head>`);
   if (NOINDEX.has(route)) head = head.replace("</head>", `  <meta name="robots" content="noindex" />\n  </head>`);
   const out = head.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
@@ -80,7 +82,6 @@ for (const route of routes) {
   n++;
 }
 
-const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes.filter((r) => !NOINDEX.has(r)).map((r) => `  <url><loc>${SITE}${r === "/" ? "/" : r}</loc><lastmod>${today}</lastmod></url>`).join("\n")}

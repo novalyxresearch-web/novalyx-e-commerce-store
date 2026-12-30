@@ -2836,6 +2836,7 @@ const Footer = ({ go, lang, onCookies }) => {
           <div>
             <h4>Novalyx</h4>
             <PageLink className="fl" to={ROUTES.coa} onGo={() => go("coa")}>COA</PageLink>
+            <PageLink className="fl" to={ROUTES.guideCoa} onGo={() => go("guideCoa")}>{FR ? "Lire un COA" : "How to read a COA"}</PageLink>
             <PageLink className="fl" to={ROUTES.learning} onGo={() => go("learning")}>{FR ? "Fiches composés" : "Compound notes"}</PageLink>
             <PageLink className="fl" to={ROUTES.veille} onGo={() => go("veille")}>{FR ? "Veille scientifique" : "Scientific watch"}</PageLink>
             <PageLink className="fl" to={ROUTES.about} onGo={() => go("about")}>{FR ? "Méthode" : "Method"}</PageLink>
@@ -3810,7 +3811,7 @@ const Home = ({ go, cur, openProduct, lang }) => {
 try { if (typeof window !== "undefined" && window.location.pathname === "/produit/retatrutide") window.history.replaceState(null, "", "/produit/glp3rt" + window.location.search + window.location.hash); } catch (e) {}   // ancien lien : on affiche la nouvelle adresse
 const ROUTES = { home: "/", products: "/catalogue", coa: "/analyses", learning: "/fiches-composes", veille: "/veille-scientifique", about: "/methode", faq: "/faq",
   ambassador: "/ambassadeurs", contact: "/contact", shipping: "/livraison", privacy: "/confidentialite", terms: "/cgv",
-  disclaimer: "/avertissement", bitcoin: "/payer-en-bitcoin", legal: "/mentions-legales" };
+  disclaimer: "/avertissement", bitcoin: "/payer-en-bitcoin", legal: "/mentions-legales", guideCoa: "/lire-un-coa" };
 const ROUTING_OK = typeof window !== "undefined" && /(^|\.)novalyxresearch\.com$|\.vercel\.app$|^localhost$|^127\.0\.0\.1$/.test(window.location.hostname);
 const parsePath = (path) => {
   const clean = (path || "/").replace(/\/+$/, "") || "/";
@@ -3892,6 +3893,7 @@ const COAPage = ({ lang, openProduct }) => {
         <div className="eyebrow" style={{ marginBottom: 14 }}>{FR ? "Certificats d'analyse publiés" : "Published certificates of analysis"}</div>
         <h1 className="display" style={{ fontSize: "clamp(38px,6vw,64px)", marginBottom: 18 }}>COA</h1>
         <p className="lead">{FR ? "Chaque rapport ci-dessous a été émis par Janoshik Analytical (République tchèque). Chaque lien ouvre le rapport original sur le site de Janoshik : il ne peut pas être modifié." : "Each report below was issued by Janoshik Analytical (Czech Republic). Each link opens the original report on Janoshik's website: it cannot be altered."}</p>
+        <PageLink className="link" to={ROUTES.guideCoa} onGo={() => window.dispatchEvent(new CustomEvent("nvx-go", { detail: "guideCoa" }))} style={{ marginTop: 10 }}>{FR ? "Comment lire un COA : le guide en 5 minutes →" : "How to read a COA: the 5-minute guide →"}</PageLink>
 
         <div className="mono muted" style={{ fontSize: 12.5, marginTop: 28 }}>{FR ? `${ALL_COAS.length} rapport${ALL_COAS.length > 1 ? "s" : ""} publié${ALL_COAS.length > 1 ? "s" : ""}, classés par molécule, du lot le plus récent au plus ancien` : `${ALL_COAS.length} report${ALL_COAS.length > 1 ? "s" : ""} published, grouped by compound, newest batch first`}</div>
         {COA_GROUPS.map(g => {
@@ -4080,6 +4082,179 @@ const LearningPage = ({ lang, openProduct }) => {
 };
 
 /* ─── MÉTHODE / À PROPOS ─────────────────────────────────── */
+/* ─── GUIDE : LIRE UN COA (page éducative, lisible par Google) ───
+   Même contenu que le guide PDF, en 4 langues. Aucune allégation de santé. */
+const GUIDE_TXT = {
+  FR: {
+    eyebrow: "Guide gratuit", h1: ["Comment lire un ", "COA", " (certificat d'analyse) en 5 minutes"],
+    lead: "Le certificat d'analyse est la seule preuve de ce qu'il y a vraiment dans un flacon de peptide de recherche. Voici comment le lire, le vérifier en 30 secondes et repérer un faux rapport.",
+    s1: "C'est quoi, un COA ?", s1p: "COA veut dire Certificate of Analysis, certificat d'analyse. C'est le rapport qu'un laboratoire rédige après avoir analysé un échantillon.",
+    b1: [["Il concerne UN lot précis", "Un COA ne parle que de l'échantillon envoyé au laboratoire. Il ne prouve rien pour un autre lot, même du même produit et du même vendeur."],
+         ["Il répond à trois questions", "Identité : est-ce bien la bonne molécule ? Pureté : quelle part de l'échantillon est cette molécule ? Quantité : combien de milligrammes y a-t-il réellement dans le flacon ?"],
+         ["Qui l'émet compte autant que ce qu'il dit", "Un rapport fait par un laboratoire indépendant, et vérifiable chez lui, vaut beaucoup plus qu'un rapport fourni par l'usine elle-même."]],
+    s2: "Les 5 lignes à regarder, dans l'ordre",
+    b2: [["Le nom de l'échantillon", "Il doit correspondre au produit que vous regardez, au même format (par exemple 5 mg)."],
+         ["Le numéro de lot ou de test", "Il doit être le même que celui imprimé sur le flacon. Sans numéro commun, rien ne relie le rapport au flacon."],
+         ["L'identité (spectrométrie de masse)", "Le laboratoire mesure la masse de la molécule et la compare à la masse attendue. Si elles correspondent, c'est la bonne molécule."],
+         ["La pureté (HPLC), en %", "L'HPLC sépare les composants de l'échantillon. La pureté est la part du pic principal : plus elle est proche de 100 %, moins d'impuretés sont détectées."],
+         ["La quantité mesurée, en mg", "Elle dit combien il y a vraiment dans le flacon. Un petit écart est normal ; un « 5 mg » qui en mesure 3 pose question."]],
+    s3: "Un exemple réel, ligne par ligne", s3p: "Le rapport Janoshik de notre dernier lot de GLP-3RT 5 mg, tel qu'il est publié sur la fiche du produit.",
+    rows: ["Échantillon", "Format annoncé", "Lot Novalyx", "Laboratoire", "N° de test", "Pureté (HPLC)", "Quantité mesurée", "Date du rapport", "Clé de vérification"], indep: "indépendant",
+    s3c: "Ce qu'on en retient : la bonne molécule, une pureté supérieure à 99 %, une quantité au moins égale à celle annoncée. Et surtout : chacun peut le vérifier.",
+    s4: "Les 6 signaux d'un rapport douteux",
+    b4: ["Aucun numéro de lot, ou un numéro qui n'apparaît pas sur le flacon.", "Le même rapport pour tous les lots, ou un rapport daté d'avant la fabrication du lot que vous achetez.", "Pas de clé ni de lien de vérification chez le laboratoire : une image seule peut être retouchée.", "La pureté sans la quantité : un flacon peut être pur à 99 % et ne contenir que la moitié de ce qui est annoncé.", "Une capture recadrée ou floue, où l'on ne voit ni le laboratoire, ni la date, ni le numéro.", "Un laboratoire introuvable, sans site ni moyen de vérifier, ou le nom de l'usine à la place du laboratoire."],
+    s5: "Vérifier un rapport en 30 secondes",
+    b5: [["Ouvrez le site du laboratoire", "Pour Janoshik : janoshik.com/verify. Passez toujours par l'adresse du laboratoire, pas par un lien envoyé par le vendeur."],
+         ["Entrez la clé du rapport", "Elle est imprimée sur le COA."],
+         ["Comparez", "Le rapport affiché par le laboratoire doit être identique à celui du vendeur : nom, pureté, quantité, date."],
+         ["Reliez au flacon", "Le numéro de lot du rapport doit être celui imprimé sur votre flacon. Si tout correspond, le rapport est authentique et c'est bien votre lot."]],
+    verify: "Vérifier sur le site de Janoshik ↗",
+    s6: "Notre règle : pas de rapport, pas de vente", s6p: "Chaque lot Novalyx est analysé par Janoshik, un laboratoire indépendant. Le numéro de lot est imprimé sur chaque flacon, et son rapport est publié sur la fiche du produit avec sa clé de vérification. Les tests ajoutés à une molécule ne sont jamais retirés aux lots suivants.",
+    ctaA: "Voir tous nos rapports", ctaC: "Voir le catalogue",
+    note: "Ce guide est un contenu éducatif sur la lecture des certificats d'analyse. Les produits Novalyx Research sont destinés exclusivement à la recherche en laboratoire, pas à l'usage humain ou vétérinaire.",
+  },
+  EN: {
+    eyebrow: "Free guide", h1: ["How to read a ", "COA", " (certificate of analysis) in 5 minutes"],
+    lead: "The certificate of analysis is the only proof of what is really inside a research peptide vial. Here is how to read it, verify it in 30 seconds and spot a fake report.",
+    s1: "What is a COA?", s1p: "COA stands for Certificate of Analysis. It is the report a laboratory writes after analysing a sample.",
+    b1: [["It covers ONE specific batch", "A COA only describes the sample sent to the laboratory. It proves nothing about another batch, even of the same product from the same seller."],
+         ["It answers three questions", "Identity: is it the right molecule? Purity: what share of the sample is that molecule? Quantity: how many milligrams are really in the vial?"],
+         ["Who issues it matters as much as what it says", "A report from an independent laboratory, verifiable on the lab's own website, is worth far more than one supplied by the factory itself."]],
+    s2: "The 5 lines to check, in order",
+    b2: [["The sample name", "It must match the product you are looking at, in the same format (for example 5 mg)."],
+         ["The batch or test number", "It must be the same as the one printed on the vial. Without a shared number, nothing links the report to the vial."],
+         ["Identity (mass spectrometry)", "The lab measures the molecule's mass and compares it with the expected mass. If they match, it is the right molecule."],
+         ["Purity (HPLC), in %", "HPLC separates the components of the sample. Purity is the share of the main peak: the closer to 100 %, the fewer impurities are detected."],
+         ["Measured quantity, in mg", "It tells you how much is really in the vial. A small difference is normal; a \"5 mg\" vial that measures 3 mg is a red flag."]],
+    s3: "A real example, line by line", s3p: "The Janoshik report of our latest GLP-3RT 5 mg batch, as published on the product page.",
+    rows: ["Sample", "Stated format", "Novalyx batch", "Laboratory", "Test no.", "Purity (HPLC)", "Measured quantity", "Report date", "Verification key"], indep: "independent",
+    s3c: "What we learn: the right molecule, purity above 99 %, and at least the stated quantity. Above all: anyone can verify it.",
+    s4: "6 signs of a doubtful report",
+    b4: ["No batch number, or a number that doesn't appear on the vial.", "The same report for every batch, or a report dated before the batch you are buying was made.", "No key or verification link at the laboratory: an image alone can be edited.", "Purity without quantity: a vial can be 99 % pure and contain only half of what is stated.", "A cropped or blurry screenshot where you can't see the lab, the date or the number.", "A laboratory you can't find, with no website or way to verify, or the factory's name instead of a lab."],
+    s5: "Verify a report in 30 seconds",
+    b5: [["Open the laboratory's website", "For Janoshik: janoshik.com/verify. Always go through the lab's own address, not a link sent by the seller."],
+         ["Enter the report key", "It is printed on the COA."],
+         ["Compare", "The report shown by the lab must be identical to the seller's: name, purity, quantity, date."],
+         ["Link it to the vial", "The batch number on the report must be the one printed on your vial. If everything matches, the report is genuine and it is your batch."]],
+    verify: "Verify on Janoshik's website ↗",
+    s6: "Our rule: no report, no sale", s6p: "Every Novalyx batch is analysed by Janoshik, an independent laboratory. The batch number is printed on every vial, and its report is published on the product page with its verification key. Tests added to a molecule are never removed from later batches.",
+    ctaA: "See all our reports", ctaC: "View the catalogue",
+    note: "This guide is educational content about reading certificates of analysis. Novalyx Research products are intended exclusively for laboratory research, not for human or veterinary use.",
+  },
+  DE: {
+    eyebrow: "Kostenloser Leitfaden", h1: ["So lesen Sie ein ", "COA", " (Analysezertifikat) in 5 Minuten"],
+    lead: "Das Analysezertifikat ist der einzige Nachweis dafür, was wirklich in einem Fläschchen mit Forschungspeptid steckt. So lesen Sie es, prüfen es in 30 Sekunden und erkennen einen gefälschten Bericht.",
+    s1: "Was ist ein COA?", s1p: "COA steht für Certificate of Analysis, Analysezertifikat. Es ist der Bericht, den ein Labor nach der Analyse einer Probe erstellt.",
+    b1: [["Es betrifft EINE bestimmte Charge", "Ein COA beschreibt nur die Probe, die an das Labor geschickt wurde. Für eine andere Charge beweist es nichts, selbst beim gleichen Produkt desselben Verkäufers."],
+         ["Es beantwortet drei Fragen", "Identität: Ist es das richtige Molekül? Reinheit: Welcher Anteil der Probe ist dieses Molekül? Menge: Wie viele Milligramm sind wirklich im Fläschchen?"],
+         ["Wer es ausstellt, zählt genauso viel wie der Inhalt", "Ein Bericht eines unabhängigen Labors, der auf dessen eigener Website überprüfbar ist, ist viel mehr wert als einer, den die Fabrik selbst liefert."]],
+    s2: "Die 5 Zeilen, auf die es ankommt – der Reihe nach",
+    b2: [["Der Probenname", "Er muss zum angesehenen Produkt passen, im gleichen Format (zum Beispiel 5 mg)."],
+         ["Die Chargen- oder Testnummer", "Sie muss mit der auf dem Fläschchen gedruckten übereinstimmen. Ohne gemeinsame Nummer verbindet nichts den Bericht mit dem Fläschchen."],
+         ["Die Identität (Massenspektrometrie)", "Das Labor misst die Masse des Moleküls und vergleicht sie mit der erwarteten Masse. Stimmen sie überein, ist es das richtige Molekül."],
+         ["Die Reinheit (HPLC), in %", "Die HPLC trennt die Bestandteile der Probe. Die Reinheit ist der Anteil des Hauptpeaks: Je näher an 100 %, desto weniger Verunreinigungen werden gefunden."],
+         ["Die gemessene Menge, in mg", "Sie zeigt, wie viel wirklich im Fläschchen ist. Eine kleine Abweichung ist normal; ein „5 mg“‑Fläschchen mit 3 mg wirft Fragen auf."]],
+    s3: "Ein echtes Beispiel, Zeile für Zeile", s3p: "Der Janoshik-Bericht unserer letzten Charge GLP-3RT 5 mg, wie er auf der Produktseite veröffentlicht ist.",
+    rows: ["Probe", "Angegebenes Format", "Novalyx-Charge", "Labor", "Test-Nr.", "Reinheit (HPLC)", "Gemessene Menge", "Berichtsdatum", "Prüfschlüssel"], indep: "unabhängig",
+    s3c: "Was wir daraus lernen: das richtige Molekül, eine Reinheit über 99 % und mindestens die angegebene Menge. Vor allem: Jeder kann es überprüfen.",
+    s4: "6 Warnzeichen für einen zweifelhaften Bericht",
+    b4: ["Keine Chargennummer oder eine Nummer, die nicht auf dem Fläschchen steht.", "Derselbe Bericht für alle Chargen oder ein Bericht, der älter ist als die Herstellung der gekauften Charge.", "Kein Schlüssel und kein Prüflink beim Labor: Ein Bild allein kann bearbeitet sein.", "Reinheit ohne Menge: Ein Fläschchen kann zu 99 % rein sein und nur die Hälfte der angegebenen Menge enthalten.", "Ein zugeschnittener oder unscharfer Screenshot, auf dem weder Labor, Datum noch Nummer zu sehen sind.", "Ein Labor, das nicht auffindbar ist, ohne Website oder Prüfmöglichkeit, oder der Name der Fabrik statt eines Labors."],
+    s5: "Einen Bericht in 30 Sekunden prüfen",
+    b5: [["Öffnen Sie die Website des Labors", "Für Janoshik: janoshik.com/verify. Gehen Sie immer über die Adresse des Labors, nicht über einen Link des Verkäufers."],
+         ["Geben Sie den Schlüssel des Berichts ein", "Er ist auf dem COA gedruckt."],
+         ["Vergleichen Sie", "Der vom Labor angezeigte Bericht muss mit dem des Verkäufers identisch sein: Name, Reinheit, Menge, Datum."],
+         ["Verbinden Sie ihn mit dem Fläschchen", "Die Chargennummer des Berichts muss die auf Ihrem Fläschchen sein. Stimmt alles überein, ist der Bericht echt und es ist Ihre Charge."]],
+    verify: "Auf der Website von Janoshik prüfen ↗",
+    s6: "Unsere Regel: kein Bericht, kein Verkauf", s6p: "Jede Novalyx-Charge wird von Janoshik analysiert, einem unabhängigen Labor. Die Chargennummer steht auf jedem Fläschchen, und der Bericht wird mit seinem Prüfschlüssel auf der Produktseite veröffentlicht. Einmal hinzugefügte Tests werden bei späteren Chargen nie wieder entfernt.",
+    ctaA: "Alle unsere Berichte ansehen", ctaC: "Zum Katalog",
+    note: "Dieser Leitfaden ist ein Bildungsinhalt zum Lesen von Analysezertifikaten. Die Produkte von Novalyx Research sind ausschließlich für die Laborforschung bestimmt, nicht für die Anwendung am Menschen oder Tier.",
+  },
+  NL: {
+    eyebrow: "Gratis gids", h1: ["Zo lees je een ", "COA", " (analysecertificaat) in 5 minuten"],
+    lead: "Het analysecertificaat is het enige bewijs van wat er echt in een flesje onderzoekspeptide zit. Zo lees je het, controleer je het in 30 seconden en herken je een vals rapport.",
+    s1: "Wat is een COA?", s1p: "COA staat voor Certificate of Analysis, analysecertificaat. Het is het rapport dat een laboratorium opstelt na de analyse van een monster.",
+    b1: [["Het gaat over ÉÉN specifieke batch", "Een COA beschrijft alleen het monster dat naar het laboratorium is gestuurd. Het bewijst niets voor een andere batch, zelfs niet van hetzelfde product van dezelfde verkoper."],
+         ["Het beantwoordt drie vragen", "Identiteit: is het de juiste molecule? Zuiverheid: welk deel van het monster is die molecule? Hoeveelheid: hoeveel milligram zit er echt in het flesje?"],
+         ["Wie het uitgeeft telt net zo zwaar als wat erin staat", "Een rapport van een onafhankelijk laboratorium, controleerbaar op de eigen website van het lab, is veel meer waard dan een rapport van de fabriek zelf."]],
+    s2: "De 5 regels om te bekijken, in volgorde",
+    b2: [["De naam van het monster", "Die moet overeenkomen met het product dat je bekijkt, in hetzelfde formaat (bijvoorbeeld 5 mg)."],
+         ["Het batch- of testnummer", "Het moet hetzelfde zijn als het nummer op het flesje. Zonder gemeenschappelijk nummer verbindt niets het rapport met het flesje."],
+         ["De identiteit (massaspectrometrie)", "Het lab meet de massa van de molecule en vergelijkt die met de verwachte massa. Komen ze overeen, dan is het de juiste molecule."],
+         ["De zuiverheid (HPLC), in %", "HPLC scheidt de bestanddelen van het monster. De zuiverheid is het aandeel van de hoofdpiek: hoe dichter bij 100 %, hoe minder onzuiverheden er gevonden worden."],
+         ["De gemeten hoeveelheid, in mg", "Die zegt hoeveel er echt in het flesje zit. Een klein verschil is normaal; een flesje van \"5 mg\" dat 3 mg meet roept vragen op."]],
+    s3: "Een echt voorbeeld, regel voor regel", s3p: "Het Janoshik-rapport van onze laatste batch GLP-3RT 5 mg, zoals gepubliceerd op de productpagina.",
+    rows: ["Monster", "Aangegeven formaat", "Novalyx-batch", "Laboratorium", "Testnr.", "Zuiverheid (HPLC)", "Gemeten hoeveelheid", "Rapportdatum", "Verificatiesleutel"], indep: "onafhankelijk",
+    s3c: "Wat we eruit halen: de juiste molecule, een zuiverheid boven 99 % en minstens de aangegeven hoeveelheid. En vooral: iedereen kan het controleren.",
+    s4: "6 signalen van een twijfelachtig rapport",
+    b4: ["Geen batchnummer, of een nummer dat niet op het flesje staat.", "Hetzelfde rapport voor elke batch, of een rapport dat ouder is dan de batch die je koopt.", "Geen sleutel of verificatielink bij het laboratorium: een afbeelding alleen kan bewerkt zijn.", "Zuiverheid zonder hoeveelheid: een flesje kan 99 % zuiver zijn en maar de helft bevatten van wat er staat.", "Een bijgesneden of wazige schermafbeelding waarop je het lab, de datum of het nummer niet ziet.", "Een laboratorium dat niet te vinden is, zonder website of manier om te controleren, of de naam van de fabriek in plaats van een lab."],
+    s5: "Een rapport controleren in 30 seconden",
+    b5: [["Open de website van het laboratorium", "Voor Janoshik: janoshik.com/verify. Ga altijd via het adres van het lab, niet via een link van de verkoper."],
+         ["Voer de sleutel van het rapport in", "Die staat op het COA gedrukt."],
+         ["Vergelijk", "Het rapport dat het lab toont moet identiek zijn aan dat van de verkoper: naam, zuiverheid, hoeveelheid, datum."],
+         ["Koppel het aan het flesje", "Het batchnummer op het rapport moet het nummer op jouw flesje zijn. Klopt alles, dan is het rapport echt en is het jouw batch."]],
+    verify: "Controleren op de website van Janoshik ↗",
+    s6: "Onze regel: geen rapport, geen verkoop", s6p: "Elke Novalyx-batch wordt geanalyseerd door Janoshik, een onafhankelijk laboratorium. Het batchnummer staat op elk flesje en het rapport wordt met zijn verificatiesleutel op de productpagina gepubliceerd. Toegevoegde tests worden bij latere batches nooit meer weggelaten.",
+    ctaA: "Bekijk al onze rapporten", ctaC: "Naar de catalogus",
+    note: "Deze gids is educatieve inhoud over het lezen van analysecertificaten. Producten van Novalyx Research zijn uitsluitend bedoeld voor laboratoriumonderzoek, niet voor gebruik bij mens of dier.",
+  },
+};
+const GuideCoaPage = ({ lang, go }) => {
+  const t = GUIDE_TXT[lang] || GUIDE_TXT.EN;
+  const c = COAS.glp3rt;
+  const num = (s) => (COMMA_LANGS.includes(lang) ? String(s).replace(".", ",") : String(s));
+  const d = c ? new Date(c.date + "T12:00:00Z").toLocaleDateString({ FR: "fr-FR", EN: "en-GB", DE: "de-DE", NL: "nl-NL" }[lang] || "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
+  const H2 = ({ n, children }) => <h2 className="h2" style={{ fontSize: "clamp(26px,4vw,38px)", margin: "64px 0 18px" }}><span className="mono muted" style={{ fontSize: 13, display: "block", marginBottom: 8, letterSpacing: ".12em" }}>{String(n).padStart(2, "0")}</span>{children}</h2>;
+  const card = { background: "var(--surface, #fff)", border: "1px solid var(--line)", borderRadius: 18, padding: "20px 22px" };
+  return (
+    <section className="sec" style={{ paddingTop: 56 }}>
+      <div className="wrap" style={{ maxWidth: 860 }}>
+        <div className="eyebrow" style={{ marginBottom: 14 }}>{t.eyebrow}</div>
+        <h1 className="display" style={{ fontSize: "clamp(34px,5.6vw,60px)" }}>{t.h1[0]}<em>{t.h1[1]}</em>{t.h1[2]}</h1>
+        <p className="lead" style={{ marginTop: 22 }}>{t.lead}</p>
+
+        <H2 n={1}>{t.s1}</H2>
+        <p style={{ fontSize: 16, lineHeight: 1.75, color: "var(--ink2)", margin: "0 0 18px" }}>{t.s1p}</p>
+        <div style={{ display: "grid", gap: 12 }}>{t.b1.map(([h, p]) => <div key={h} style={card}><h3 style={{ fontSize: 17, margin: "0 0 6px", fontWeight: 600 }}>{h}</h3><p style={{ margin: 0, fontSize: 15, lineHeight: 1.7, color: "var(--ink2)" }}>{p}</p></div>)}</div>
+
+        <H2 n={2}>{t.s2}</H2>
+        <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 12 }}>
+          {t.b2.map(([h, p], i) => <li key={h} style={{ ...card, display: "grid", gridTemplateColumns: "40px minmax(0,1fr)", gap: 14, alignItems: "start" }}><span style={{ width: 36, height: 36, borderRadius: 99, background: "var(--ink)", color: "#fff", display: "grid", placeItems: "center", fontWeight: 600 }}>{i + 1}</span><div><h3 style={{ fontSize: 17, margin: "4px 0 6px", fontWeight: 600 }}>{h}</h3><p style={{ margin: 0, fontSize: 15, lineHeight: 1.7, color: "var(--ink2)" }}>{p}</p></div></li>)}
+        </ol>
+
+        {c && <>
+          <H2 n={3}>{t.s3}</H2>
+          <p style={{ fontSize: 16, lineHeight: 1.75, color: "var(--ink2)", margin: "0 0 18px" }}>{t.s3p}</p>
+          <div style={{ ...card, padding: 0, overflow: "hidden" }}>
+            {[[t.rows[0], c.sample], [t.rows[1], c.size.replace("mg", " mg")], [t.rows[2], c.batch], [t.rows[3], "Janoshik (" + t.indep + ")"], [t.rows[4], c.task], [t.rows[5], num(c.purity) + "\u00a0%"], [t.rows[6], num(c.measured)], [t.rows[7], d], [t.rows[8], c.key]].map(([k, v], i) => (
+              <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "13px 22px", borderTop: i ? "1px solid var(--line)" : "none", fontSize: 15 }}><span className="muted">{k}</span><b style={{ fontWeight: 600, textAlign: "right", overflowWrap: "anywhere" }}>{v}</b></div>))}
+          </div>
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--ink2)", margin: "16px 0 0" }}>{t.s3c}</p>
+        </>}
+
+        <H2 n={4}>{t.s4}</H2>
+        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 10 }}>
+          {t.b4.map((p) => <li key={p} style={{ ...card, display: "grid", gridTemplateColumns: "28px minmax(0,1fr)", gap: 12, alignItems: "start", fontSize: 15, lineHeight: 1.65 }}><span style={{ width: 24, height: 24, borderRadius: 99, background: "#B3261E", color: "#fff", display: "grid", placeItems: "center", fontWeight: 700, fontSize: 14 }}>!</span><span>{p}</span></li>)}
+        </ul>
+
+        <H2 n={5}>{t.s5}</H2>
+        <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 12 }}>
+          {t.b5.map(([h, p], i) => <li key={h} style={{ ...card, display: "grid", gridTemplateColumns: "40px minmax(0,1fr)", gap: 14, alignItems: "start" }}><span style={{ width: 36, height: 36, borderRadius: 99, background: "var(--green, #7F2F51)", color: "#fff", display: "grid", placeItems: "center", fontWeight: 600 }}>{i + 1}</span><div><h3 style={{ fontSize: 17, margin: "4px 0 6px", fontWeight: 600 }}>{h}</h3><p style={{ margin: 0, fontSize: 15, lineHeight: 1.7, color: "var(--ink2)" }}>{p}{i === 1 && c ? " " + c.key : ""}</p></div></li>)}
+        </ol>
+        {c && <a className="link" href={c.url} target="_blank" rel="noopener noreferrer" style={{ marginTop: 14 }}>{t.verify}</a>}
+
+        <H2 n={6}>{t.s6}</H2>
+        <p style={{ fontSize: 16, lineHeight: 1.75, color: "var(--ink2)", margin: 0 }}>{t.s6p}</p>
+        <div style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
+          <PageLink className="btn btn-ink" to={ROUTES.coa} onGo={() => go("coa")}>{t.ctaA}</PageLink>
+          <PageLink className="btn btn-line" to={ROUTES.products} onGo={() => go("products", "All")}>{t.ctaC}</PageLink>
+        </div>
+        <div style={{ marginTop: 48 }}><GuideBox lang={lang} /></div>
+        <p className="muted" style={{ fontSize: 13, lineHeight: 1.6, marginTop: 28 }}>{t.note}</p>
+      </div>
+    </section>
+  );
+};
+
 const AboutPage = ({ go, lang }) => {
   const FR = lang === "FR";
   return (
@@ -5231,6 +5406,8 @@ const getSeo = (page, lang) => {
               : ["Our method | Novalyx Research", "Independent analyses, verifiable reports and batch traceability: the method of Novalyx Research, a French company based in Paris."],
     bitcoin: FR ? ["Payer en Bitcoin | Novalyx Research", "Comment payer votre commande en Bitcoin en trois étapes : acheter du Bitcoin, passer commande, envoyer le paiement. Montant facturé en euros."]
                 : ["Pay with Bitcoin | Novalyx Research", "How to pay for your order with Bitcoin in three steps: buy Bitcoin, place your order, send the payment. Billed in euros."],
+    guideCoa: FR ? ["Comment lire un COA de peptide (certificat d'analyse) | Novalyx", "Lire un certificat d'analyse (COA) de peptide en 5 minutes : identité, pureté HPLC, quantité, 6 signaux d'un faux rapport et vérification Janoshik en 30 s."]
+                 : ["How to read a peptide COA (certificate of analysis) | Novalyx", "Read a peptide certificate of analysis (COA) in 5 minutes: identity, HPLC purity, quantity, 6 signs of a fake report and Janoshik verification in 30 s."],
     faq: FR ? ["Questions fréquentes | Novalyx Research", "Livraison, paiement, analyses COA, conservation et conformité : réponses aux questions fréquentes sur Novalyx Research."]
             : ["Frequently asked questions | Novalyx Research", "Shipping, payment, COA analyses, storage and compliance: answers to frequently asked questions about Novalyx Research."],
     ambassador: FR ? ["Programme Ambassadeurs | Novalyx Research", "Rejoignez le programme ambassadeurs de Novalyx Research : un code personnel pour votre audience et une commission sur les ventes générées."]
@@ -5443,6 +5620,7 @@ export default function App({ initialPath } = {}) {
     veille: <VeillePage lang={lang} openProduct={openProduct} />,
     about: <AboutPage go={go} lang={lang} />,
     faq: <FAQPage lang={lang} go={go} />,
+    guideCoa: <GuideCoaPage lang={lang} go={go} />,
     ambassador: <AmbassadorPage lang={lang} />,
     contact: <ContactPage lang={lang} />,
     shipping: <ShippingPage lang={lang} />,

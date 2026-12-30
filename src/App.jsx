@@ -2837,6 +2837,7 @@ const Footer = ({ go, lang, onCookies }) => {
             <h4>Novalyx</h4>
             <PageLink className="fl" to={ROUTES.coa} onGo={() => go("coa")}>COA</PageLink>
             <PageLink className="fl" to={ROUTES.guideCoa} onGo={() => go("guideCoa")}>{FR ? "Lire un COA" : "How to read a COA"}</PageLink>
+            <PageLink className="fl" to={ROUTES.guideVendor} onGo={() => go("guideVendor")}>{FR ? "Vérifier un vendeur" : "How to check a seller"}</PageLink>
             <PageLink className="fl" to={ROUTES.learning} onGo={() => go("learning")}>{FR ? "Fiches composés" : "Compound notes"}</PageLink>
             <PageLink className="fl" to={ROUTES.veille} onGo={() => go("veille")}>{FR ? "Veille scientifique" : "Scientific watch"}</PageLink>
             <PageLink className="fl" to={ROUTES.about} onGo={() => go("about")}>{FR ? "Méthode" : "Method"}</PageLink>
@@ -3811,7 +3812,7 @@ const Home = ({ go, cur, openProduct, lang }) => {
 try { if (typeof window !== "undefined" && window.location.pathname === "/produit/retatrutide") window.history.replaceState(null, "", "/produit/glp3rt" + window.location.search + window.location.hash); } catch (e) {}   // ancien lien : on affiche la nouvelle adresse
 const ROUTES = { home: "/", products: "/catalogue", coa: "/analyses", learning: "/fiches-composes", veille: "/veille-scientifique", about: "/methode", faq: "/faq",
   ambassador: "/ambassadeurs", contact: "/contact", shipping: "/livraison", privacy: "/confidentialite", terms: "/cgv",
-  disclaimer: "/avertissement", bitcoin: "/payer-en-bitcoin", legal: "/mentions-legales", guideCoa: "/lire-un-coa" };
+  disclaimer: "/avertissement", bitcoin: "/payer-en-bitcoin", legal: "/mentions-legales", guideCoa: "/lire-un-coa", guideVendor: "/verifier-un-vendeur" };
 const ROUTING_OK = typeof window !== "undefined" && /(^|\.)novalyxresearch\.com$|\.vercel\.app$|^localhost$|^127\.0\.0\.1$/.test(window.location.hostname);
 const parsePath = (path) => {
   const clean = (path || "/").replace(/\/+$/, "") || "/";
@@ -4244,6 +4245,121 @@ const GuideCoaPage = ({ lang, go }) => {
 
         <H2 n={6}>{t.s6}</H2>
         <p style={{ fontSize: 16, lineHeight: 1.75, color: "var(--ink2)", margin: 0 }}>{t.s6p}</p>
+        <div style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
+          <PageLink className="btn btn-ink" to={ROUTES.coa} onGo={() => go("coa")}>{t.ctaA}</PageLink>
+          <PageLink className="btn btn-line" to={ROUTES.products} onGo={() => go("products", "All")}>{t.ctaC}</PageLink>
+        </div>
+        <PageLink className="link" to={ROUTES.guideVendor} onGo={() => go("guideVendor")} style={{ marginTop: 18 }}>{{ FR: "Guide suivant : vérifier un vendeur de peptides →", EN: "Next guide: how to check a peptide seller →", DE: "Nächster Leitfaden: einen Peptid-Verkäufer prüfen →", NL: "Volgende gids: een peptideverkoper controleren →" }[lang] || "Next guide: how to check a peptide seller →"}</PageLink>
+        <div style={{ marginTop: 48 }}><GuideBox lang={lang} /></div>
+        <p className="muted" style={{ fontSize: 13, lineHeight: 1.6, marginTop: 28 }}>{t.note}</p>
+      </div>
+    </section>
+  );
+};
+
+/* ─── GUIDE : VÉRIFIER UN VENDEUR DE PEPTIDES (page éducative) ─── */
+const VENDOR_TXT = {
+  FR: {
+    eyebrow: "Guide gratuit", h1: ["Comment ", "vérifier un vendeur", " de peptides avant d'acheter"],
+    lead: "Sur le marché des peptides de recherche, n'importe qui peut ouvrir une boutique en ligne. Voici les 7 vérifications à faire en 10 minutes avant de commander, et les signaux qui doivent vous faire fuir.",
+    s1: "Les 7 vérifications, dans l'ordre",
+    b1: [["Un rapport d'analyse pour chaque lot", "Le vendeur publie un COA par lot, pas un seul rapport pour tout. Le numéro de lot du rapport doit être imprimé sur le flacon que vous recevez."],
+         ["Un laboratoire indépendant, vérifiable", "Le rapport vient d'un laboratoire extérieur (et non de l'usine), et vous pouvez le retrouver sur le site de ce laboratoire avec une clé ou un numéro de test."],
+         ["Identité, pureté ET quantité", "Un rapport sérieux confirme la molécule, donne la pureté en % et la quantité réellement mesurée en mg. La pureté seule ne suffit pas."],
+         ["Une entreprise identifiable", "Mentions légales complètes, numéro d'immatriculation (SIRET en France), adresse e-mail professionnelle à son nom de domaine. Un vendeur sans identité n'a de comptes à rendre à personne."],
+         ["Un discours « recherche » cohérent", "Un vendeur sérieux présente ses produits comme réservés à la recherche en laboratoire, sans promesses de santé ni conseils d'utilisation. Les promesses miracles sont un mauvais signe."],
+         ["Des conditions de vente lisibles", "Conditions générales, délais d'expédition, suivi du colis, moyens de paiement et contact clairement indiqués avant la commande."],
+         ["Des prix cohérents", "Comparez le prix au milligramme. Un prix très en dessous de tous les autres cache souvent un produit sous-dosé ou un rapport qui ne correspond pas au lot."]],
+    s2: "6 signaux qui doivent vous faire fuir",
+    b2: ["Aucun rapport, ou « rapport disponible sur demande » sans jamais le montrer.", "Le même rapport affiché pour tous les produits ou tous les lots.", "Un rapport sans clé de vérification, ou introuvable sur le site du laboratoire.", "Aucune mention légale, aucun numéro d'entreprise, seulement une messagerie privée.", "Des promesses de résultats sur la santé ou le corps, ou des conseils de dosage.", "Une pression pour payer vite, par un moyen impossible à contester, sans conditions de vente."],
+    s3: "Comment Novalyx répond à chaque point", s3p: "Nous nous appliquons cette liste, point par point. Vous pouvez tout vérifier.",
+    rows: [["Rapport par lot", "Oui : un rapport Janoshik par lot, numéro de lot imprimé sur chaque flacon"], ["Laboratoire indépendant", "Janoshik Analytical, vérifiable sur son site avec la clé du rapport"], ["Identité, pureté, quantité", "Les trois figurent sur chaque rapport publié"], ["Entreprise identifiable", "Entreprise française, SIRET publié, contact à notre nom de domaine"], ["Usage recherche", "Produits réservés à la recherche en laboratoire, aucune allégation de santé"], ["Conditions de vente", "CGV, livraison suivie depuis Paris, carte bancaire ou Bitcoin"]],
+    ctaA: "Voir nos rapports d'analyse", ctaG: "Lire un COA en 5 minutes", ctaC: "Voir le catalogue",
+    note: "Ce guide est un contenu éducatif destiné aux acheteurs professionnels et aux laboratoires. Les produits Novalyx Research sont destinés exclusivement à la recherche en laboratoire, pas à l'usage humain ou vétérinaire.",
+  },
+  EN: {
+    eyebrow: "Free guide", h1: ["How to ", "check a peptide seller", " before you buy"],
+    lead: "In the research peptide market, anyone can open an online shop. Here are the 7 checks to make in 10 minutes before ordering, and the signs that should make you walk away.",
+    s1: "The 7 checks, in order",
+    b1: [["An analysis report for every batch", "The seller publishes one COA per batch, not a single report for everything. The batch number on the report must be printed on the vial you receive."],
+         ["An independent, verifiable laboratory", "The report comes from an outside laboratory (not the factory), and you can find it on that lab's website with a key or test number."],
+         ["Identity, purity AND quantity", "A serious report confirms the molecule, gives purity in % and the quantity actually measured in mg. Purity alone is not enough."],
+         ["An identifiable company", "Full legal notice, a company registration number, a business email on its own domain. A seller with no identity answers to no one."],
+         ["A consistent research-only message", "A serious seller presents its products as intended for laboratory research only, with no health promises or usage advice. Miracle claims are a bad sign."],
+         ["Clear terms of sale", "Terms and conditions, shipping times, parcel tracking, payment methods and contact clearly stated before you order."],
+         ["Consistent prices", "Compare the price per milligram. A price far below everyone else's often hides an under-dosed product or a report that doesn't match the batch."]],
+    s2: "6 signs that should make you walk away",
+    b2: ["No report, or \"report available on request\" that is never shown.", "The same report shown for every product or every batch.", "A report with no verification key, or that can't be found on the lab's website.", "No legal notice, no company number, only a private messaging account.", "Promises of health or body results, or dosing advice.", "Pressure to pay quickly, by a method you can't dispute, with no terms of sale."],
+    s3: "How Novalyx answers each point", s3p: "We apply the list above to ourselves. You can check everything.",
+    rows: [["Report per batch", "Yes: one Janoshik report per batch, batch number printed on every vial"], ["Independent laboratory", "Janoshik Analytical, verifiable on its website with the report key"], ["Identity, purity, quantity", "All three appear on every published report"], ["Identifiable company", "French company, published SIRET number, contact on our own domain"], ["Research use", "Products for laboratory research only, no health claims"], ["Terms of sale", "Terms and conditions, tracked shipping from Paris, card or Bitcoin"]],
+    ctaA: "See our analysis reports", ctaG: "Read a COA in 5 minutes", ctaC: "View the catalogue",
+    note: "This guide is educational content for professional buyers and laboratories. Novalyx Research products are intended exclusively for laboratory research, not for human or veterinary use.",
+  },
+  DE: {
+    eyebrow: "Kostenloser Leitfaden", h1: ["So ", "prüfen Sie einen Peptid-Verkäufer", " vor dem Kauf"],
+    lead: "Auf dem Markt für Forschungspeptide kann jeder einen Onlineshop eröffnen. Hier sind die 7 Prüfungen, die Sie in 10 Minuten vor einer Bestellung machen sollten, und die Warnzeichen, bei denen Sie besser verzichten.",
+    s1: "Die 7 Prüfungen der Reihe nach",
+    b1: [["Ein Analysebericht für jede Charge", "Der Verkäufer veröffentlicht ein COA pro Charge, nicht einen einzigen Bericht für alles. Die Chargennummer des Berichts muss auf dem Fläschchen stehen, das Sie erhalten."],
+         ["Ein unabhängiges, überprüfbares Labor", "Der Bericht stammt von einem externen Labor (nicht von der Fabrik), und Sie finden ihn auf dessen Website mit einem Schlüssel oder einer Testnummer."],
+         ["Identität, Reinheit UND Menge", "Ein seriöser Bericht bestätigt das Molekül, nennt die Reinheit in % und die tatsächlich gemessene Menge in mg. Reinheit allein genügt nicht."],
+         ["Ein identifizierbares Unternehmen", "Vollständiges Impressum, Handelsregister- bzw. Firmennummer, geschäftliche E-Mail-Adresse auf der eigenen Domain. Ein Verkäufer ohne Identität muss niemandem Rechenschaft ablegen."],
+         ["Eine stimmige Forschungsausrichtung", "Ein seriöser Verkäufer stellt seine Produkte als ausschließlich für die Laborforschung bestimmt dar, ohne Gesundheitsversprechen oder Anwendungshinweise. Wunderversprechen sind ein schlechtes Zeichen."],
+         ["Klare Verkaufsbedingungen", "AGB, Versandzeiten, Sendungsverfolgung, Zahlungsarten und Kontakt sind vor der Bestellung klar angegeben."],
+         ["Stimmige Preise", "Vergleichen Sie den Preis pro Milligramm. Ein Preis weit unter allen anderen verbirgt oft ein unterdosiertes Produkt oder einen Bericht, der nicht zur Charge passt."]],
+    s2: "6 Warnzeichen, bei denen Sie verzichten sollten",
+    b2: ["Kein Bericht oder ein „Bericht auf Anfrage“, der nie gezeigt wird.", "Derselbe Bericht für alle Produkte oder alle Chargen.", "Ein Bericht ohne Prüfschlüssel oder einer, der auf der Website des Labors nicht zu finden ist.", "Kein Impressum, keine Firmennummer, nur ein privater Messenger-Kontakt.", "Versprechen zu Gesundheit oder Körper oder Dosierungshinweise.", "Druck, schnell zu zahlen, über ein nicht anfechtbares Zahlungsmittel und ohne Verkaufsbedingungen."],
+    s3: "Wie Novalyx jeden Punkt erfüllt", s3p: "Wir wenden die obige Liste auf uns selbst an. Sie können alles überprüfen.",
+    rows: [["Bericht pro Charge", "Ja: ein Janoshik-Bericht pro Charge, Chargennummer auf jedem Fläschchen"], ["Unabhängiges Labor", "Janoshik Analytical, mit dem Schlüssel des Berichts auf seiner Website überprüfbar"], ["Identität, Reinheit, Menge", "Alle drei stehen in jedem veröffentlichten Bericht"], ["Identifizierbares Unternehmen", "Französisches Unternehmen, veröffentlichte SIRET-Nummer, Kontakt auf unserer eigenen Domain"], ["Forschungszweck", "Produkte nur für die Laborforschung, keine Gesundheitsaussagen"], ["Verkaufsbedingungen", "AGB, verfolgter Versand aus Paris, Karte oder Bitcoin"]],
+    ctaA: "Unsere Analyseberichte ansehen", ctaG: "Ein COA in 5 Minuten lesen", ctaC: "Zum Katalog",
+    note: "Dieser Leitfaden ist ein Bildungsinhalt für gewerbliche Käufer und Labore. Die Produkte von Novalyx Research sind ausschließlich für die Laborforschung bestimmt, nicht für die Anwendung am Menschen oder Tier.",
+  },
+  NL: {
+    eyebrow: "Gratis gids", h1: ["Zo ", "controleer je een peptideverkoper", " voordat je koopt"],
+    lead: "Op de markt voor onderzoekspeptiden kan iedereen een webshop openen. Dit zijn de 7 controles die je in 10 minuten doet voordat je bestelt, en de signalen waarbij je beter afhaakt.",
+    s1: "De 7 controles, in volgorde",
+    b1: [["Een analyserapport voor elke batch", "De verkoper publiceert één COA per batch, niet één rapport voor alles. Het batchnummer op het rapport moet op het flesje staan dat je ontvangt."],
+         ["Een onafhankelijk, controleerbaar laboratorium", "Het rapport komt van een extern laboratorium (niet van de fabriek), en je vindt het terug op de website van dat lab met een sleutel of testnummer."],
+         ["Identiteit, zuiverheid ÉN hoeveelheid", "Een serieus rapport bevestigt de molecule, geeft de zuiverheid in % en de echt gemeten hoeveelheid in mg. Zuiverheid alleen is niet genoeg."],
+         ["Een herkenbaar bedrijf", "Volledige wettelijke vermeldingen, een bedrijfsregistratienummer, een zakelijk e-mailadres op het eigen domein. Een verkoper zonder identiteit hoeft aan niemand verantwoording af te leggen."],
+         ["Een consequente onderzoeksboodschap", "Een serieuze verkoper presenteert zijn producten als uitsluitend bedoeld voor laboratoriumonderzoek, zonder gezondheidsbeloften of gebruiksadvies. Wonderbeloften zijn een slecht teken."],
+         ["Duidelijke verkoopvoorwaarden", "Algemene voorwaarden, verzendtijden, track & trace, betaalmethoden en contact staan duidelijk vermeld vóór de bestelling."],
+         ["Logische prijzen", "Vergelijk de prijs per milligram. Een prijs ver onder die van alle anderen verbergt vaak een onderdoseerd product of een rapport dat niet bij de batch hoort."]],
+    s2: "6 signalen om af te haken",
+    b2: ["Geen rapport, of een \"rapport op aanvraag\" dat nooit getoond wordt.", "Hetzelfde rapport voor alle producten of alle batches.", "Een rapport zonder verificatiesleutel, of dat niet op de website van het lab te vinden is.", "Geen wettelijke vermeldingen, geen bedrijfsnummer, alleen een privéberichtenaccount.", "Beloften over gezondheid of lichaam, of doseringsadvies.", "Druk om snel te betalen, met een betaalmiddel dat je niet kunt betwisten, zonder verkoopvoorwaarden."],
+    s3: "Hoe Novalyx elk punt invult", s3p: "We passen de lijst hierboven op onszelf toe. Je kunt alles controleren.",
+    rows: [["Rapport per batch", "Ja: één Janoshik-rapport per batch, batchnummer op elk flesje"], ["Onafhankelijk laboratorium", "Janoshik Analytical, controleerbaar op zijn website met de sleutel van het rapport"], ["Identiteit, zuiverheid, hoeveelheid", "Alle drie staan op elk gepubliceerd rapport"], ["Herkenbaar bedrijf", "Frans bedrijf, gepubliceerd SIRET-nummer, contact op ons eigen domein"], ["Onderzoeksgebruik", "Producten alleen voor laboratoriumonderzoek, geen gezondheidsclaims"], ["Verkoopvoorwaarden", "Algemene voorwaarden, verzending met track & trace vanuit Parijs, kaart of Bitcoin"]],
+    ctaA: "Bekijk onze analyserapporten", ctaG: "Een COA lezen in 5 minuten", ctaC: "Naar de catalogus",
+    note: "Deze gids is educatieve inhoud voor professionele kopers en laboratoria. Producten van Novalyx Research zijn uitsluitend bedoeld voor laboratoriumonderzoek, niet voor gebruik bij mens of dier.",
+  },
+};
+const GuideVendorPage = ({ lang, go }) => {
+  const t = VENDOR_TXT[lang] || VENDOR_TXT.EN;
+  const H2 = ({ n, children }) => <h2 className="h2" style={{ fontSize: "clamp(26px,4vw,38px)", margin: "64px 0 18px" }}><span className="mono muted" style={{ fontSize: 13, display: "block", marginBottom: 8, letterSpacing: ".12em" }}>{String(n).padStart(2, "0")}</span>{children}</h2>;
+  const card = { background: "var(--surface, #fff)", border: "1px solid var(--line)", borderRadius: 18, padding: "20px 22px" };
+  return (
+    <section className="sec" style={{ paddingTop: 56 }}>
+      <div className="wrap" style={{ maxWidth: 860 }}>
+        <div className="eyebrow" style={{ marginBottom: 14 }}>{t.eyebrow}</div>
+        <h1 className="display" style={{ fontSize: "clamp(34px,5.6vw,60px)" }}>{t.h1[0]}<em>{t.h1[1]}</em>{t.h1[2]}</h1>
+        <p className="lead" style={{ marginTop: 22 }}>{t.lead}</p>
+
+        <H2 n={1}>{t.s1}</H2>
+        <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 12 }}>
+          {t.b1.map(([h, p], i) => <li key={h} style={{ ...card, display: "grid", gridTemplateColumns: "40px minmax(0,1fr)", gap: 14, alignItems: "start" }}><span style={{ width: 36, height: 36, borderRadius: 99, background: "var(--ink)", color: "#fff", display: "grid", placeItems: "center", fontWeight: 600 }}>{i + 1}</span><div><h3 style={{ fontSize: 17, margin: "4px 0 6px", fontWeight: 600 }}>{h}</h3><p style={{ margin: 0, fontSize: 15, lineHeight: 1.7, color: "var(--ink2)" }}>{p}</p></div></li>)}
+        </ol>
+        <PageLink className="link" to={ROUTES.guideCoa} onGo={() => go("guideCoa")} style={{ marginTop: 14 }}>{t.ctaG} →</PageLink>
+
+        <H2 n={2}>{t.s2}</H2>
+        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 10 }}>
+          {t.b2.map((p) => <li key={p} style={{ ...card, display: "grid", gridTemplateColumns: "28px minmax(0,1fr)", gap: 12, alignItems: "start", fontSize: 15, lineHeight: 1.65 }}><span style={{ width: 24, height: 24, borderRadius: 99, background: "#B3261E", color: "#fff", display: "grid", placeItems: "center", fontWeight: 700, fontSize: 14 }}>!</span><span>{p}</span></li>)}
+        </ul>
+
+        <H2 n={3}>{t.s3}</H2>
+        <p style={{ fontSize: 16, lineHeight: 1.75, color: "var(--ink2)", margin: "0 0 18px" }}>{t.s3p}</p>
+        <div style={{ ...card, padding: 0, overflow: "hidden" }}>
+          {t.rows.map(([k, v], i) => (
+            <div key={k} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.6fr)", gap: 16, padding: "14px 22px", borderTop: i ? "1px solid var(--line)" : "none", fontSize: 15, lineHeight: 1.6 }}><b style={{ fontWeight: 600 }}>{k}</b><span style={{ color: "var(--ink2)" }}>✓ {v}</span></div>))}
+        </div>
         <div style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
           <PageLink className="btn btn-ink" to={ROUTES.coa} onGo={() => go("coa")}>{t.ctaA}</PageLink>
           <PageLink className="btn btn-line" to={ROUTES.products} onGo={() => go("products", "All")}>{t.ctaC}</PageLink>
@@ -5406,6 +5522,8 @@ const getSeo = (page, lang) => {
               : ["Our method | Novalyx Research", "Independent analyses, verifiable reports and batch traceability: the method of Novalyx Research, a French company based in Paris."],
     bitcoin: FR ? ["Payer en Bitcoin | Novalyx Research", "Comment payer votre commande en Bitcoin en trois étapes : acheter du Bitcoin, passer commande, envoyer le paiement. Montant facturé en euros."]
                 : ["Pay with Bitcoin | Novalyx Research", "How to pay for your order with Bitcoin in three steps: buy Bitcoin, place your order, send the payment. Billed in euros."],
+    guideVendor: FR ? ["Comment vérifier un vendeur de peptides avant d'acheter | Novalyx", "Les 7 vérifications à faire avant d'acheter des peptides de recherche : rapport par lot, laboratoire indépendant, entreprise identifiable, et 6 signaux d'alerte."]
+                    : ["How to check a peptide seller before you buy | Novalyx", "The 7 checks to make before buying research peptides: a report per batch, an independent lab, an identifiable company, and 6 warning signs."],
     guideCoa: FR ? ["Comment lire un COA de peptide (certificat d'analyse) | Novalyx", "Lire un certificat d'analyse (COA) de peptide en 5 minutes : identité, pureté HPLC, quantité, 6 signaux d'un faux rapport et vérification Janoshik en 30 s."]
                  : ["How to read a peptide COA (certificate of analysis) | Novalyx", "Read a peptide certificate of analysis (COA) in 5 minutes: identity, HPLC purity, quantity, 6 signs of a fake report and Janoshik verification in 30 s."],
     faq: FR ? ["Questions fréquentes | Novalyx Research", "Livraison, paiement, analyses COA, conservation et conformité : réponses aux questions fréquentes sur Novalyx Research."]
@@ -5621,6 +5739,7 @@ export default function App({ initialPath } = {}) {
     about: <AboutPage go={go} lang={lang} />,
     faq: <FAQPage lang={lang} go={go} />,
     guideCoa: <GuideCoaPage lang={lang} go={go} />,
+    guideVendor: <GuideVendorPage lang={lang} go={go} />,
     ambassador: <AmbassadorPage lang={lang} />,
     contact: <ContactPage lang={lang} />,
     shipping: <ShippingPage lang={lang} />,

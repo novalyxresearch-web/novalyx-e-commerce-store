@@ -87,5 +87,19 @@ ${routes.filter((r) => !NOINDEX.has(r)).map((r) => `  <url><loc>${SITE}${r === "
 </urlset>
 `;
 fs.writeFileSync(path.join(DIST, "sitemap.xml"), sitemap);
+/* IndexNow : à chaque mise en ligne (production Vercel), on prévient Bing, ChatGPT/Copilot, Yandex… que les pages ont changé.
+   La clé est publiée dans public/<clé>.txt. Une erreur ici ne bloque jamais la mise en ligne. */
+const INDEXNOW_KEY = "53fa60a07357d4430576423c5ea1ef65";
+if (process.env.VERCEL_ENV === "production") {
+  try {
+    const host = new URL(SITE).host;
+    const r = await fetch("https://api.indexnow.org/indexnow", {
+      method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({ host, key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: routes.filter((r) => !NOINDEX.has(r)).map((r) => SITE + (r === "/" ? "/" : r)) }),
+      signal: AbortSignal.timeout(8000),
+    });
+    console.log("IndexNow :", r.status);
+  } catch (e) { console.log("IndexNow ignoré :", e.message); }
+}
 fs.rmSync(path.resolve("dist-ssr"), { recursive: true, force: true });
 console.log(`prerender : ${n} pages + sitemap.xml`);

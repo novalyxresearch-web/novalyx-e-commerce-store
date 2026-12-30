@@ -1720,7 +1720,7 @@ const BATCH_TESTS_EN = "Per-batch COA (Janoshik): identity, purity, net content.
 const KIT_SIZE = 10;
 const LAB_VERIFY = "https://janoshik.com/verify/";   // page de vérification des rapports du laboratoire (Janoshik)
 const WHOLESALE = {
-  glp3rt:    { "5mg": 100, "10mg": 140 },
+  glp3rt:    { "5mg": 150, "10mg": 220 },
   ghk:       { "50mg": 140 },
   motsc:     { "10mg": 180 },
   bpc157:    { "10mg": 160 },
@@ -2733,6 +2733,8 @@ const Vial = ({ name, size, tone = "#7F2F51", h = 180 }) => {
 const PageLink = ({ to, onGo, children, className, ...rest }) => (
   <a href={to} className={className ? className + " pl" : undefined} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return; e.preventDefault(); onGo(); }} {...rest}>{children}</a>
 );
+/* Mot avec trait d'union (TRIPLE-RÉCEPTEUR) jamais coupé en fin de ligne. */
+const noCut = (t) => String(t || "").split(/(\s+)/).map((w, i) => w.includes("-") ? <span key={i} style={{ whiteSpace: "nowrap" }}>{w}</span> : w);
 const prodHref = (p) => "/produit/" + encodeURIComponent(p.id);
 
 const NAV_ITEMS = [
@@ -3212,7 +3214,7 @@ const ProductModal = ({ p, cur, onAdd, onOpenCart, onClose, lang }) => {
           <div className="modal-vial" style={{ flexDirection: "column", gap: 10 }}><button className="zoom-btn" onClick={() => setZoom(true)} aria-label={FR ? "Agrandir la photo" : "Enlarge the photo"}><ProductPhoto p={p} size={v.size} h={300} eager /><span className="zoom-hint" aria-hidden="true">⤢</span></button>{zoom && <PhotoZoom p={p} size={v.size} lang={lang} onClose={() => setZoom(false)} />}<div style={{ fontSize: 11.5, lineHeight: 1.45, color: "var(--mute)", textAlign: "center", maxWidth: 300 }}>{lang === "FR" ? "Visuel du produit. Le numéro de lot figure sur chaque flacon livré." : "Product visual. The batch number is printed on every vial shipped."}</div></div>
           <div className="modal-body">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
-              <span className="tag">{tp(lang, p.category)} · {tp(lang, p.tag)}</span>
+              <span className="tag">{noCut(tp(lang, p.category))} · {noCut(tp(lang, p.tag))}</span>
               <button className="x" onClick={onClose} aria-label={FR ? "Fermer" : "Close"}>✕</button>
             </div>
             <h1 className="h2" style={{ fontSize: 40, margin: "6px 0 14px" }}>{pn(p)}</h1>

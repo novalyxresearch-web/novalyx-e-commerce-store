@@ -3128,9 +3128,8 @@ const GuideBox = ({ lang }) => {
   );
 };
 
-/* « Me prévenir » proposé uniquement sur ces formats (les autres affichent juste « À venir », sans formulaire). */
-const NOTIFY_FORMATS = { glp3rt: ["5mg"], ghk: ["50mg"] };
-const NOTIFY_ON = (p, size) => (NOTIFY_FORMATS[p.id] || []).includes(size);
+/* « Me prévenir » proposé sur tous les formats à venir (pas encore commandables) : les inscriptions montrent quelle molécule lancer ensuite. */
+const NOTIFY_ON = (p, size) => !orderable(p, size);
 
 /* ─── « ME PRÉVENIR » : e-mail laissé sur un produit à venir (envoyé à /api/alert) ─── */
 const NotifyBox = ({ p, v, FR, lang }) => {

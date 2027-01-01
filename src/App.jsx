@@ -3238,7 +3238,7 @@ const ProductModal = ({ p, cur, onAdd, onOpenCart, onClose, lang }) => {
 
             {CONFIG.BTC_ON && can && (
               <div className={"ship-note" + (inStock(p, v.size) ? " ok" : "")}>
-                {inStock(p, v.size) ? (lowStock(p, v.size, FR) || (FR ? "En stock" : "In stock")) + (FR ? " · expédié sous 24 h en Île-de-France, 3 à 4 jours en France métropolitaine" : " · ships within 24 h in Île-de-France, 3–4 days in mainland France") : (FR ? "Précommande · expédition dès l'arrivée du lot (environ 1 semaine) · lot analysé par un laboratoire indépendant avant expédition" : "Pre-order · ships when the batch arrives (about 1 week) · batch analysed by an independent laboratory before shipping")}
+                {inStock(p, v.size) ? (lowStock(p, v.size, FR) || (FR ? "En stock" : "In stock")) + (FR ? " · expédition sous 24 h · livraison en 2 à 3 jours en France" : " · ships within 24 h · 2–3 day delivery in France") : (FR ? "Précommande · expédition dès l'arrivée du lot (environ 1 semaine) · lot analysé par un laboratoire indépendant avant expédition" : "Pre-order · ships when the batch arrives (about 1 week) · batch analysed by an independent laboratory before shipping")}
                 {!inStock(p, v.size) && minQty(p, v.size) > 1 ? (FR ? ` · format recherche : ${minQty(p, v.size)} flacons minimum (−${Math.round(qtyDiscount(minQty(p, v.size), v.size, p.id, v.price) * 100)} %)` : ` · research format: ${minQty(p, v.size)} vials minimum (−${Math.round(qtyDiscount(minQty(p, v.size), v.size, p.id, v.price) * 100)} %)`) : ""}
               </div>
             )}
@@ -3501,7 +3501,7 @@ const Cart = ({ cart, cur, onClose, onRemove, lang }) => {
                 )}
                 <div className="spec" style={{ borderBottom: "none" }}><span><b>Total</b></span><span style={{ fontFamily: "var(--serif)", fontSize: 24 }}>{price(grand, cur, lang)}</span></div>
                 <p className="muted" style={{ fontSize: 12, margin: "6px 0 14px" }}>
-                  {FR ? "En stock · 24 h en Île-de-France · 3 à 4 jours en France métropolitaine" : "In stock · 24 h in Île-de-France · 3–4 days in mainland France"}
+                  {FR ? "En stock · expédition sous 24 h · livraison en 2 à 3 jours en France" : "In stock · ships within 24 h · 2–3 day delivery in France"}
                 </p>
                 {acks}
                 {(
@@ -3545,7 +3545,7 @@ const Cart = ({ cart, cur, onClose, onRemove, lang }) => {
                 </>)}
               </>) : (<>
               <p className="muted" style={{ fontSize: 12, marginBottom: 16 }}>
-                {FR ? "Kits en stock : 24 h en Île-de-France, 3 à 4 jours en France métropolitaine" : "Kits in stock: 24 h in Île-de-France, 3–4 days in mainland France"}
+                {FR ? "Kits en stock : expédition sous 24 h, livraison en 2 à 3 jours en France" : "Kits in stock: ships within 24 h, 2–3 day delivery in France"}
                 {shipEst !== null && <> · <b>{FR ? "Livraison : " : "Shipping: "}{shipEst === 0 ? (FR ? "offerte" : "free") : eur(shipEst)}</b></>}
               </p>
               {acks}
@@ -3687,7 +3687,7 @@ const Home = ({ go, cur, openProduct, lang }) => {
             [FR ? "Entreprise" : "Company", FR ? "Française · SIRET 898 509 369" : "French · SIRET 898 509 369"],
             [FR ? "Analyses" : "Analyses", FR ? `GLP-3RT : ${pct(COAS.glp3rt.purity, lang)} · Janoshik, clé publique` : `GLP-3RT: ${pct(COAS.glp3rt.purity, lang)} · Janoshik`],
             [FR ? "Paiement" : "Payment", CONFIG.BTC_ON ? (CONFIG.CARD_ON ? (CONFIG.TRANSFER_ON ? (FR ? "Carte, Bitcoin ou virement" : "Card, Bitcoin or bank transfer") : (FR ? "Carte bancaire ou Bitcoin" : "Card or Bitcoin")) : (FR ? "Bitcoin, facturé en euros" : "Bitcoin, billed in euros")) : (FR ? "Stripe, carte bancaire" : "Stripe, card")],
-            [FR ? "Expédition" : "Shipping", CONFIG.BTC_ON ? (FR ? "En stock : 24 h en Île-de-France, 3 à 4 jours en France" : "In stock: 24 h Île-de-France, 3–4 days France") : (FR ? "Sous 24 h, suivie, emballage neutre" : "Within 24 h, tracked, plain packaging")],
+            [FR ? "Expédition" : "Shipping", CONFIG.BTC_ON ? (FR ? "Sous 24 h · livraison en 2 à 3 jours en France" : "Within 24 h · 2–3 day delivery in France") : (FR ? "Sous 24 h, suivie, emballage neutre" : "Within 24 h, tracked, plain packaging")],
           ].map(([k, v]) => <div className={"fact" + (String(v).includes("@") ? " fact-wide" : "")} key={k}><div className="fact-k">{k}</div><div className="fact-v">{keepWords(v)}</div></div>)}
         </div>
       </div>
@@ -3855,7 +3855,7 @@ const ProductsPage = ({ cur, openProduct, initialFilter, setProductFilter, lang,
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={FR ? "Rechercher un composé (ex. BPC-157, Semax…)" : "Search a compound (e.g. BPC-157, Semax…)"} aria-label={FR ? "Rechercher un composé" : "Search a compound"} />
           {q && <span className="search-n">{list.length} {FR ? (list.length > 1 ? "résultats" : "résultat") : (list.length === 1 ? "result" : "results")}</span>}
         </div>
-        {WS && <div className="ws-band" style={{ margin: "-10px 0 26px" }}><span><b>{FR ? "Vente en gros : 1 kit = 10 flacons." : "Wholesale: 1 kit = 10 vials."}</b> {FR ? "Les prix affichés sont ceux du kit entier. Kits en stock : expédition 24 h en Île-de-France, 3 à 4 jours en France métropolitaine." : "Prices shown are for the whole kit. Kits in stock ship within 24 h in Île-de-France, 3–4 days in mainland France."}</span></div>}
+        {WS && <div className="ws-band" style={{ margin: "-10px 0 26px" }}><span><b>{FR ? "Vente en gros : 1 kit = 10 flacons." : "Wholesale: 1 kit = 10 vials."}</b> {FR ? "Les prix affichés sont ceux du kit entier. Kits en stock : expédition sous 24 h, livraison en 2 à 3 jours en France." : "Prices shown are for the whole kit. Kits in stock ship within 24 h, with 2–3 day delivery in France."}</span></div>}
         {!WS && <a href={FR ? "/novalyx-catalogue.pdf" : "/novalyx-catalogue-en.pdf"} download style={{ display: "inline-block", margin: "-14px 0 26px", fontSize: 14, fontWeight: 600, color: "var(--green)", textDecoration: "underline" }}>{FR ? "Télécharger le catalogue et les tarifs (PDF)" : "Download the catalogue and price list (PDF)"}</a>}
         {!nq && <div className="filters">
           <button className={`fchip ${filter === "All" ? "on" : ""}`} onClick={() => change("All")}>{FR ? "Tout" : "All"} ({PRODUCTS.length})</button>
@@ -5845,9 +5845,10 @@ export default function App({ initialPath } = {}) {
 const XL_DE = {
 "In-stock kits ship within {#} h of payment confirmation, then arrive in {#}–{#} days in France. You get a confirmation email, then your tracking number.": "Lagernde Kits werden innerhalb von {#} h nach Zahlungsbestätigung versendet und kommen in {#}–{#} Tagen in Frankreich an. Sie erhalten eine Bestätigungs-E-Mail und dann Ihre Sendungsnummer.",
 "You receive a confirmation email as soon as your payment is approved, then an email on dispatch with your tracking number.": "Sie erhalten eine Bestätigungs-E-Mail, sobald Ihre Zahlung bestätigt ist, und beim Versand eine E-Mail mit Ihrer Sendungsnummer.",
-"In stock: {#} h Île-de-France, {#}–{#} days France": "Auf Lager: {#} h Île-de-France, {#}–{#} Tage Frankreich",
-"Kits in stock: {#} h in Île-de-France, {#}–{#} days in mainland France": "Kits auf Lager: {#} h in der Île-de-France, {#}–{#} Tage im französischen Festland",
-"In stock · {#} h in Île-de-France · {#}–{#} days in mainland France": "Auf Lager · {#} h in der Île-de-France · {#}–{#} Tage im französischen Festland",
+"Within {#} h · {#}–{#} day delivery in France": "Innerhalb von {#} h · Lieferung in {#}–{#} Tagen in Frankreich",
+"Kits in stock: ships within {#} h, {#}–{#} day delivery in France": "Kits auf Lager: Versand innerhalb von {#} h, Lieferung in {#}–{#} Tagen in Frankreich",
+"Prices shown are for the whole kit. Kits in stock ship within {#} h, with {#}–{#} day delivery in France.": "Die angezeigten Preise gelten für das ganze Kit. Kits auf Lager werden innerhalb von {#} h versandt, Lieferung in {#}–{#} Tagen in Frankreich.",
+"Wholesale: {#} kit = {#} vials.": "Großhandel: {#} Kit = {#} Fläschchen.",
   "−{#}% when you pay with Bitcoin": "−{#} % bei Zahlung mit Bitcoin",
   "−{#}% when you pay with Bitcoin, applied at checkout.": "−{#} % bei Zahlung mit Bitcoin, wird an der Kasse abgezogen.",
   "Pay with Bitcoin: −{#}% on your order": "Mit Bitcoin zahlen: −{#} % auf Ihre Bestellung",
@@ -6740,9 +6741,10 @@ const XL_DE = {
 const XL_NL = {
 "In-stock kits ship within {#} h of payment confirmation, then arrive in {#}–{#} days in France. You get a confirmation email, then your tracking number.": "Kits op voorraad worden binnen {#} u na bevestiging van de betaling verzonden en komen in {#}–{#} dagen aan in Frankrijk. U ontvangt een bevestigingsmail en daarna uw trackingnummer.",
 "You receive a confirmation email as soon as your payment is approved, then an email on dispatch with your tracking number.": "U ontvangt een bevestigingsmail zodra uw betaling is goedgekeurd, en bij verzending een e-mail met uw trackingnummer.",
-"In stock: {#} h Île-de-France, {#}–{#} days France": "Op voorraad: {#} u Île-de-France, {#}–{#} dagen Frankrijk",
-"Kits in stock: {#} h in Île-de-France, {#}–{#} days in mainland France": "Kits op voorraad: {#} u in Île-de-France, {#}–{#} dagen in Frankrijk (vasteland)",
-"In stock · {#} h in Île-de-France · {#}–{#} days in mainland France": "Op voorraad · {#} u in Île-de-France · {#}–{#} dagen in Frankrijk (vasteland)",
+"Within {#} h · {#}–{#} day delivery in France": "Binnen {#} u · levering in {#}–{#} dagen in Frankrijk",
+"Kits in stock: ships within {#} h, {#}–{#} day delivery in France": "Kits op voorraad: verzending binnen {#} u, levering in {#}–{#} dagen in Frankrijk",
+"Prices shown are for the whole kit. Kits in stock ship within {#} h, with {#}–{#} day delivery in France.": "De getoonde prijzen gelden voor de hele kit. Kits op voorraad worden binnen {#} u verzonden, levering in {#}–{#} dagen in Frankrijk.",
+"Wholesale: {#} kit = {#} vials.": "Groothandel: {#} kit = {#} flesjes.",
   "−{#}% when you pay with Bitcoin": "−{#} % bij betaling met Bitcoin",
   "−{#}% when you pay with Bitcoin, applied at checkout.": "−{#} % bij betaling met Bitcoin, toegepast bij het afrekenen.",
   "Pay with Bitcoin: −{#}% on your order": "Betaal met Bitcoin: −{#} % op uw bestelling",

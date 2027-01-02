@@ -2286,6 +2286,94 @@ const POLISH_CSS = `
 @media(min-width:760px){.modal-vial{justify-content:flex-start!important;align-items:center;padding-top:48px}.modal-vial > *{position:sticky;top:28px}}
 @media (prefers-reduced-motion: reduce){.pcard-vial img{transition:none}.pcard:hover .pcard-vial img{transform:none}}
 `;
+/* ───────────────────────────────────────────────────────────
+   THÈME FONCÉ — couche finale, injectée après toutes les autres.
+   Pour revenir au clair : retirer la ligne <style ... DARK_CSS /> .
+   ─────────────────────────────────────────────────────────── */
+const DARK_CSS = `
+:root{
+  --page:#0E0509; --paper:#140A10; --surface:#1A0D15; --soft:#201018;
+  --ink:#F7F3F0; --ink2:#C6B6BF; --mute:#9C8893;
+  --line:#2E1A24; --line2:#241420;
+  --green:#CE6F96; --green-soft:#2A1420; --leaf:#CE6F96; --rose:#CE6F96;
+  --glass:rgba(16,7,12,.72); --glass-edge:rgba(247,243,240,.10);
+}
+html,body{background:#0E0509;color:var(--ink)}
+::selection{background:#CE6F96;color:#0E0509}
+::placeholder{color:#8A7580}
+input,select,textarea{background:var(--surface)!important;color:var(--ink);border-color:var(--line)}
+input:focus,select:focus,textarea:focus{border-color:#CE6F96}
+.search input,.qa-sel,.bot-form input{background:var(--surface);color:var(--ink);border-color:var(--line)}
+
+/* Barres et menus */
+.nav{background:rgba(14,5,9,.80)!important;border-bottom-color:var(--line2)}
+.menu{background:rgba(16,7,12,.97)!important}
+.mbar{background:rgba(14,5,9,.94)!important;border-top:1px solid var(--line2)}
+@media (prefers-reduced-transparency: reduce){.nav,.mbar,.menu{background:#0E0509!important}}
+@media (prefers-contrast: more){.nav{background:#0E0509;border-bottom:1px solid #F7F3F0}
+  .pcard,.step,.fact{outline:1px solid #6B5560}}
+
+/* Surfaces */
+.pcard,.sheet,.gate-card,.fact,.step,.drawer-in,.btc-callout{background:var(--surface);border-color:var(--line)}
+.pcard:hover{background:#22121B;border-color:#3C2330;box-shadow:0 16px 36px rgba(0,0,0,.55)}
+.fchip:not(.on){background:var(--surface);border-color:var(--line);color:var(--ink2)}
+.fchip.on{background:var(--ink);color:#0E0509;border-color:var(--ink)}
+.hs{background:#1A0D15;border-color:#1A0D15}
+.band{background:#1A0D15;color:var(--ink)}
+.bot-body{background:var(--paper)}
+.bot-msg{border-color:var(--line)}
+.bot-msg.user{background:#CE6F96;color:#0E0509;border-color:#CE6F96}
+.zoom-hint{background:rgba(20,10,16,.92);color:var(--ink)}
+
+/* Fonds dégradés */
+.hero{background:radial-gradient(65% 55% at 88% 8%,rgba(206,111,150,.16),transparent 70%),
+  radial-gradient(50% 45% at 6% 92%,rgba(206,111,150,.09),transparent 70%),#0E0509}
+.gate{background:radial-gradient(70% 60% at 85% 0%,rgba(206,111,150,.20),transparent 70%),
+  linear-gradient(180deg,#160A11,#0E0509)}
+
+/* Boutons */
+.btn-ink,.buy-btn.btn-ink,.hero-cta .btn-ink,.drawer-in .btn-ink:last-child,.mbar .btn-ink,.qa-btn{
+  background:#F7F3F0;color:#0E0509;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.btn-ink:hover{background:#FFFFFF;color:#0E0509}
+.btn-line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#0E0509}
+.btn-light{border:1px solid rgba(247,243,240,.35);color:var(--ink)}
+.btn-light:hover{background:var(--ink);color:#0E0509}
+
+/* Textes */
+.lead{color:var(--ink2)}
+.muted,.coa-label{color:var(--mute)}
+.eyebrow{color:#CE6F96}
+.display em,.h2 em{color:#CE6F96}
+.link{color:#CE6F96;border-bottom-color:rgba(206,111,150,.45)}
+a{color:inherit}
+hr,.rule{border-color:var(--line)}
+/* Surfaces roses pâles restantes */
+.kitbox,.tier.on,.ship-note.ok,.xsell.on,.added,.coa-box,.chip-coa{
+  background:#2A1420!important;border-color:#4A2335!important;color:var(--ink)!important}
+.chip-coa,.ship-note.ok{color:#E59CBB!important}
+.foot{background:#140A10}
+.tag,.chip-cat,.pcard-tag{background:#2A1420;color:#E59CBB;border-color:#4A2335}
+.paid-banner{background:#2A1420;color:var(--ink);border-bottom:1px solid var(--line)}
+/* Photos produit : cadre sombre autour, le temps de refaire les visuels sur fond noir */
+.pimg,.pshot,.gallery img,.sheet img,.zoomwrap{background:#140A10}
+table,th,td{border-color:var(--line)}
+thead th{background:#1A0D15;color:var(--ink)}
+/* Blocs colorés posés en style direct dans le JSX */
+[style*="FBEDEC"],[style*="FBE9F0"],[style*="FBF3E4"],[style*="FAEDEB"],[style*="FBFAF7"],[style*="F5F3EE"]{
+  background:#2A1420!important;color:var(--ink)!important;border-color:#4A2335!important}
+[style*="FBEDEC"] *,[style*="FBE9F0"] *,[style*="FBF3E4"] *{color:inherit}
+.btn-light[style]{background:transparent!important;color:var(--ink)!important;border:1px solid rgba(247,243,240,.35)!important}
+.btn-light[style]:hover{background:var(--ink)!important;color:#0E0509!important}
+/* Blocs qui utilisaient var(--ink) comme fond sombre : --ink est clair en thème foncé */
+[style*="var(--ink)"]{background:#1A0D15!important;color:var(--ink)!important;border-color:var(--line)!important}
+[style*="var(--ink)"] *{color:inherit!important}
+[style*="#2A0F1C"]{background:#1A0D15!important;color:var(--ink)!important}
+tbody tr:nth-child(even){background:rgba(247,243,240,.03)}
+details,summary{border-color:var(--line)}
+.rule{border-top-color:var(--line)}
+`;
+
 const CSS = `
 /* Poppins : chargée sans bloquer l'affichage, depuis index.html */
 /* Police de secours aux mêmes dimensions que Poppins : la page ne « saute » plus quand Poppins arrive (CLS). */
@@ -4065,7 +4153,7 @@ const VeillePage = ({ lang, openProduct }) => {
             const title = (e.title && (e.title[key] || e.title.en)) || "";
             const summary = (e.summary && (e.summary[key] || e.summary.en)) || "";
             return (
-              <article key={e.id} style={{ border: "1px solid var(--line)", borderRadius: 14, padding: "20px 20px 18px", background: "#fff", minWidth: 0 }}>
+              <article key={e.id} style={{ border: "1px solid var(--line)", borderRadius: 14, padding: "20px 20px 18px", background: "var(--surface)", minWidth: 0 }}>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", marginBottom: 10 }}>
                   <span className="mono muted" style={{ fontSize: 12 }}>{fmtDate(e.date, lang)}</span>
                   {prods.map(p => <span key={p.id} className="tag" style={{ ...wrapText }}>{pn(p)}</span>)}
@@ -5806,6 +5894,7 @@ export default function App({ initialPath } = {}) {
       {CONFIG.THEME === "modern" && CONFIG.APPLE && <style dangerouslySetInnerHTML={{ __html: APPLE_CSS }} />}
       {hwOn() && <style dangerouslySetInnerHTML={{ __html: HW_CSS }} />}
       {CONFIG.THEME === "modern" && <style dangerouslySetInnerHTML={{ __html: POLISH_CSS }} />}
+      <style dangerouslySetInnerHTML={{ __html: DARK_CSS }} />
       {hwOn() && <HalloweenBar lang={lang} />}
       {paidRef && (
         <div className="paid-banner" role="status">

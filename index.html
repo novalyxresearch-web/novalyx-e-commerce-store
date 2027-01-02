@@ -20,6 +20,8 @@
 .tilt3d{transition:transform .45s cubic-bezier(.2,.9,.25,1);will-change:transform}
 @media (prefers-reduced-motion: reduce){.hero-net{display:none}.tilt3d{transition:none}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;1,200&display=swap">
+
 </head>
 <body>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t" hidden>
@@ -814,5 +816,30 @@ NL:{
 </script>
 <script>(function(){var nav=document.getElementById("nav"),logo=document.querySelector(".hero-logo");if(!nav||!logo||!("IntersectionObserver" in window))return;
   new IntersectionObserver(function(es){nav.classList.toggle("logo-off",es[0].isIntersecting);},{rootMargin:"-60px 0px 0px 0px"}).observe(logo);})();</script>
+<style id="lux">
+/* ─── Couche luxe (Poppins fine, filets, espace) — couleurs Aqualyx conservées ─── */
+:root{--f:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+body,button,input,select,textarea{font-family:"Poppins",system-ui,sans-serif!important}
+body{font-family:var(--f)!important;font-weight:300;letter-spacing:.005em}
+b,strong{font-weight:500}
+h1,h2{font-weight:200!important;letter-spacing:-.02em!important;line-height:1.06!important}
+h1{font-size:clamp(2.4rem,6vw,4.2rem)!important}
+h2{font-size:clamp(1.9rem,4.4vw,3rem)!important}
+h3{font-weight:400!important}
+.eyebrow,.step .k{font-family:var(--f)!important;font-weight:500!important;font-size:.68rem!important;letter-spacing:.24em!important}
+.prod{background:transparent!important;border:0!important;border-top:1px solid rgba(69,200,255,.28)!important;border-radius:0!important;box-shadow:none!important}
+.prod img{border-radius:6px}
+.price{font-weight:300!important}
+.step{background:transparent!important;border-top:1px solid rgba(69,200,255,.28);border-radius:0!important;padding:22px 0!important}
+.tbl{background:transparent!important;border:0!important;border-top:1px solid rgba(69,200,255,.28)!important;border-radius:0!important}
+.faq>*{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}
+.btn{font-weight:400!important;letter-spacing:.02em}
+.pill,.status{font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:.62rem!important}
+.gc{border-radius:8px!important}
+.sec+.sec{border-top:1px solid var(--line)}
+/* pas de réseau animé : fond calme, halo bleu doux */
+.vanta-canvas{display:none!important}
+.hero{background:radial-gradient(60% 55% at 50% 0%,rgba(47,140,255,.14),transparent 70%)!important}
+</style>
 </body>
 </html>

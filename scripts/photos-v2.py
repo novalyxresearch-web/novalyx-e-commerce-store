@@ -60,8 +60,8 @@ def blue_powder(img):
     m[y0:y1, x0:x1] = 1
     m *= np.clip((lum - 0.05) / 0.12, 0, 1)
     m = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None]
-    blue = np.array([0.13, 0.19, 0.62], np.float32)
-    tint = np.clip(blue * (0.12 + 0.78 * lum[..., None] ** 1.6) + 0.05 * lum[..., None] ** 8, 0, 1)
+    blue = np.array([0.12, 0.22, 0.95], np.float32)
+    tint = np.clip(blue * (0.18 + 0.95 * lum[..., None] ** 1.3) + 0.10 * lum[..., None] ** 6, 0, 1)
     return Image.fromarray((np.clip(a * (1 - m) + tint * m, 0, 1) * 255).astype(np.uint8))
 
 
@@ -129,10 +129,9 @@ def opaque(single):
 def backdrop(W, Hh):
     yy, xx = np.mgrid[0:Hh, 0:W].astype(np.float32)
     xx /= W; yy /= Hh
-    spot = np.exp(-(((xx - 0.5) / 0.6) ** 2 + ((yy - 0.32) / 0.45) ** 2))
-    bg = np.array([12, 4, 8], np.float32) + spot[..., None] * np.array([30, 10, 20], np.float32)
-    vig = 1 - 0.45 * np.clip(((xx - 0.5) ** 2 + (yy - 0.5) ** 2) / 0.5, 0, 1)
-    return Image.fromarray(np.clip(bg * vig[..., None], 0, 255).astype(np.uint8))
+    spot = np.exp(-(((xx - 0.5) / 0.38) ** 2 + ((yy - 0.42) / 0.34) ** 2))
+    bg = np.array([14, 5, 9], np.float32) + spot[..., None] * np.array([22, 7, 14], np.float32)
+    return Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8))
 
 
 def place_row(canvas, v, mk, op, centers, y, reflect=True, blur=0, dim=1.0):
@@ -161,19 +160,20 @@ def grain(img, s=2.0):
 
 
 def kits(single, sil, opq):
-    v0, m0, o0 = single.crop(CROP), sil.crop(CROP), opq.crop(CROP)
+    from PIL import ImageEnhance
+    lit = ImageEnhance.Contrast(ImageEnhance.Brightness(single).enhance(1.12)).enhance(1.10)
+    v0, m0, o0 = lit.crop(CROP), sil.crop(CROP), opq.crop(CROP)
     def scaled(k):
         sz = (int(v0.width * k), int(v0.height * k))
         return v0.resize(sz, Image.LANCZOS), m0.resize(sz, Image.LANCZOS), o0.resize(sz, Image.LANCZOS)
-    # 5 + 5 (carré 1200)
+    # 5 + 5 (carré 1200) : flacons grands, rangée du haut entière juste au-dessus
     c = backdrop(1200, 1200)
-    step = 1050 / 5
-    cs = [75 + step * (i + 0.5) for i in range(5)]
-    # rangée du haut posée sur une tablette invisible : flacons entiers (poudre visible), juste au-dessus
-    v, m, o = scaled(0.50)
-    place_row(c, v, m, o, cs, 165, reflect=True, blur=0.8, dim=0.88)
-    v, m, o = scaled(0.53)
-    place_row(c, v, m, o, cs, 565)
+    step = 1130 / 5
+    cs = [35 + step * (i + 0.5) for i in range(5)]
+    v, m, o = scaled(0.60)
+    place_row(c, v, m, o, cs, 150, reflect=True, blur=0.5, dim=0.94)
+    v, m, o = scaled(0.62)
+    place_row(c, v, m, o, cs, 590)
     k55 = grain(c)
     # 10 en ligne (bandeau 2400 x 1000)
     c = backdrop(2400, 1000)

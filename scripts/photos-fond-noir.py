@@ -154,7 +154,7 @@ def kit(single, mask):
     canvas = Image.composite(glow, canvas, g.filter(ImageFilter.GaussianBlur(160)))
     crop = single.crop((318, 40, 706, 1000))
     mcrop = mask.crop((318, 40, 706, 1000))
-    rows = [(0.40, 318, 0.62), (0.47, 470, 1.0)]                 # (échelle, y, luminosité)
+    rows = [(0.44, 200, 0.80), (0.47, 515, 1.0)]                 # (échelle, y, luminosité)
     for sc, y, lum in rows:
         w, h = int(crop.width * sc), int(crop.height * sc)
         v = crop.resize((w, h), Image.LANCZOS)

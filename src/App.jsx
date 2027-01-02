@@ -2459,7 +2459,12 @@ body{background:radial-gradient(70% 520px at 72% 0,rgba(206,111,150,.10),transpa
 [style*="color:#7A4E0E"],[style*="color: rgb(122, 78, 14)"]{color:#E59CBB!important}
 .ws-band{background:transparent!important;border:1px solid rgba(206,111,150,.28)!important;border-radius:6px!important;color:var(--ink2)!important}
 .ws-band b{color:var(--ink)!important;font-weight:500}
-.pcard-top{min-height:0!important;flex-wrap:nowrap!important}
+.pcard-top{min-height:0!important;height:34px!important;flex-wrap:nowrap!important;align-items:center!important;overflow:hidden}
+.pcard .chip-soon{display:none!important}
+.pcard .qa-btn{box-sizing:border-box!important;height:46px!important;min-height:46px!important;border:1px solid transparent}
+.pcard .qa-btn.qa-soon{border:1px solid rgba(247,243,240,.30)!important}
+.pcard-price{line-height:30px!important;height:30px;white-space:nowrap}
+.pcard-price *{line-height:inherit!important;vertical-align:baseline}
 /* bandeau du haut fixe (pas de défilement : plus sobre, plus luxe) */
 .ticker .ticker-track{display:none!important}
 .ticker .ticker-static{display:block!important;text-align:center;font-size:10px;letter-spacing:.2em;font-weight:500}

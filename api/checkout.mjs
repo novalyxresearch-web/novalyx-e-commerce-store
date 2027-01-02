@@ -24,8 +24,8 @@ const PRICES = {
  "semax": { "5mg": 140 },
  "selank": { "5mg": 140 },
  "kpv": { "10mg": 170 },
- "formula03": { "70mg total": 380 },
- "formula04": { "80mg total": 460 },
+ "formula03": { "70mg total": 349 },
+ "formula04": { "80mg total": 399 },
  "tesamorelin": { "5mg": 230 },
  "glutathione": { "600mg": 200 }
 };

@@ -2453,6 +2453,12 @@ b,strong{font-weight:500}
 .pcard-vial img{width:100%!important;height:auto!important;aspect-ratio:1/1;object-fit:cover}
 .pcard-vial .kitcap{display:block;text-align:left;margin-top:10px}
 @media(max-width:700px){.pcard-foot{margin-top:18px!important}}
+/* dernière passe : un halo prune doux en haut de chaque page, encadrés colorés en contour fin */
+body{background:radial-gradient(70% 520px at 72% 0,rgba(206,111,150,.10),transparent 70%) no-repeat,#0E0509!important}
+[style*="FBEDEC"],[style*="FBE9F0"],[style*="FBF3E4"],[style*="FAEDEB"],[style*="rgb(251, 237, 236)"],[style*="rgb(251, 233, 240)"],[style*="rgb(251, 243, 228)"],[style*="rgb(250, 237, 235)"]{background:rgba(206,111,150,.05)!important;border:1px solid rgba(206,111,150,.28)!important}
+[style*="color:#7A4E0E"],[style*="color: rgb(122, 78, 14)"]{color:#E59CBB!important}
+.ws-band{background:transparent!important;border:1px solid rgba(206,111,150,.28)!important;border-radius:6px!important;color:var(--ink2)!important}
+.ws-band b{color:var(--ink)!important;font-weight:500}
 /* bandeau du haut fixe (pas de défilement : plus sobre, plus luxe) */
 .ticker .ticker-track{display:none!important}
 .ticker .ticker-static{display:block!important;text-align:center;font-size:10px;letter-spacing:.2em;font-weight:500}

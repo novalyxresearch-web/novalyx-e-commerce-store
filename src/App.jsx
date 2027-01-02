@@ -1825,6 +1825,12 @@ const COA_HISTORY = {
   ],
 };
 /* Rapport du lot actuel de chaque produit (le premier de l'historique). */
+/* Lots déjà étiquetés dont le rapport n'est pas encore publié.
+   Le QR de l'étiquette pointe vers /analyses?lot=<numéro> : tant que le rapport n'est pas là,
+   la page affiche « analyse en cours ». Dès qu'il arrive, ajoute-le à COA_HISTORY et retire-le d'ici. */
+const LOTS_PLANNED = {
+  "NLR-2027-003": { id: "ghk", size: "50mg", lab: "CST Analytical (Shenzhen)" },
+};
 const COAS = Object.fromEntries(Object.entries(COA_HISTORY).map(([id, list]) => [id, list[0]]));
 /* Tous les rapports, du plus récent au plus ancien (page Analyses). */
 const ALL_COAS = Object.entries(COA_HISTORY).flatMap(([id, list]) => list.map((c, i) => ({ ...c, id, latest: i === 0 }))).sort((x, y) => y.date.localeCompare(x.date));
@@ -3887,16 +3893,59 @@ const ProductsPage = ({ cur, openProduct, initialFilter, setProductFilter, lang,
 const COAPage = ({ lang, openProduct }) => {
   const FR = lang === "FR";
   const pending = CATEGORY_ORDER.flatMap(c => PRODUCTS.filter(p => p.category === c && !COAS[p.id]));
+  /* Recherche par numéro de lot. Le QR des étiquettes ouvre /analyses?lot=NLR-2027-003 :
+     le champ est prérempli et seul ce lot reste affiché. */
+  const [q, setQ] = useState("");
+  useEffect(() => {
+    try { const v = new URLSearchParams(window.location.search).get("lot"); if (v) setQ(v.trim()); } catch (e) {}
+  }, []);
+  const norm = (t) => (t || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const nq = norm(q);
+  const hit = (b) => !nq || norm(b).includes(nq);
+  const groups = nq ? COA_GROUPS.map(g => ({ ...g, list: g.list.filter(c => hit(c.batch)) })).filter(g => g.list.length) : COA_GROUPS;
+  const planned = nq ? Object.entries(LOTS_PLANNED).filter(([b]) => hit(b)) : [];
+  const nothing = !!nq && !groups.length && !planned.length;
   return (
     <section className="sec" style={{ paddingTop: 56 }}>
       <div className="wrap">
         <div className="eyebrow" style={{ marginBottom: 14 }}>{FR ? "Certificats d'analyse publiés" : "Published certificates of analysis"}</div>
         <h1 className="display" style={{ fontSize: "clamp(38px,6vw,64px)", marginBottom: 18 }}>COA</h1>
-        <p className="lead">{FR ? "Chaque rapport ci-dessous a été émis par Janoshik Analytical (République tchèque). Chaque lien ouvre le rapport original sur le site de Janoshik : il ne peut pas être modifié." : "Each report below was issued by Janoshik Analytical (Czech Republic). Each link opens the original report on Janoshik's website: it cannot be altered."}</p>
-        <PageLink className="link" to={ROUTES.guideCoa} onGo={() => window.dispatchEvent(new CustomEvent("nvx-go", { detail: "guideCoa" }))} style={{ marginTop: 10 }}>{FR ? "Comment lire un COA : le guide en 5 minutes →" : "How to read a COA: the 5-minute guide →"}</PageLink>
+        {!nq && <p className="lead">{FR ? "Chaque rapport ci-dessous a été émis par Janoshik Analytical (République tchèque). Chaque lien ouvre le rapport original sur le site de Janoshik : il ne peut pas être modifié." : "Each report below was issued by Janoshik Analytical (Czech Republic). Each link opens the original report on Janoshik's website: it cannot be altered."}</p>}
+        {!nq && <PageLink className="link" to={ROUTES.guideCoa} onGo={() => window.dispatchEvent(new CustomEvent("nvx-go", { detail: "guideCoa" }))} style={{ marginTop: 10 }}>{FR ? "Comment lire un COA : le guide en 5 minutes →" : "How to read a COA: the 5-minute guide →"}</PageLink>}
 
-        <div className="mono muted" style={{ fontSize: 12.5, marginTop: 28 }}>{FR ? `${ALL_COAS.length} rapport${ALL_COAS.length > 1 ? "s" : ""} publié${ALL_COAS.length > 1 ? "s" : ""}, classés par molécule, du lot le plus récent au plus ancien` : `${ALL_COAS.length} report${ALL_COAS.length > 1 ? "s" : ""} published, grouped by compound, newest batch first`}</div>
-        {COA_GROUPS.map(g => {
+        <div style={{ marginTop: nq ? 22 : 30, maxWidth: 520 }}>
+          <label className="coa-label" htmlFor="lot-q" style={{ display: "block", marginBottom: 8 }}>{FR ? "Vérifier mon lot" : "Check my batch"}</label>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <input id="lot-q" type="search" inputMode="text" autoComplete="off" spellCheck="false"
+              value={q} onChange={e => setQ(e.target.value)}
+              placeholder={FR ? "Numéro de lot du flacon" : "Batch number on the vial"}
+              aria-label={FR ? "Numéro de lot du flacon" : "Batch number on the vial"}
+              style={{ flex: "1 1 240px", minWidth: 0, minHeight: 46, padding: "0 16px", border: "1px solid var(--line)", borderRadius: 12, background: "#fff", font: "inherit", fontSize: 16, color: "var(--ink)" }} />
+            {!!q && <button type="button" className="btn btn-line" onClick={() => setQ("")}>{FR ? "Tout voir" : "Show all"}</button>}
+          </div>
+        </div>
+
+        {nothing && (
+          <div className="rule" style={{ marginTop: 26, padding: "18px 0" }}>
+            <div style={{ fontFamily: "var(--serif)", fontSize: 20, marginBottom: 6 }}>{FR ? "Aucun lot ne correspond" : "No batch matches"}</div>
+            <p className="muted" style={{ fontSize: 14, lineHeight: 1.7, margin: 0 }}>{FR ? "Vérifiez le numéro inscrit sur le flacon, ou écrivez-nous et nous le retrouvons." : "Check the number printed on the vial, or write to us and we will find it."}</p>
+          </div>
+        )}
+
+        {planned.map(([b, l]) => {
+          const p = PRODUCTS.find(x => x.id === l.id);
+          return (
+            <div className="rule" key={b} style={{ marginTop: 26, padding: "18px 0" }}>
+              <div className="coa-label">{FR ? "Lot" : "Batch"} {b}</div>
+              <div style={{ fontFamily: "var(--serif)", fontSize: 22, margin: "2px 0 8px" }}>{p ? pn(p) : ""} {l.size.replace("mg", " mg")}</div>
+              <div className="mono" style={{ fontSize: 13, marginBottom: 8 }}>{FR ? "Analyse en cours" : "Analysis in progress"} · {l.lab}</div>
+              <p className="muted" style={{ fontSize: 14, lineHeight: 1.7, margin: 0, maxWidth: 560 }}>{FR ? "Ce lot est au laboratoire. Son rapport est publié sur cette page dès que le laboratoire le remet, avec sa clé de vérification." : "This batch is at the laboratory. Its report is published on this page as soon as the laboratory issues it, with its verification key."}</p>
+            </div>
+          );
+        })}
+
+        {!nq && <div className="mono muted" style={{ fontSize: 12.5, marginTop: 28 }}>{FR ? `${ALL_COAS.length} rapport${ALL_COAS.length > 1 ? "s" : ""} publié${ALL_COAS.length > 1 ? "s" : ""}, classés par molécule, du lot le plus récent au plus ancien` : `${ALL_COAS.length} report${ALL_COAS.length > 1 ? "s" : ""} published, grouped by compound, newest batch first`}</div>}
+        {groups.map(g => {
           const p = PRODUCTS.find(x => x.id === g.id);
           if (!p) return null;
           return (
@@ -5843,6 +5892,13 @@ export default function App({ initialPath } = {}) {
 /* ─── DICTIONNAIRES DE TRADUCTION (clé = texte anglais affiché) ─── */
 /* Dictionnaire allemand : clé = texte anglais affiché (nombres → {#}, noms de produits → {N}). */
 const XL_DE = {
+"Check my batch": "Meine Charge prüfen",
+"Batch number on the vial": "Chargennummer auf dem Fläschchen",
+"Show all": "Alle anzeigen",
+"No batch matches": "Keine Charge gefunden",
+"Check the number printed on the vial, or write to us and we will find it.": "Prüfen Sie die auf dem Fläschchen aufgedruckte Nummer, oder schreiben Sie uns, und wir finden sie.",
+"Analysis in progress": "Analyse läuft",
+"This batch is at the laboratory. Its report is published on this page as soon as the laboratory issues it, with its verification key.": "Diese Charge ist im Labor. Ihr Bericht wird auf dieser Seite veröffentlicht, sobald das Labor ihn ausstellt, zusammen mit dem Prüfschlüssel.",
 "In-stock kits ship within {#} h of payment confirmation, then arrive in {#}–{#} days in France. You get a confirmation email, then your tracking number.": "Lagernde Kits werden innerhalb von {#} h nach Zahlungsbestätigung versendet und kommen in {#}–{#} Tagen in Frankreich an. Sie erhalten eine Bestätigungs-E-Mail und dann Ihre Sendungsnummer.",
 "You receive a confirmation email as soon as your payment is approved, then an email on dispatch with your tracking number.": "Sie erhalten eine Bestätigungs-E-Mail, sobald Ihre Zahlung bestätigt ist, und beim Versand eine E-Mail mit Ihrer Sendungsnummer.",
 "Within {#} h · {#}–{#} day delivery in France": "Innerhalb von {#} h · Lieferung in {#}–{#} Tagen in Frankreich",
@@ -6739,6 +6795,13 @@ const XL_DE = {
 };
 /* Dictionnaire néerlandais : même principe que XL_DE. */
 const XL_NL = {
+"Check my batch": "Mijn batch controleren",
+"Batch number on the vial": "Batchnummer op het flesje",
+"Show all": "Alles tonen",
+"No batch matches": "Geen batch gevonden",
+"Check the number printed on the vial, or write to us and we will find it.": "Controleer het nummer op het flesje, of schrijf ons en wij zoeken het op.",
+"Analysis in progress": "Analyse loopt",
+"This batch is at the laboratory. Its report is published on this page as soon as the laboratory issues it, with its verification key.": "Deze batch ligt bij het laboratorium. Het rapport wordt op deze pagina gepubliceerd zodra het laboratorium het afgeeft, met de verificatiesleutel.",
 "In-stock kits ship within {#} h of payment confirmation, then arrive in {#}–{#} days in France. You get a confirmation email, then your tracking number.": "Kits op voorraad worden binnen {#} u na bevestiging van de betaling verzonden en komen in {#}–{#} dagen aan in Frankrijk. U ontvangt een bevestigingsmail en daarna uw trackingnummer.",
 "You receive a confirmation email as soon as your payment is approved, then an email on dispatch with your tracking number.": "U ontvangt een bevestigingsmail zodra uw betaling is goedgekeurd, en bij verzending een e-mail met uw trackingnummer.",
 "Within {#} h · {#}–{#} day delivery in France": "Binnen {#} u · levering in {#}–{#} dagen in Frankrijk",

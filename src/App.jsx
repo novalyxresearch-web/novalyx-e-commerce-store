@@ -2434,10 +2434,21 @@ b,strong{font-weight:500}
 .qa-btn.qa-soon:hover{border-color:#CE6F96!important}
 .lux-band+.wrap .facts{margin-top:44px}
 .hero-prod .kitcap{white-space:nowrap;letter-spacing:.16em}
+/* accueil : grande photo du flacon à la place du tableau d'analyse */
+.hero-sheet-old{display:none!important}
+.hero-visual{display:block;position:relative;border:0;padding:0;background:none;cursor:pointer;width:100%;max-width:640px;justify-self:end;align-self:center}
+.hero-visual img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side at 50% 46%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 46%,#000 62%,transparent 100%)}
+.hero-visual-cap{position:absolute;left:0;right:0;bottom:6%;display:flex;justify-content:center;gap:14px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);font-weight:500}
+.hero-proof{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:34px;padding-top:16px;border-top:1px solid rgba(206,111,150,.28);max-width:520px;font-size:12.5px;color:var(--ink2);text-decoration:none;font-weight:300}
+.hero-proof span:last-child{color:#E59CBB}
+.hero-proof:hover span:last-child{text-decoration:underline}
+@media(max-width:900px){.hero-visual{justify-self:center;max-width:420px;margin:-10px auto 0;order:-1}.hero-grid{display:flex!important;flex-direction:column}}
+@media (prefers-reduced-motion: no-preference){.hero-visual img{animation:nvx-lux-in 1.4s cubic-bezier(.2,.7,.2,1) both}@keyframes nvx-lux-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}}
+@media(min-width:901px){.hero-grid{grid-template-columns:1fr 1fr!important;align-items:center!important}.hero-visual{max-width:none;width:112%;margin-right:-6%;align-self:start;margin-top:-30px}.hero .display{font-size:clamp(44px,5vw,72px)!important}}
 /* bandeau du haut fixe (pas de défilement : plus sobre, plus luxe) */
 .ticker .ticker-track{display:none!important}
 .ticker .ticker-static{display:block!important;text-align:center;font-size:10px;letter-spacing:.2em;font-weight:500}
-@media(max-width:700px){.ticker .ticker-static{font-size:8.5px;letter-spacing:.08em;line-height:1.5}}
+@media(max-width:700px){.ticker .ticker-static{font-size:8px!important;letter-spacing:.06em!important;line-height:1.5}}
 @media(max-width:700px){.lux-band img{height:320px!important;object-fit:cover;object-position:50% 45%}.lux-band figcaption{position:static;padding:12px 16px 16px}}
 /* Bande défilante du haut : --ink est clair ici, on garde une bande foncée */
 .notice{background:#1A0D15!important;color:var(--ink2)!important;border-bottom:1px solid var(--line2)}
@@ -3837,8 +3848,17 @@ const Home = ({ go, cur, openProduct, lang }) => {
               <PageLink className="btn btn-ink" to={ROUTES.products} onGo={() => go("products", "All")}>{FR ? "Voir le catalogue" : "View catalogue"} →</PageLink>
               <PageLink className="btn btn-line" to={ROUTES.coa} onGo={() => go("coa")}>{FR ? "Consulter les analyses" : "See the analyses"}</PageLink>
             </div>
+            <a className="hero-proof" href={coaLink(hero)} target="_blank" rel="noopener noreferrer">
+              <span>{FR ? "Lot" : "Batch"} {hero.batch}</span><span>{FR ? "Pureté HPLC" : "HPLC purity"} {hero.purity ? num(String(hero.purity), lang) : "—"} %</span><span>{FR ? "Vérifier sur Janoshik" : "Verify on Janoshik"} ↗</span>
+            </a>
           </div>
-          <div className="sheet">
+          {heroP && (
+            <button className="hero-visual" onClick={() => openProduct(heroP)} aria-label={FR ? "Voir le produit GLP-3RT 5 mg" : "View GLP-3RT 5 mg"}>
+              <img src="/products/w1200/glp3rt-5-mg.webp" alt={FR ? "Flacon GLP-3RT 5 mg Novalyx, lot NLR-2026-002" : "Novalyx GLP-3RT 5 mg vial, batch NLR-2026-002"} width="1200" height="1200" loading="eager" fetchpriority="high" decoding="async" />
+              <span className="hero-visual-cap"><span>GLP-3RT 5 mg</span><span>{WS ? (FR ? "Kit de 10 flacons" : "Kit of 10 vials") : ""} · {price(heroMin, cur, lang)}</span></span>
+            </button>
+          )}
+          <div className="sheet hero-sheet-old">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
               <div className="eyebrow" style={{ color: "var(--green)" }}>{FR ? "Produit analysé · lot publié" : "Analysed product · published batch"}</div>
               <div className="mono muted" style={{ fontSize: 11 }}>#{hero.task}</div>

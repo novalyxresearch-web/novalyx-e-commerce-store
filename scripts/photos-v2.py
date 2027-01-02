@@ -44,6 +44,11 @@ def load_base():
         y0, y1 = int(t) + 5, int(t + H)
         f = float(np.clip(prof[x] / ref, 0.45, 1.8))
         a[y0:y1, x] = plum * f + rng.normal(0, 1.4, (y1 - y0, 1))
+    # bouchon plus foncé : bordeaux profond (pixels rouge/magenta du haut du flacon)
+    top = a[150:300]
+    red = np.clip((top[..., 0] - top[..., 1] - 25) / 30, 0, 1)[..., None]
+    deep = top * np.array([0.62, 0.55, 0.62], np.float32)
+    a[150:300] = top * (1 - red) + deep * red
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 

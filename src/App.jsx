@@ -1830,6 +1830,7 @@ const COA_HISTORY = {
    la page affiche « analyse en cours ». Dès qu'il arrive, ajoute-le à COA_HISTORY et retire-le d'ici. */
 const LOTS_PLANNED = {
   "NLR-2027-003": { id: "ghk", size: "50mg", lab: "CST Analytical (Shenzhen)" },
+  "NLR-2027-004": { id: "glutathione", size: "600mg", lab: "CST Analytical (Shenzhen)" },
 };
 const COAS = Object.fromEntries(Object.entries(COA_HISTORY).map(([id, list]) => [id, list[0]]));
 /* Tous les rapports, du plus récent au plus ancien (page Analyses). */

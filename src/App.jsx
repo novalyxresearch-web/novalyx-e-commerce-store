@@ -2444,6 +2444,9 @@ b,strong{font-weight:500}
 @media(max-width:900px){.hero-visual{justify-self:center;max-width:420px;margin:-10px auto 0;order:-1}.hero-grid{display:flex!important;flex-direction:column}}
 @media (prefers-reduced-motion: no-preference){.hero-visual img{animation:nvx-lux-in 1.4s cubic-bezier(.2,.7,.2,1) both}@keyframes nvx-lux-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}}
 @media(min-width:901px){.hero-grid{grid-template-columns:1fr 1fr!important;align-items:center!important}.hero-visual{max-width:none;width:112%;margin-right:-6%;align-self:start;margin-top:-30px}.hero .display{font-size:clamp(52px,5.8vw,86px)!important;line-height:1.02!important}}
+.sheet-vial{display:block;width:320px;height:320px;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side at 50% 46%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 46%,#000 62%,transparent 100%)}
+.gate-vial{display:block;width:210px;height:210px;object-fit:cover;margin:-14px auto 4px;-webkit-mask-image:radial-gradient(closest-side at 50% 46%,#000 60%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 46%,#000 60%,transparent 100%)}
+@media(max-width:480px){.gate-vial{width:150px;height:150px;margin:-8px auto 0}}
 /* bandeau du haut fixe (pas de défilement : plus sobre, plus luxe) */
 .ticker .ticker-track{display:none!important}
 .ticker .ticker-static{display:block!important;text-align:center;font-size:10px;letter-spacing:.2em;font-weight:500}
@@ -3137,33 +3140,21 @@ const ProductPhotoBase = ({ p, size, h = 180, eager = false }) => {
   );
 };
 
-/* Fiche produit : 3 présentations du même produit (kit 5 + 5, 10 en ligne, flacon seul). */
+/* Fiche produit : le flacon seul, en grand (les cartes montrent le kit 5 + 5, l'accueil les 10 en ligne). */
 const PhotoViews = ({ p, size, lang, onZoom }) => {
   const FR = lang === "FR";
-  const [view, setView] = useState("kit");
-  useEffect(() => { setView("kit"); }, [p && p.id, size]);
-  const kitSrc = photoFor(p.id, size);
   const d = photoDose(size);
-  const row = d && kitSrc && kitSrc.includes("/kit/") ? `${PHOTO_BASE}kit10/${p.id}-${d}.jpg` : null;
-  const one = d ? `${PHOTO_BASE}${p.id}-${d}.jpg` : null;
-  const views = [["kit", FR ? "Kit 5 + 5" : "Kit 5 + 5"], row && ["row", FR ? "10 en ligne" : "10 in a row"], one && ["one", FR ? "Flacon seul" : "Single vial"]].filter(Boolean);
+  const one = d ? `${PHOTO_BASE}w1200/${p.id}-${d}.webp` : null;
+  const [ok, setOk] = useState(true);
+  useEffect(() => { setOk(true); }, [p && p.id, size]);
   const alt = `${pn(p)} ${size || ""} — Novalyx Research`;
   return (
-    <>
-      <button className="zoom-btn" onClick={onZoom} aria-label={FR ? "Agrandir la photo" : "Enlarge the photo"}>
-        {view === "kit" && <ProductPhoto p={p} size={size} h={300} eager />}
-        {view === "row" && <img src={row} alt={alt} width={300} height={125} decoding="async" style={{ width: 300, height: 125, objectFit: "cover", borderRadius: 14, display: "block" }} />}
-        {view === "one" && <img src={one} alt={alt} width={300} height={300} decoding="async" style={{ width: 300, height: 300, objectFit: "cover", borderRadius: 14, display: "block" }} />}
-        <span className="zoom-hint" aria-hidden="true">⤢</span>
-      </button>
-      {views.length > 1 && (
-        <div role="tablist" aria-label={FR ? "Présentation" : "View"} style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
-          {views.map(([k, l]) => (
-            <button key={k} role="tab" aria-selected={view === k} className={"fchip" + (view === k ? " on" : "")} style={{ minHeight: 36, padding: "0 12px", fontSize: 12.5 }} onClick={() => setView(k)}>{l}</button>
-          ))}
-        </div>
-      )}
-    </>
+    <button className="zoom-btn" onClick={onZoom} aria-label={FR ? "Agrandir la photo" : "Enlarge the photo"}>
+      {one && ok
+        ? <img className="sheet-vial" src={one} alt={alt} width={320} height={320} decoding="async" onError={() => setOk(false)} />
+        : <ProductPhoto p={p} size={size} h={300} eager />}
+      <span className="zoom-hint" aria-hidden="true">⤢</span>
+    </button>
   );
 };
 
@@ -6032,6 +6023,7 @@ export default function App({ initialPath } = {}) {
       {!ageOk && (
         <div className={`gate${gateClosing ? " closing" : ""}`}>
           <div className="gate-card fade">
+            <img className="gate-vial" src="/products/w480/glp3rt-5-mg.webp" alt="" aria-hidden="true" width="480" height="480" decoding="async" />
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
               <div className="gate-seal" style={{ borderRadius: "50%", border: "1.5px solid var(--green)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#7F2F51" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>

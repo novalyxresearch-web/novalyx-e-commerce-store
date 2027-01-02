@@ -3083,6 +3083,36 @@ const ProductPhotoBase = ({ p, size, h = 180, eager = false }) => {
   );
 };
 
+/* Fiche produit : 3 présentations du même produit (kit 5 + 5, 10 en ligne, flacon seul). */
+const PhotoViews = ({ p, size, lang, onZoom }) => {
+  const FR = lang === "FR";
+  const [view, setView] = useState("kit");
+  useEffect(() => { setView("kit"); }, [p && p.id, size]);
+  const kitSrc = photoFor(p.id, size);
+  const d = photoDose(size);
+  const row = d && kitSrc && kitSrc.includes("/kit/") ? `${PHOTO_BASE}kit10/${p.id}-${d}.jpg` : null;
+  const one = d ? `${PHOTO_BASE}${p.id}-${d}.jpg` : null;
+  const views = [["kit", FR ? "Kit 5 + 5" : "Kit 5 + 5"], row && ["row", FR ? "10 en ligne" : "10 in a row"], one && ["one", FR ? "Flacon seul" : "Single vial"]].filter(Boolean);
+  const alt = `${pn(p)} ${size || ""} — Novalyx Research`;
+  return (
+    <>
+      <button className="zoom-btn" onClick={onZoom} aria-label={FR ? "Agrandir la photo" : "Enlarge the photo"}>
+        {view === "kit" && <ProductPhoto p={p} size={size} h={300} eager />}
+        {view === "row" && <img src={row} alt={alt} width={300} height={125} decoding="async" style={{ width: 300, height: 125, objectFit: "cover", borderRadius: 14, display: "block" }} />}
+        {view === "one" && <img src={one} alt={alt} width={300} height={300} decoding="async" style={{ width: 300, height: 300, objectFit: "cover", borderRadius: 14, display: "block" }} />}
+        <span className="zoom-hint" aria-hidden="true">⤢</span>
+      </button>
+      {views.length > 1 && (
+        <div role="tablist" aria-label={FR ? "Présentation" : "View"} style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
+          {views.map(([k, l]) => (
+            <button key={k} role="tab" aria-selected={view === k} className={"fchip" + (view === k ? " on" : "")} style={{ minHeight: 36, padding: "0 12px", fontSize: 12.5 }} onClick={() => setView(k)}>{l}</button>
+          ))}
+        </div>
+      )}
+    </>
+  );
+};
+
 /* Photo + légende sous l'image « Kit de 10 flacons » (plus de pastille flottante). */
 const ProductPhoto = (props) => {
   const { p, h = 180 } = props;
@@ -3331,7 +3361,7 @@ const ProductModal = ({ p, cur, onAdd, onOpenCart, onClose, lang }) => {
       <div className="modal" ref={drag.sheet} onClick={e => e.stopPropagation()} role="dialog" aria-label={pn(p)}>
         {CONFIG.APPLE && <div className="grab-zone" {...drag.handle} aria-hidden="true"><span className="grab" /></div>}
         <div className="modal-grid">
-          <div className="modal-vial" style={{ flexDirection: "column", gap: 10 }}><button className="zoom-btn" onClick={() => setZoom(true)} aria-label={FR ? "Agrandir la photo" : "Enlarge the photo"}><ProductPhoto p={p} size={v.size} h={300} eager /><span className="zoom-hint" aria-hidden="true">⤢</span></button>{zoom && <PhotoZoom p={p} size={v.size} lang={lang} onClose={() => setZoom(false)} />}<div style={{ fontSize: 11.5, lineHeight: 1.45, color: "var(--mute)", textAlign: "center", maxWidth: 300 }}>{lang === "FR" ? "Visuel du produit. Le numéro de lot figure sur chaque flacon livré." : "Product visual. The batch number is printed on every vial shipped."}</div></div>
+          <div className="modal-vial" style={{ flexDirection: "column", gap: 10 }}><PhotoViews p={p} size={v.size} lang={lang} onZoom={() => setZoom(true)} />{zoom && <PhotoZoom p={p} size={v.size} lang={lang} onClose={() => setZoom(false)} />}<div style={{ fontSize: 11.5, lineHeight: 1.45, color: "var(--mute)", textAlign: "center", maxWidth: 300 }}>{lang === "FR" ? "Visuel du produit. Le numéro de lot figure sur chaque flacon livré." : "Product visual. The batch number is printed on every vial shipped."}</div></div>
           <div className="modal-body">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
               <span className="tag">{noCut(tp(lang, p.category))} · {noCut(tp(lang, p.tag))}</span>
@@ -6006,6 +6036,9 @@ export default function App({ initialPath } = {}) {
 /* ─── DICTIONNAIRES DE TRADUCTION (clé = texte anglais affiché) ─── */
 /* Dictionnaire allemand : clé = texte anglais affiché (nombres → {#}, noms de produits → {N}). */
 const XL_DE = {
+"10 in a row": "10 in einer Reihe",
+"Single vial": "Einzelnes Fläschchen",
+"View": "Ansicht",
 "Check my batch": "Meine Charge prüfen",
 "Batch number on the vial": "Chargennummer auf dem Fläschchen",
 "Show all": "Alle anzeigen",
@@ -6909,6 +6942,9 @@ const XL_DE = {
 };
 /* Dictionnaire néerlandais : même principe que XL_DE. */
 const XL_NL = {
+"10 in a row": "10 op een rij",
+"Single vial": "Los flesje",
+"View": "Weergave",
 "Check my batch": "Mijn batch controleren",
 "Batch number on the vial": "Batchnummer op het flesje",
 "Show all": "Alles tonen",

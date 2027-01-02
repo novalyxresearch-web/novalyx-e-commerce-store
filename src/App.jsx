@@ -2465,6 +2465,9 @@ body{background:radial-gradient(70% 520px at 72% 0,rgba(206,111,150,.10),transpa
 .pcard .qa-btn.qa-soon{border:1px solid rgba(247,243,240,.30)!important}
 .pcard-price{line-height:30px!important;height:30px;white-space:nowrap}
 .pcard-price *{line-height:inherit!important;vertical-align:baseline}
+/* menu téléphone : même police ultra fine que les titres, filets roses fins */
+.menu a,.menu .mi{font-family:var(--sans)!important;font-weight:200!important;letter-spacing:-.005em!important;font-size:clamp(24px,7vw,30px)!important;border-bottom:1px solid rgba(206,111,150,.16)!important;color:var(--ink)!important}
+.nav-links a,.nav a.nl{font-weight:300!important}
 /* bandeau du haut fixe (pas de défilement : plus sobre, plus luxe) */
 .ticker .ticker-track{display:none!important}
 .ticker .ticker-static{display:block!important;text-align:center;font-size:10px;letter-spacing:.2em;font-weight:500}

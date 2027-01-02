@@ -80,37 +80,37 @@ def label_art(name, dose, kind, lot):
     # QR vers le lot (ou la page Analyses)
     url = "https://novalyxresearch.com/analyses" + (f"?lot={lot}" if lot else "")
     # QR à la taille réelle de l'étiquette imprimée (environ un tiers de la hauteur)
-    QS = 92
-    q = qr(url, (QS - 8) * S)
+    QS = 44
+    q = qr(url, (QS - 6) * S)
     # QR adouci : fond crème, modules prune très foncé, coins arrondis, fin contour rose
     CREAM, INKQ = (246, 241, 237), (10, 3, 6)
     tile = Image.new("RGBA", (QS * S, QS * S), (0, 0, 0, 0))
     td = ImageDraw.Draw(tile)
-    td.rounded_rectangle([0, 0, QS * S - 1, QS * S - 1], radius=6 * S, fill=CREAM + (255,), outline=PINK + (255,), width=max(1, int(0.9 * S)))
+    td.rounded_rectangle([0, 0, QS * S - 1, QS * S - 1], radius=4 * S, fill=CREAM + (255,), outline=PINK + (255,), width=max(1, int(0.9 * S)))
     qc = Image.new("RGBA", q.size, CREAM + (255,))
     qc.paste(Image.new("RGBA", q.size, INKQ + (255,)), (0, 0), q.point(lambda v: 255 - v))
-    tile.alpha_composite(qc, (4 * S, 4 * S))
+    tile.alpha_composite(qc, (3 * S, 3 * S))
     art.alpha_composite(tile, (int(Rr - QS * S), int(22 * S)))
     # nom + dosage
     # nom + dosage, sous le QR (jamais par-dessus)
-    size = 40
+    size = 44
     while size > 24:
         fN = font("ExtraLight", size)
         if d.textlength(name, font=fN) + 8 * S + d.textlength(dose, font=font("Light", 13)) <= Rr - L:
             break
         size -= 1
-    y0 = 118
+    y0 = 98
     d.text((L, y0 * S), name, font=fN, fill=INK)
     nx = L + d.textlength(name, font=fN) + 8 * S
     d.text((nx, y0 * S + (size - 13) * S * 0.78), dose, font=font("Light", 13), fill=MUTE)
     # filet rose
-    d.line([(L, 172 * S), (Rr, 172 * S)], fill=PINK, width=int(0.7 * S))
+    d.line([(L, 160 * S), (Rr, 160 * S)], fill=PINK, width=int(0.7 * S))
     # mentions
     fs = font("Regular", 8.2)
-    d.text((L, 180 * S), f"{kind} · Store dry, away from light", font=fs, fill=MUTE)
-    spaced(d, (L, 198 * S), "FOR RESEARCH USE ONLY · NOT FOR HUMAN OR VETERINARY USE", font("Medium", 6.9), INK, 0.15)
+    d.text((L, 168 * S), f"{kind} · Store dry, away from light", font=fs, fill=MUTE)
+    spaced(d, (L, 186 * S), "FOR RESEARCH USE ONLY · NOT FOR HUMAN OR VETERINARY USE", font("Medium", 6.9), INK, 0.15)
     if lot:
-        spaced(d, (L, 216 * S), f"LOT {lot}", font("Medium", 8.4), MUTE, 0.9)
+        spaced(d, (L, 204 * S), f"LOT {lot}", font("Medium", 8.4), MUTE, 0.9)
     return art
 
 

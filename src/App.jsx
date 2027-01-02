@@ -2447,6 +2447,12 @@ b,strong{font-weight:500}
 .sheet-vial{display:block;width:320px;height:320px;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side at 50% 46%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 46%,#000 62%,transparent 100%)}
 .gate-vial{display:block;width:210px;height:210px;object-fit:cover;margin:-14px auto 4px;-webkit-mask-image:radial-gradient(closest-side at 50% 46%,#000 60%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 46%,#000 60%,transparent 100%)}
 @media(max-width:480px){.gate-vial{width:150px;height:150px;margin:-8px auto 0}}
+/* cartes produit : photo pleine largeur, alignée sur le texte ; pas de vide sur téléphone */
+.pcard-vial{height:auto!important;margin:14px 0 12px!important;display:block!important}
+.pcard-vial .kitphoto{width:100%!important;display:block}
+.pcard-vial img{width:100%!important;height:auto!important;aspect-ratio:1/1;object-fit:cover}
+.pcard-vial .kitcap{display:block;text-align:left;margin-top:10px}
+@media(max-width:700px){.pcard-foot{margin-top:18px!important}}
 /* bandeau du haut fixe (pas de défilement : plus sobre, plus luxe) */
 .ticker .ticker-track{display:none!important}
 .ticker .ticker-static{display:block!important;text-align:center;font-size:10px;letter-spacing:.2em;font-weight:500}

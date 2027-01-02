@@ -60,8 +60,8 @@ def blue_powder(img):
     m[y0:y1, x0:x1] = 1
     m *= np.clip((lum - 0.05) / 0.12, 0, 1)
     m = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None]
-    blue = np.array([0.12, 0.22, 0.95], np.float32)
-    tint = np.clip(blue * (0.18 + 0.95 * lum[..., None] ** 1.3) + 0.10 * lum[..., None] ** 6, 0, 1)
+    blue = np.array([0.09, 0.14, 0.62], np.float32)
+    tint = np.clip(blue * (0.10 + 0.78 * lum[..., None] ** 1.4) + 0.03 * lum[..., None] ** 8, 0, 1)
     return Image.fromarray((np.clip(a * (1 - m) + tint * m, 0, 1) * 255).astype(np.uint8))
 
 
@@ -166,8 +166,8 @@ def kits(single, sil, opq):
     def scaled(k):
         sz = (int(v0.width * k), int(v0.height * k))
         return v0.resize(sz, Image.LANCZOS), m0.resize(sz, Image.LANCZOS), o0.resize(sz, Image.LANCZOS)
-    # 5 + 5 (carré 1200) : flacons grands, rangée du haut entière juste au-dessus
-    c = backdrop(1200, 1200)
+    # 5 + 5 (carré 1200) : fond noir du site, flacons grands, rangée du haut entière juste au-dessus
+    c = Image.new("RGB", (1200, 1200), (14, 5, 9))
     step = 1130 / 5
     cs = [35 + step * (i + 0.5) for i in range(5)]
     v, m, o = scaled(0.60)

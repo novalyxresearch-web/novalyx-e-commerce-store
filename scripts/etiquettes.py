@@ -78,8 +78,14 @@ def label(name, dose, kind, lot, t):
     qs = int(7.4 * MM)
     q = qr(url, qs, t)
     pad = int(0.5 * MM)
-    tile = Image.new("RGB", (qs + 2 * pad, qs + 2 * pad), (255, 255, 255))
-    tile.paste(q, (pad, pad))
+    # QR adouci : fond crème, modules prune très foncé, coins arrondis, fin contour rose
+    CREAM, INKQ = (246, 241, 237), (10, 3, 6)
+    tw = qs + 2 * pad
+    tile = Image.new("RGB", (tw, tw), t["bg"])
+    ImageDraw.Draw(tile).rounded_rectangle([0, 0, tw - 1, tw - 1], radius=int(0.6 * MM), fill=CREAM, outline=t["pink"], width=max(1, int(0.08 * MM)))
+    qc = Image.new("RGB", q.size, CREAM)
+    qc.paste(Image.new("RGB", q.size, INKQ), (0, 0), q.point(lambda v: 255 - v))
+    tile.paste(qc, (pad, pad))
     im.paste(tile, (int(R - tile.width), int(1.9 * MM)))
     d.text((R - tile.width / 2, 1.9 * MM + tile.height + 0.5 * MM), "COA", font=font("Medium", 2.6), fill=t["mute"], anchor="mt")
     # nom + dosage (Poppins ExtraLight)

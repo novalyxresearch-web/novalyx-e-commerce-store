@@ -164,10 +164,11 @@ def kits(single, sil, opq):
     c = backdrop(1200, 1200)
     step = 1050 / 5
     cs = [75 + step * (i + 0.5) for i in range(5)]
-    v, m, o = scaled(0.56)
-    place_row(c, v, m, o, cs, 205, reflect=False, blur=1.6, dim=0.8)
-    v, m, o = scaled(0.60)
-    place_row(c, v, m, o, cs, 500)
+    # rangée du haut posée sur une tablette invisible : flacons entiers (poudre visible), juste au-dessus
+    v, m, o = scaled(0.50)
+    place_row(c, v, m, o, cs, 165, reflect=True, blur=0.8, dim=0.88)
+    v, m, o = scaled(0.53)
+    place_row(c, v, m, o, cs, 565)
     k55 = grain(c)
     # 10 en ligne (bandeau 2400 x 1000)
     c = backdrop(2400, 1000)

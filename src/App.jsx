@@ -2388,6 +2388,12 @@ details,summary{border-color:var(--line)}
 .bot-fab{background:#F7F3F0;color:#0E0509;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .bot-fab:hover{background:#CE6F96;color:#0E0509}
 input[type=checkbox]{accent-color:#CE6F96}
+/* Titres en Poppins ultra fine (200), comme les étiquettes des flacons */
+.display,.h2,h1,h2{font-weight:200!important;letter-spacing:-.02em}
+.display em,.h2 em{font-weight:200!important;font-style:italic}
+.pcard h3,.pcard-name,.sheet h2,.sheet h1{font-weight:300}
+/* Photos sur fond noir : plus de cadre clair */
+.pimg,.pshot,.gallery img,.sheet img,.zoomwrap,.pcard-vial,.modal-vial{background:#0E0509!important}
 /* Bande défilante du haut : --ink est clair ici, on garde une bande foncée */
 .notice{background:#1A0D15!important;color:var(--ink2)!important;border-bottom:1px solid var(--line2)}
 `;

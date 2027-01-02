@@ -2468,6 +2468,8 @@ body{background:radial-gradient(70% 520px at 72% 0,rgba(206,111,150,.10),transpa
 /* menu téléphone : même police ultra fine que les titres, filets roses fins */
 .menu a,.menu .mi{font-family:var(--sans)!important;font-weight:200!important;letter-spacing:-.005em!important;font-size:clamp(24px,7vw,30px)!important;border-bottom:1px solid rgba(206,111,150,.16)!important;color:var(--ink)!important}
 .nav-links a,.nav a.nl{font-weight:300!important}
+.bot-fab{transition:opacity .35s ease,transform .35s ease}
+.bot-fab.bot-hide{opacity:0;transform:translateY(12px);pointer-events:none}
 /* bandeau du haut fixe (pas de défilement : plus sobre, plus luxe) */
 .ticker .ticker-track{display:none!important}
 .ticker .ticker-static{display:block!important;text-align:center;font-size:10px;letter-spacing:.2em;font-weight:500}
@@ -3848,7 +3850,7 @@ const Home = ({ go, cur, openProduct, lang }) => {
           <div className="hero-text">
             <div className="eyebrow" style={{ marginBottom: 22 }}>Novalyx Research — Paris</div>
             <h1 className="display">
-              {FR ? <><span className="nw">Chaque lot.</span> <em>Analysé.</em> Publié.</> : <><span className="nw">Every batch.</span> <em>Analysed.</em> Published.</>}
+              {FR ? <>La pureté <em>se prouve.</em></> : <>Purity, <em>proven.</em></>}
             </h1>
             <p className="lead" style={{ marginTop: 26 }}>
               {FR ? "Peptides lyophilisés pour la recherche, analysés par un laboratoire indépendant." : "Lyophilised research peptides, analysed by an independent laboratory."}
@@ -5611,6 +5613,13 @@ const botAnswer = (text, ctx) => {
 
 /* ─── WIDGET CHATBOT ─────────────────────────────────────── */
 const Chatbot = ({ lang, cur }) => {
+  /* sur téléphone, la bulle n'apparaît qu'après le premier écran (elle ne cache plus les boutons du haut) */
+  const [shown, setShown] = useState(typeof window === "undefined" ? false : window.innerWidth > 700);
+  useEffect(() => {
+    const on = () => setShown(window.innerWidth > 700 || window.scrollY > window.innerHeight * 0.9);
+    on(); window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
+  }, []);
   const FR = lang === "FR";
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -5648,7 +5657,7 @@ const Chatbot = ({ lang, cur }) => {
           </form>
         </div>
       )}
-      <button className="bot-fab" onClick={() => setOpen((o) => !o)} aria-label={FR ? "Ouvrir l'assistant" : "Open the assistant"}>
+      <button className={"bot-fab" + (shown || open ? "" : " bot-hide")} onClick={() => setOpen((o) => !o)} aria-label={FR ? "Ouvrir l'assistant" : "Open the assistant"}>
         {open ? "✕" : (FR ? "Assistant" : "Assistant")}
       </button>
     </>
@@ -6116,6 +6125,15 @@ export default function App({ initialPath } = {}) {
 /* ─── DICTIONNAIRES DE TRADUCTION (clé = texte anglais affiché) ─── */
 /* Dictionnaire allemand : clé = texte anglais affiché (nombres → {#}, noms de produits → {N}). */
 const XL_DE = {
+"Kit of {#} vials · batch analysed and published": "Kit mit {#} Fläschchen · Charge analysiert und veröffentlicht",
+"The {#} lines to check, the {#} signs of a fake report, and how to verify a report in {#} seconds. With a real example, line by line.": "Die {#} Zeilen, die zu prüfen sind, die {#} Anzeichen eines gefälschten Berichts und wie Sie einen Bericht in {#} Sekunden überprüfen. Mit einem echten Beispiel, Zeile für Zeile.",
+"Get the guide": "Leitfaden erhalten",
+"How to read a COA: the {#}-minute guide →": "Einen COA lesen: der {#}-Minuten-Leitfaden →",
+"In-stock products are shipped from Paris within {#} h of payment confirmation. Delivery in {#} to {#} days in France, {#} to {#} business days in the rest of the European Union. A tracking number is sent to you on dispatch.": "Lagernde Produkte werden innerhalb von {#} h nach Zahlungsbestätigung aus Paris versendet. Lieferung in {#} bis {#} Tagen in Frankreich, {#} bis {#} Werktagen im Rest der Europäischen Union. Beim Versand erhalten Sie eine Sendungsnummer.",
+"In-stock products are shipped from Paris within {#} h of payment confirmation. Delivery usually takes {#} to {#} days in France, {#} to {#} business days in the rest of the European Union and {#} to {#} business days for international destinations; these timescales are estimates. The risk of loss or damage passes to you when you take physical possession of the parcel.": "Lagernde Produkte werden innerhalb von {#} h nach Zahlungsbestätigung aus Paris versendet. Die Lieferung dauert in der Regel {#} bis {#} Tage in Frankreich, {#} bis {#} Werktage im Rest der Europäischen Union und {#} bis {#} Werktage für internationale Ziele; diese Fristen sind Schätzungen. Die Gefahr des Verlusts oder der Beschädigung geht auf Sie über, sobald Sie das Paket physisch in Besitz nehmen.",
+"Shipping is paid by the customer and depends on the country (tracked Colissimo). Bacteriostatic water ordered on its own: {#}€ in France. “Secure delivery” option: in France and its overseas territories, +{#}€ for a parcel handed over against signature and insured up to {#}€; elsewhere, the parcel is insured for the order value ({#}€ per {#}€, {#}€ maximum), signature already included. We do not ship to Russia or Belarus.": "Der Versand wird vom Kunden bezahlt und hängt vom Land ab (Colissimo mit Sendungsverfolgung). Bakteriostatisches Wasser einzeln bestellt: {#}€ in Frankreich. Option „Sichere Lieferung“: in Frankreich und den Überseegebieten +{#}€ für ein Paket gegen Unterschrift, versichert bis {#}€; anderswo ist das Paket zum Bestellwert versichert ({#}€ pro {#}€, maximal {#}€), Unterschrift bereits inbegriffen. Wir liefern nicht nach Russland oder Belarus.",
+"Purity,": "Reinheit,",
+"proven.": "bewiesen.",
 "Every batch.": "Jede Charge.",
 "Analysed.": "Analysiert.",
 "Published.": "Veröffentlicht.",
@@ -7041,6 +7059,15 @@ const XL_DE = {
 };
 /* Dictionnaire néerlandais : même principe que XL_DE. */
 const XL_NL = {
+"Kit of {#} vials · batch analysed and published": "Kit van {#} flesjes · batch geanalyseerd en gepubliceerd",
+"The {#} lines to check, the {#} signs of a fake report, and how to verify a report in {#} seconds. With a real example, line by line.": "De {#} regels om te controleren, de {#} tekenen van een vals rapport en hoe u een rapport in {#} seconden controleert. Met een echt voorbeeld, regel voor regel.",
+"Get the guide": "Ontvang de gids",
+"How to read a COA: the {#}-minute guide →": "Een COA lezen: de gids van {#} minuten →",
+"In-stock products are shipped from Paris within {#} h of payment confirmation. Delivery in {#} to {#} days in France, {#} to {#} business days in the rest of the European Union. A tracking number is sent to you on dispatch.": "Producten op voorraad worden binnen {#} u na bevestiging van de betaling vanuit Parijs verzonden. Levering in {#} tot {#} dagen in Frankrijk, {#} tot {#} werkdagen in de rest van de Europese Unie. Bij verzending ontvangt u een trackingnummer.",
+"In-stock products are shipped from Paris within {#} h of payment confirmation. Delivery usually takes {#} to {#} days in France, {#} to {#} business days in the rest of the European Union and {#} to {#} business days for international destinations; these timescales are estimates. The risk of loss or damage passes to you when you take physical possession of the parcel.": "Producten op voorraad worden binnen {#} u na bevestiging van de betaling vanuit Parijs verzonden. Levering duurt doorgaans {#} tot {#} dagen in Frankrijk, {#} tot {#} werkdagen in de rest van de Europese Unie en {#} tot {#} werkdagen voor internationale bestemmingen; deze termijnen zijn schattingen. Het risico van verlies of beschadiging gaat op u over zodra u het pakket fysiek in bezit neemt.",
+"Shipping is paid by the customer and depends on the country (tracked Colissimo). Bacteriostatic water ordered on its own: {#}€ in France. “Secure delivery” option: in France and its overseas territories, +{#}€ for a parcel handed over against signature and insured up to {#}€; elsewhere, the parcel is insured for the order value ({#}€ per {#}€, {#}€ maximum), signature already included. We do not ship to Russia or Belarus.": "De verzendkosten zijn voor de klant en hangen af van het land (Colissimo met tracking). Bacteriostatisch water apart besteld: {#}€ in Frankrijk. Optie „Beveiligde levering”: in Frankrijk en de overzeese gebieden +{#}€ voor een pakket tegen handtekening, verzekerd tot {#}€; elders is het pakket verzekerd voor de bestelwaarde ({#}€ per {#}€, maximaal {#}€), handtekening inbegrepen. Wij verzenden niet naar Rusland of Wit-Rusland.",
+"Purity,": "Zuiverheid,",
+"proven.": "bewezen.",
 "Every batch.": "Elke batch.",
 "Analysed.": "Geanalyseerd.",
 "Published.": "Gepubliceerd.",

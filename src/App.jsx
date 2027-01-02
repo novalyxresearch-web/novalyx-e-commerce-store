@@ -2395,6 +2395,50 @@ input[type=checkbox]{accent-color:#CE6F96}
 .pcard h3,.pcard-name,.sheet h2,.sheet h1{font-weight:300}
 /* Photos sur fond noir : plus de cadre clair */
 .pimg,.pshot,.gallery img,.sheet img,.zoomwrap,.pcard-vial,.modal-vial{background:#0E0509!important}
+/* ─── COUCHE LUXE : même langage que les étiquettes des flacons ───
+   Poppins fine, filets roses de 1 px, petites capitales espacées comme « RESEARCH · PARIS »,
+   pas de boîtes pleines ni d'ombres : les produits flottent sur le noir. */
+body{font-weight:300;letter-spacing:.005em}
+b,strong{font-weight:500}
+.eyebrow,.coa-label,.fact-k,.pcard-plabel{font-family:var(--sans)!important;font-weight:500!important;font-size:10.5px!important;letter-spacing:.24em!important;text-transform:uppercase;color:var(--mute)!important}
+.lead{font-weight:300;color:var(--ink2)}
+.big-num{font-weight:200!important;letter-spacing:-.03em}
+.hero-bg{display:none!important}
+.hero{background:radial-gradient(60% 50% at 70% 0%,rgba(206,111,150,.10),transparent 70%),#0E0509!important}
+/* cartes produit : plus de boîte, un filet rose fin au-dessus, photo sur le noir */
+.pcard,.pcard:hover{background:transparent!important;border:0!important;border-top:1px solid rgba(206,111,150,.28)!important;border-radius:0!important;box-shadow:none!important;padding:22px 2px 26px!important;transform:none!important}
+.pcard-name{font-family:var(--sans)!important;font-weight:200!important;font-size:27px!important;letter-spacing:-.01em!important;color:var(--ink)!important}
+.pcard-price{font-family:var(--sans)!important;font-weight:300!important;font-size:24px!important;letter-spacing:-.01em!important}
+.pcard-sizes,.pcard-lot,.pcard-btc,.pcard-deal{font-family:var(--sans)!important;font-weight:300!important;color:var(--mute)!important}
+.pcard-foot{border-top:1px solid var(--line2)!important}
+.pcard-vial img,.kitphoto img{border-radius:4px!important}
+.kitcap{font-weight:500;letter-spacing:.24em;font-size:10px;color:var(--mute)}
+.tag,.chip-cat,.pcard-tag,.chip-coa{background:transparent!important;border:1px solid rgba(206,111,150,.35)!important;color:#E59CBB!important;font-weight:500;letter-spacing:.18em;font-size:10px!important;border-radius:999px}
+/* encadrés : filets fins au lieu d'aplats */
+.sheet,.fact,.step,.gate-card,.btc-callout{background:transparent!important;border:1px solid rgba(206,111,150,.20)!important;border-radius:6px!important;box-shadow:none!important}
+.sheet-row{border-color:var(--line2)!important;font-weight:300}
+/* boutons : fins et nets */
+.btn{border-radius:999px!important;font-weight:400!important;letter-spacing:.03em!important;box-shadow:none!important}
+.btn-ink,.buy-btn.btn-ink,.hero-cta .btn-ink,.mbar .btn-ink,.qa-btn{background:#F7F3F0!important;color:#0E0509!important}
+.btn-line,.btn-light{background:transparent!important;border:1px solid rgba(247,243,240,.30)!important;color:var(--ink)!important}
+.btn-line:hover,.btn-light:hover{border-color:#CE6F96!important;background:transparent!important;color:var(--ink)!important}
+/* sections séparées par un filet rose très fin */
+.sec+.sec{border-top:1px solid rgba(206,111,150,.14)}
+.nav{border-bottom:1px solid rgba(206,111,150,.16)!important}
+/* bandeau photo pleine largeur (10 flacons) */
+.lux-band{position:relative;margin:0;background:#0E0509;border-top:1px solid rgba(206,111,150,.18);border-bottom:1px solid rgba(206,111,150,.18)}
+.lux-band img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover}
+.lux-band figcaption{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink2);font-weight:500}
+@media(max-width:700px){.lux-band img{height:240px;object-fit:cover}.lux-band figcaption{bottom:10px;font-size:9.5px}}
+.qa-btn.qa-soon{background:transparent!important;color:var(--ink)!important;border:1px solid rgba(247,243,240,.30)!important}
+.qa-btn.qa-soon:hover{border-color:#CE6F96!important}
+.lux-band+.wrap .facts{margin-top:44px}
+.hero-prod .kitcap{white-space:nowrap;letter-spacing:.16em}
+/* bandeau du haut fixe (pas de défilement : plus sobre, plus luxe) */
+.ticker .ticker-track{display:none!important}
+.ticker .ticker-static{display:block!important;text-align:center;font-size:10px;letter-spacing:.2em;font-weight:500}
+@media(max-width:700px){.ticker .ticker-static{font-size:8.5px;letter-spacing:.08em;line-height:1.5}}
+@media(max-width:700px){.lux-band img{height:320px!important;object-fit:cover;object-position:50% 45%}.lux-band figcaption{position:static;padding:12px 16px 16px}}
 /* Bande défilante du haut : --ink est clair ici, on garde une bande foncée */
 .notice{background:#1A0D15!important;color:var(--ink2)!important;border-bottom:1px solid var(--line2)}
 `;
@@ -3148,7 +3192,7 @@ const QuickAdd = ({ p, cur, lang }) => {
   if (!add) return null;
   if (opts.length === 0) {
     /* Format avec « Me prévenir » : le bouton ouvre la fiche (le clic remonte à la carte), où se trouve le formulaire. */
-    if (visVariants(p).some(v => NOTIFY_ON(p, v.size))) return <div className="qa"><button type="button" className="qa-btn">{FR ? "Me prévenir de l'arrivée" : "Notify me on arrival"}</button></div>;
+    if (visVariants(p).some(v => NOTIFY_ON(p, v.size))) return <div className="qa"><button type="button" className="qa-btn qa-soon">{FR ? "Me prévenir de l'arrivée" : "Notify me on arrival"}</button></div>;
     return <div className="qa" onClick={(e) => e.stopPropagation()}><button type="button" className="qa-btn" disabled style={{ opacity: .6, cursor: "default" }}>{soonLabel(p, FR)}</button></div>;
   }
   const v = opts.find(o => o.size === sz) || opts[0];
@@ -3828,6 +3872,12 @@ const Home = ({ go, cur, openProduct, lang }) => {
           </div>
         </div>
       </section>
+
+      {/* BANDEAU LUXE : le kit de 10 flacons en ligne, pleine largeur */}
+      <figure className="lux-band">
+        <img src="/products/kit10/glp3rt-5-mg.jpg" alt={FR ? "Kit de 10 flacons GLP-3RT 5 mg Novalyx, lot NLR-2026-002" : "Kit of 10 Novalyx GLP-3RT 5 mg vials, batch NLR-2026-002"} width="2400" height="1000" loading="eager" decoding="async" />
+        <figcaption>{FR ? "Kit de 10 flacons · lot analysé et publié" : "Kit of 10 vials · batch analysed and published"}</figcaption>
+      </figure>
 
       {/* FACTS */}
       <div className="wrap">
@@ -6036,6 +6086,8 @@ export default function App({ initialPath } = {}) {
 /* ─── DICTIONNAIRES DE TRADUCTION (clé = texte anglais affiché) ─── */
 /* Dictionnaire allemand : clé = texte anglais affiché (nombres → {#}, noms de produits → {N}). */
 const XL_DE = {
+"Kit of 10 vials · batch analysed and published": "Kit mit 10 Fläschchen · Charge analysiert und veröffentlicht",
+"Kit of 10 Novalyx GLP-3RT 5 mg vials, batch NLR-2026-002": "Kit mit 10 Novalyx GLP-3RT 5 mg Fläschchen, Charge NLR-2026-002",
 "10 in a row": "10 in einer Reihe",
 "Single vial": "Einzelnes Fläschchen",
 "View": "Ansicht",
@@ -6942,6 +6994,8 @@ const XL_DE = {
 };
 /* Dictionnaire néerlandais : même principe que XL_DE. */
 const XL_NL = {
+"Kit of 10 vials · batch analysed and published": "Kit van 10 flesjes · batch geanalyseerd en gepubliceerd",
+"Kit of 10 Novalyx GLP-3RT 5 mg vials, batch NLR-2026-002": "Kit van 10 Novalyx GLP-3RT 5 mg flesjes, batch NLR-2026-002",
 "10 in a row": "10 op een rij",
 "Single vial": "Los flesje",
 "View": "Weergave",

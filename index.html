@@ -283,11 +283,14 @@ footer .fl a:hover{color:var(--ink)}
 
 <main>
 <section class="hero"><img class="hex" src="img/aqualyx-hex.png" alt="" aria-hidden="true" width="581" height="390"><div class="wrap">
+  <div class="hero-text">
   <img class="hero-logo" src="img/aqualyx-logo.png" alt="Aqualyx Lab Solutions" width="720" height="368" fetchpriority="high">
-  <h1 data-i="h.t">Aucun lot n'est mis en vente avant le rapport du laboratoire.</h1>
-  <p class="lead" data-i="h.lead">Eau stérile à 0,9&nbsp;% d'alcool benzylique, en kit de 10 flacons de 3&nbsp;ml&nbsp;: 80&nbsp;€, livraison offerte. Les résultats du premier lot seront publiés ici, avec son numéro, avant la mise en vente.</p>
-  <div class="ctas"><a class="btn btn-p press" href="#produits" data-i="h.c1">Voir les produits</a><a class="btn btn-s press" href="#analyses" data-i="h.c2">Voir les contrôles</a></div>
+  <h1 data-i="h.t">Analysée avant d'être vendue.</h1>
+  <p class="lead" data-i="h.lead">Eau bactériostatique 3&nbsp;ml, en kits de 10. Chaque lot est publié avec son rapport.</p>
+  <div class="ctas"><a class="btn btn-p press" href="#produits" data-i="h.c1">Les produits</a><a class="btn btn-s press" href="#analyses" data-i="h.c2">Les contrôles</a></div>
   <div class="pills"><span class="pill" data-i="h.p1">Kits de 10 flacons</span><span class="pill" data-i="h.p2">Livraison offerte en France</span><span class="pill" data-i="h.p3">Usage laboratoire uniquement</span></div>
+  </div>
+  <a class="hero-visual" href="#produits" aria-label="Eau bactériostatique 3 ml"><img src="img/kit-3ml-v5.jpg" alt="" width="1376" height="768" fetchpriority="high"></a>
 </div></section>
 
 <section class="sec" id="produits"><div class="wrap">
@@ -430,9 +433,9 @@ EN:{
 "g.c3":"These products will be used in the laboratory only, never for human or veterinary use.",
 "g.go":"Enter the site","g.out":"Leave",
 "n.prod":"Products","n.ana":"Testing","n.meth":"Method","n.faq":"FAQ",
-"h.t":"No lot goes on sale before the laboratory report is in.",
-"h.lead":"Sterile water with 0.9% benzyl alcohol, in kits of 10 × 3 ml vials: €80, free shipping. The results for the first lot will be published here, with its lot number, before it goes on sale.",
-"h.c1":"See the products","h.c2":"See the tests",
+"h.t":"Tested before it's sold.",
+"h.lead":"Bacteriostatic water, 3 ml, in kits of 10. Every lot is published with its report.",
+"h.c1":"The products","h.c2":"The tests",
 "h.p1":"Kits of 10 vials","h.p2":"Free shipping in France","h.p3":"Laboratory use only",
 "p.t":"One product, for now.",
 "p.s":"Bacteriostatic water in 3 ml. The 10 ml and acetic acid water will follow, each with its own tests.",
@@ -507,9 +510,9 @@ DE:{
 "g.c3":"Diese Produkte werden ausschließlich im Labor verwendet, niemals zur Anwendung am Menschen oder Tier.",
 "g.go":"Website betreten","g.out":"Verlassen",
 "n.prod":"Produkte","n.ana":"Analysen","n.meth":"Methode","n.faq":"FAQ",
-"h.t":"Keine Charge kommt vor dem Laborbericht in den Verkauf.",
-"h.lead":"Steriles Wasser mit 0,9 % Benzylalkohol, im Kit mit 10 Fläschchen à 3 ml: 80 €, kostenloser Versand. Die Ergebnisse der ersten Charge werden hier mit ihrer Chargennummer veröffentlicht, bevor der Verkauf beginnt.",
-"h.c1":"Produkte ansehen","h.c2":"Kontrollen ansehen",
+"h.t":"Geprüft, bevor es verkauft wird.",
+"h.lead":"Bakteriostatisches Wasser, 3 ml, im 10er-Kit. Jede Charge wird mit ihrem Bericht veröffentlicht.",
+"h.c1":"Die Produkte","h.c2":"Die Kontrollen",
 "h.p1":"Kits mit 10 Fläschchen","h.p2":"Kostenloser Versand in Frankreich","h.p3":"Nur für den Laborgebrauch",
 "p.t":"Vorerst ein einziges Produkt.",
 "p.s":"Bakteriostatisches Wasser in 3 ml. Die 10-ml-Variante und das Essigsäurewasser folgen, jeweils mit eigenen Analysen.",
@@ -584,9 +587,9 @@ NL:{
 "g.c3":"Deze producten worden uitsluitend in het laboratorium gebruikt, nooit voor menselijk of diergeneeskundig gebruik.",
 "g.go":"Naar de website","g.out":"Verlaten",
 "n.prod":"Producten","n.ana":"Analyses","n.meth":"Methode","n.faq":"FAQ",
-"h.t":"Geen enkele batch gaat in de verkoop voordat het laboratoriumrapport binnen is.",
-"h.lead":"Steriel water met 0,9 % benzylalcohol, in een kit van 10 flesjes van 3 ml: €\u00a080, gratis verzending. De resultaten van de eerste batch worden hier gepubliceerd, met het batchnummer, voordat de verkoop begint.",
-"h.c1":"Bekijk de producten","h.c2":"Bekijk de controles",
+"h.t":"Getest voordat het verkocht wordt.",
+"h.lead":"Bacteriostatisch water, 3 ml, in kits van 10. Elke batch wordt met zijn rapport gepubliceerd.",
+"h.c1":"De producten","h.c2":"De controles",
 "h.p1":"Kits van 10 flesjes","h.p2":"Gratis verzending in Frankrijk","h.p3":"Alleen voor laboratoriumgebruik",
 "p.t":"Voorlopig één product.",
 "p.s":"Bacteriostatisch water in 3 ml. De 10 ml en het azijnzuurwater volgen later, elk met eigen analyses.",
@@ -841,6 +844,28 @@ h3{font-weight:400!important}
 .vanta-canvas{display:none!important}
 .prod .pt{font-weight:300!important;font-size:1.45rem!important;letter-spacing:-.01em!important}
 .prod .more{font-weight:400!important}
+/* accueil : titre fin à gauche, grande photo à droite (comme les maisons de luxe) */
+.hex{display:none!important}
+.nav a,.navr a{font-weight:300!important;letter-spacing:.02em}
+.hero .wrap{display:grid;gap:28px;align-items:center;text-align:left!important}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1fr 1.1fr;gap:48px}}
+.hero-text{display:grid;gap:22px;justify-items:start;text-align:left}
+.hero-logo{width:150px!important;height:auto!important;margin:0!important}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem)!important;text-align:left!important;max-width:12ch}
+.hero .lead{text-align:left!important;margin:0!important;max-width:34ch;color:var(--ink2)}
+.hero .ctas{justify-content:flex-start!important}
+.pills{justify-content:flex-start!important;gap:6px 22px!important;border-top:1px solid rgba(69,200,255,.22);padding-top:14px;margin-top:6px}
+.pill{background:transparent!important;border:0!important;padding:0!important;color:var(--ink2)!important;letter-spacing:.2em!important}
+.hero-visual{display:block}
+.hero-visual img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse at center,#000 58%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 58%,transparent 78%)}
+@media(max-width:899px){.hero-visual{order:-1;margin-inline:-16px}}
+.btn-p{background:#F2F7FF!important;color:#040C1C!important;box-shadow:none!important}
+.btn-s{background:transparent!important;border:1px solid rgba(242,247,255,.3)!important;color:var(--ink)!important}
+.sechead p{max-width:52ch;color:var(--ink2)}
+.prod .sub{color:var(--ink3)!important}
+.status .dot{width:5px!important;height:5px!important}
+.prod .art img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.prod:hover .art img{transform:scale(1.02)}
 .hero{background:radial-gradient(60% 55% at 50% 0%,rgba(47,140,255,.14),transparent 70%)!important}
 </style>
 </body>

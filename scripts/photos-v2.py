@@ -52,7 +52,7 @@ def load_base():
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
-def blue_powder(img):
+def blue_powder(img, k=1.0):
     a = np.asarray(img).astype(np.float32) / 255.0
     lum = a.mean(2)
     y0, y1, x0, x1 = POWDER
@@ -61,7 +61,7 @@ def blue_powder(img):
     m *= np.clip((lum - 0.05) / 0.12, 0, 1)
     m = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None]
     blue = np.array([0.09, 0.14, 0.62], np.float32)
-    tint = np.clip(blue * (0.10 + 0.78 * lum[..., None] ** 1.4) + 0.03 * lum[..., None] ** 8, 0, 1)
+    tint = np.clip(blue * k * (0.10 + 0.78 * lum[..., None] ** 1.4) + 0.03 * k * lum[..., None] ** 8, 0, 1)
     return Image.fromarray((np.clip(a * (1 - m) + tint * m, 0, 1) * 255).astype(np.uint8))
 
 
@@ -200,6 +200,9 @@ def main_kits():
         single = pfn.wrap(b, art)
         opq = opaque(single)
         k55, k10 = kits(single, sil, opq)
+        # flacon seul : bleu plus profond que dans les kits (les kits sont éclaircis pour l'effet de groupe)
+        if pid in pfn.BLUE:
+            single = pfn.wrap(blue_powder(base, 0.62), art)
         big = single.resize((1200, 1200), Image.LANCZOS)
         big.save(os.path.join(OUT, f"{pid}-{d}.jpg"), quality=90, optimize=True, progressive=True)
         k55.save(os.path.join(OUT, "kit", f"{pid}-{d}.jpg"), quality=88, optimize=True, progressive=True)

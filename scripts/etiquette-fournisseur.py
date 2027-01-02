@@ -16,33 +16,33 @@ ITEMS = [("ghk-50mg", "GHK-Copper", "50 mg", "Lyophilized peptide", "NLR-2027-00
 
 
 def label(name, dose, kind, batch, t):
+    """Version épurée : marque, nom + dosage, filet, mention recherche et batch. Rien d'autre."""
     W, H = int(W_MM * MM), int(H_MM * MM)
     im = Image.new("RGB", (W, H), t["bg"])
     d = ImageDraw.Draw(im)
-    L, R = SAFE * MM, W - SAFE * MM
-    # en-tête
-    logo(d, L - 0.3 * MM, 2.2 * MM, 3.8, t)
-    spaced(d, L + 4.0 * MM, 2.3 * MM, "NOVALYX", font("Regular", 5.6), t["ink"], 0.5)
-    spaced(d, L + 4.1 * MM, 4.7 * MM, "RESEARCH · PARIS", font("Medium", 2.6), t["mute"], 0.25)
-    fb = font("Medium", 3.2)
-    bt = f"BATCH: {batch}"
-    tw = sum(d.textlength(c, font=fb) + 0.12 * MM for c in bt) - 0.12 * MM
-    spaced(d, R - tw, 2.9 * MM, bt, fb, t["ink"], 0.12)
-    # nom + dosage
-    pt = 13
+    L, R = 3.2 * MM, W - 3.2 * MM
+    # marque seule, petite et très espacée
+    logo(d, L - 0.3 * MM, 2.9 * MM, 3.0, t)
+    spaced(d, L + 3.4 * MM, 3.0 * MM, "NOVALYX", font("Regular", 4.4), t["ink"], 0.75)
+    # nom + dosage, au centre de l'étiquette
+    pt = 12
     while pt > 8:
         fN = font("ExtraLight", pt)
-        if d.textlength(name, font=fN) + 1.3 * MM + d.textlength(dose, font=font("Light", 5.2)) <= R - L:
+        if d.textlength(name, font=fN) + 1.2 * MM + d.textlength(dose, font=font("Light", 4.6)) <= R - L:
             break
         pt -= 0.5
-    base = 6.9 * MM + fN.getmetrics()[0]
+    base = 11.6 * MM
     d.text((L, base), name, font=fN, fill=t["ink"], anchor="ls")
-    d.text((L + d.textlength(name, font=fN) + 1.3 * MM, base), dose, font=font("Light", 5.2), fill=t["mute"], anchor="ls")
-    # filet rose + mentions
-    y = 13.6 * MM
-    d.line([(L, y), (R, y)], fill=t["pink"], width=max(1, int(0.09 * MM)))
-    d.text((L, y + 0.8 * MM), f"{kind} · Store dry, away from light", font=font("Regular", 2.9), fill=t["mute"])
-    spaced(d, L, y + 2.6 * MM, "FOR RESEARCH USE ONLY · NOT FOR HUMAN OR VETERINARY USE", font("Medium", 2.55), t["ink"], 0.03)
+    d.text((L + d.textlength(name, font=fN) + 1.2 * MM, base), dose, font=font("Light", 4.6), fill=t["mute"], anchor="ls")
+    # filet rose très fin
+    y = 13.9 * MM
+    d.line([(L, y), (R, y)], fill=t["pink"], width=max(1, int(0.07 * MM)))
+    # bas : mention obligatoire à gauche, batch à droite
+    fm = font("Medium", 2.2)
+    d.text((L, y + 1.5 * MM), "RESEARCH USE ONLY · NOT FOR HUMAN OR VETERINARY USE", font=fm, fill=t["mute"])
+    bt = f"BATCH: {batch}"
+    tw = sum(d.textlength(c, font=fm) + 0.1 * MM for c in bt) - 0.1 * MM
+    spaced(d, R - tw, y + 1.5 * MM, bt, fm, t["mute"], 0.1)
     return im
 
 

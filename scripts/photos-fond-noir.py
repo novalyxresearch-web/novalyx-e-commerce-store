@@ -138,6 +138,22 @@ def wrap(base, art):
     return Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8))
 
 
+BLUE = {"ghk", "formula03", "formula04"}      # poudre bleu cuivre (GHK-Cu, GLOW, KLOW)
+
+
+def blue_powder(img):
+    a = np.asarray(img).astype(np.float32) / 255.0
+    lum = a.mean(2)
+    m = np.zeros_like(lum)
+    m[722:915, 340:686] = 1
+    m *= np.clip((lum - 0.22) / 0.22, 0, 1)
+    m = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None]
+    blue = np.array([0.13, 0.19, 0.62], np.float32)
+    tint = blue * (0.12 + 0.78 * lum[..., None] ** 1.6)
+    tint = np.clip(tint + 0.05 * (lum[..., None] ** 8), 0, 1)        # petits reflets clairs sur les cristaux
+    return Image.fromarray((np.clip(a * (1 - m) + tint * m, 0, 1) * 255).astype(np.uint8))
+
+
 def vial_mask(w, h):
     """Silhouette du flacon (capsule + corps) pour superposer les rangées du kit."""
     m = Image.new("L", (w, h), 0)
@@ -151,34 +167,48 @@ def vial_mask(w, h):
 
 def kit(single, mask):
     W = 1200
-    canvas = Image.new("RGB", (W, W), (14, 5, 9))
-    g = Image.new("L", (W, W), 0)
-    gd = ImageDraw.Draw(g)
-    gd.ellipse([-200, -500, W + 200, 700], fill=38)              # halo discret en haut
-    glow = Image.new("RGB", (W, W), (46, 16, 30))
-    canvas = Image.composite(glow, canvas, g.filter(ImageFilter.GaussianBlur(160)))
+    # fond prune très sombre, lumière douce venant du haut, vignettage
+    yy, xx = np.mgrid[0:W, 0:W].astype(np.float32) / W
+    spot = np.exp(-(((xx - 0.5) / 0.55) ** 2 + ((yy - 0.30) / 0.42) ** 2))
+    bg = np.array([14, 5, 9], np.float32) + spot[..., None] * np.array([34, 12, 22], np.float32)
+    vig = 1 - 0.45 * np.clip(((xx - 0.5) ** 2 + (yy - 0.5) ** 2) / 0.5, 0, 1)
+    canvas = Image.fromarray(np.clip(bg * vig[..., None], 0, 255).astype(np.uint8))
     crop = single.crop((318, 40, 706, 1000))
     mcrop = mask.crop((318, 40, 706, 1000))
-    rows = [(0.44, 200, 0.80), (0.47, 515, 1.0)]                 # (échelle, y, luminosité)
-    for sc, y, lum in rows:
-        w, h = int(crop.width * sc), int(crop.height * sc)
-        v = crop.resize((w, h), Image.LANCZOS)
-        if lum < 1:
-            v = Image.blend(Image.new("RGB", v.size, (14, 5, 9)), v, lum)
-        mk = mcrop.resize((w, h), Image.LANCZOS)
-        n = 5
-        step = (W - 120) / n
-        off = 0 if sc > 0.45 else step * 0.0
-        for i in range(n):
-            cx = 60 + step * (i + 0.5) + off
-            if lum == 1.0:                                        # reflet doux sur le sol
-                body = int(h * 0.905)
-                ref = v.crop((0, int(body * 0.62), w, body)).transpose(Image.FLIP_TOP_BOTTOM)
-                fade = Image.linear_gradient("L").resize(ref.size).point(lambda t: int((255 - t) * 0.22))
-                rm = Image.composite(fade, Image.new("L", ref.size, 0), mk.crop((0, int(body * 0.62), w, body)).transpose(Image.FLIP_TOP_BOTTOM))
-                canvas.paste(ref, (int(cx - w / 2), y + body), rm)
-            canvas.paste(v, (int(cx - w / 2), y), mk)
-    return canvas
+    n, step = 5, (W - 150) / 5
+    # rangée du fond : plus petite, décalée d'un demi-flacon, floue (profondeur de champ) et plus sombre
+    sc = 0.40
+    w, h = int(crop.width * sc), int(crop.height * sc)
+    v = crop.resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(2.2))
+    v = Image.blend(Image.new("RGB", v.size, (14, 5, 9)), v, 0.72)
+    mk = mcrop.resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(2.2))
+    for i in range(n - 1):
+        cx = 75 + step * (i + 1)
+        canvas.paste(v, (int(cx - w / 2), 250), mk)
+    for cx in (75 + step * 0.0 + 40, 75 + step * 5 - 40):        # deux flacons du fond sur les bords, à demi visibles
+        canvas.paste(v, (int(cx - w / 2), 250), mk)
+    # ombre de contact au sol
+    sh = Image.new("L", (W, W), 0)
+    ImageDraw.Draw(sh).ellipse([40, 930, W - 40, 990], fill=140)
+    canvas = Image.composite(Image.new("RGB", (W, W), (4, 1, 3)), canvas, sh.filter(ImageFilter.GaussianBlur(22)))
+    # rangée de devant, nette, avec reflet sur le sol
+    sc = 0.47
+    w, h = int(crop.width * sc), int(crop.height * sc)
+    v = crop.resize((w, h), Image.LANCZOS)
+    mk = mcrop.resize((w, h), Image.LANCZOS)
+    y = 520
+    body = int(h * 0.905)
+    for i in range(n):
+        cx = 75 + step * (i + 0.5)
+        ref = v.crop((0, int(body * 0.6), w, body)).transpose(Image.FLIP_TOP_BOTTOM)
+        fade = Image.linear_gradient("L").resize(ref.size).point(lambda t: int((255 - t) * 0.20))
+        rm = Image.composite(fade, Image.new("L", ref.size, 0), mk.crop((0, int(body * 0.6), w, body)).transpose(Image.FLIP_TOP_BOTTOM))
+        canvas.paste(ref.filter(ImageFilter.GaussianBlur(1.5)), (int(cx - w / 2), y + body), rm)
+        canvas.paste(v, (int(cx - w / 2), y), mk)
+    # grain photo léger
+    a = np.asarray(canvas).astype(np.float32)
+    a += np.random.default_rng(7).normal(0, 2.2, a.shape[:2])[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
 def main():
@@ -186,7 +216,8 @@ def main():
     mask = vial_mask(*base.size)
     os.makedirs(os.path.join(OUT, "kit"), exist_ok=True)
     for pid, d, name, dose, kind, lot in PRODUCTS:
-        single = wrap(base, label_art(name, dose, kind, lot))
+        b = blue_powder(base) if pid in BLUE else base
+        single = wrap(b, label_art(name, dose, kind, lot))
         big = single.resize((1200, 1200), Image.LANCZOS)
         big.save(os.path.join(OUT, f"{pid}-{d}.jpg"), quality=90, optimize=True, progressive=True)
         kit_img = kit(single, mask)

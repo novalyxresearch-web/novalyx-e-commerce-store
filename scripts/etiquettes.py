@@ -120,9 +120,6 @@ def main():
             im = label(name, dose, kind, lot, t)                       # flacon : sans QR
             im.save(os.path.join(OUT, f"{slug}-{tn}.png"), dpi=(DPI, DPI))
             pages.append(im)
-            bx = label(name, dose, kind, lot, t, with_qr=True)         # boîte du kit : avec QR
-            bx.save(os.path.join(OUT, f"boite-{slug}-{tn}.png"), dpi=(DPI, DPI))
-            pages.append(bx)
     # planche A4 : toutes les étiquettes, pour imprimer ou envoyer au fournisseur
     A4 = (int(210 * MM), int(297 * MM))
     sheet = Image.new("RGB", A4, (255, 255, 255))

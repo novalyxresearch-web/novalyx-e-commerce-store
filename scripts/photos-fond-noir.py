@@ -128,6 +128,11 @@ def wrap(base, art):
     # anti-crénelage : flou léger à l'échelle 1
     al = warped[..., 3:4] * shade[None, :, None]
     rgb = warped[..., :3] / np.maximum(warped[..., 3:4], 1e-4)
+    # fond de l'étiquette foncé à la couleur du site (#0E0509), bords adoucis
+    yy = ys[:, None].astype(np.float32)
+    inside = np.clip(yy - (top[None, :] + 0.5), 0, 1.5) / 1.5 * np.clip((top[None, :] + H - 0.5) - yy, 0, 1.5) / 1.5
+    dark = 1 - 0.55 * inside[..., None]
+    out[ys[0]:ys[-1] + 1, x0:x1, :3] *= dark
     region = out[ys[0]:ys[-1] + 1, x0:x1, :3]
     out[ys[0]:ys[-1] + 1, x0:x1, :3] = region * (1 - al) + rgb * al
     return Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8))

@@ -2440,11 +2440,10 @@ b,strong{font-weight:500}
 .hero-visual img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side at 50% 46%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 46%,#000 62%,transparent 100%)}
 .hero-visual-cap{position:absolute;left:0;right:0;bottom:6%;display:flex;justify-content:center;gap:14px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);font-weight:500}
 .hero-proof{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:34px;padding-top:16px;border-top:1px solid rgba(206,111,150,.28);max-width:520px;font-size:12.5px;color:var(--ink2);text-decoration:none;font-weight:300}
-.hero-proof span:last-child{color:#E59CBB}
-.hero-proof:hover span:last-child{text-decoration:underline}
+.hero-proof{gap:6px 26px!important}
 @media(max-width:900px){.hero-visual{justify-self:center;max-width:420px;margin:-10px auto 0;order:-1}.hero-grid{display:flex!important;flex-direction:column}}
 @media (prefers-reduced-motion: no-preference){.hero-visual img{animation:nvx-lux-in 1.4s cubic-bezier(.2,.7,.2,1) both}@keyframes nvx-lux-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}}
-@media(min-width:901px){.hero-grid{grid-template-columns:1fr 1fr!important;align-items:center!important}.hero-visual{max-width:none;width:112%;margin-right:-6%;align-self:start;margin-top:-30px}.hero .display{font-size:clamp(44px,5vw,72px)!important}}
+@media(min-width:901px){.hero-grid{grid-template-columns:1fr 1fr!important;align-items:center!important}.hero-visual{max-width:none;width:112%;margin-right:-6%;align-self:start;margin-top:-30px}.hero .display{font-size:clamp(52px,5.8vw,86px)!important;line-height:1.02!important}}
 /* bandeau du haut fixe (pas de défilement : plus sobre, plus luxe) */
 .ticker .ticker-track{display:none!important}
 .ticker .ticker-static{display:block!important;text-align:center;font-size:10px;letter-spacing:.2em;font-weight:500}
@@ -3203,7 +3202,7 @@ const QuickAdd = ({ p, cur, lang }) => {
   if (!add) return null;
   if (opts.length === 0) {
     /* Format avec « Me prévenir » : le bouton ouvre la fiche (le clic remonte à la carte), où se trouve le formulaire. */
-    if (visVariants(p).some(v => NOTIFY_ON(p, v.size))) return <div className="qa"><button type="button" className="qa-btn qa-soon">{FR ? "Me prévenir de l'arrivée" : "Notify me on arrival"}</button></div>;
+    if (visVariants(p).some(v => NOTIFY_ON(p, v.size))) return <div className="qa"><button type="button" className="qa-btn qa-soon">{FR ? "Me prévenir" : "Notify me"}</button></div>;
     return <div className="qa" onClick={(e) => e.stopPropagation()}><button type="button" className="qa-btn" disabled style={{ opacity: .6, cursor: "default" }}>{soonLabel(p, FR)}</button></div>;
   }
   const v = opts.find(o => o.size === sz) || opts[0];
@@ -3236,7 +3235,6 @@ const ProductCard = ({ p, cur, onClick, lang }) => {
           <div className="pcard-plabel">{WS ? (FR ? "Prix du kit" : "Kit price") : (FR ? "À partir de" : "From")}</div>
           <div className="pcard-price">{WS && visVariants(p).length > 1 ? (FR ? "dès " : "from ") : ""}{priceShort(min, cur, lang)}</div>
           {WS && <div className="pcard-btc">{(() => { const v1 = visVariants(p).find(v => inStock(p, v.size)); if (!v1 && !canBuy(p)) return soonLabel(p, FR); return v1 ? (FR ? `${lowStock(p, v1.size, true) || "En stock"} · ${priceShort(Math.round(v1.price / KIT_SIZE * 100) / 100, cur, lang)} le flacon` : `${lowStock(p, v1.size, false) || "In stock"} · ${priceShort(Math.round(v1.price / KIT_SIZE * 100) / 100, cur, lang)} per vial`) : (FR ? `Précommande · soit ${price(Math.round(min / KIT_SIZE * 100) / 100, cur, lang)} par flacon · vendu par kit de 10` : `Pre-order · i.e. ${price(Math.round(min / KIT_SIZE * 100) / 100, cur, lang)} per vial · sold by kit of 10`); })()}</div>}
-          {CONFIG.BTC_ON && canBuy(p) && <div className="pcard-btc">{FR ? "−5 % si vous payez en Bitcoin" : "−5% when you pay with Bitcoin"}</div>}
           {!WS && CONFIG.BTC_ON && canBuy(p) && <div className="pcard-deal">{isKit(p.id) ? (FR ? "Moins cher qu'en achetant séparément" : "Cheaper than buying separately") : (FR ? "Jusqu'à −20 % dès 2 flacons" : "Up to −20% from 2 vials")}</div>}
         </div>
         <span className="link">{FR ? "Détails" : "Details"}</span>
@@ -3839,18 +3837,18 @@ const Home = ({ go, cur, openProduct, lang }) => {
           <div className="hero-text">
             <div className="eyebrow" style={{ marginBottom: 22 }}>Novalyx Research — Paris</div>
             <h1 className="display">
-              {FR ? <>Des peptides de recherche dont vous pouvez <em>vérifier l'analyse</em> <span className="nw">vous-même.</span></> : <>Research peptides whose <em>analysis</em> you can check yourself.</>}
+              {FR ? <><span className="nw">Chaque lot.</span> <em>Analysé.</em> Publié.</> : <><span className="nw">Every batch.</span> <em>Analysed.</em> Published.</>}
             </h1>
             <p className="lead" style={{ marginTop: 26 }}>
-              {FR ? "Peptides lyophilisés destinés aux laboratoires et aux chercheurs. Les analyses sont réalisées par un laboratoire indépendant et chaque rapport se vérifie publiquement, avec sa clé." : "Lyophilised peptides for laboratories and researchers. Analyses are performed by an independent laboratory, and every report can be verified publicly with its key."}
+              {FR ? "Peptides lyophilisés pour la recherche, analysés par un laboratoire indépendant." : "Lyophilised research peptides, analysed by an independent laboratory."}
             </p>
             <div className="hero-actions">
-              <PageLink className="btn btn-ink" to={ROUTES.products} onGo={() => go("products", "All")}>{FR ? "Voir le catalogue" : "View catalogue"} →</PageLink>
-              <PageLink className="btn btn-line" to={ROUTES.coa} onGo={() => go("coa")}>{FR ? "Consulter les analyses" : "See the analyses"}</PageLink>
+              <PageLink className="btn btn-ink" to={ROUTES.products} onGo={() => go("products", "All")}>{FR ? "Le catalogue" : "The catalogue"}</PageLink>
+              <PageLink className="btn btn-line" to={ROUTES.coa} onGo={() => go("coa")}>{FR ? "Les analyses" : "The analyses"}</PageLink>
             </div>
-            <a className="hero-proof" href={coaLink(hero)} target="_blank" rel="noopener noreferrer">
-              <span>{FR ? "Lot" : "Batch"} {hero.batch}</span><span>{FR ? "Pureté HPLC" : "HPLC purity"} {hero.purity ? num(String(hero.purity), lang) : "—"} %</span><span>{FR ? "Vérifier sur Janoshik" : "Verify on Janoshik"} ↗</span>
-            </a>
+            <div className="hero-proof">
+              <span>{FR ? "Laboratoire indépendant" : "Independent laboratory"}</span><span>{FR ? "Rapport vérifiable par clé" : "Report verifiable by key"}</span><span>{FR ? "Expédié de Paris sous 24 h" : "Shipped from Paris within 24 h"}</span>
+            </div>
           </div>
           {heroP && (
             <button className="hero-visual" onClick={() => openProduct(heroP)} aria-label={FR ? "Voir le produit GLP-3RT 5 mg" : "View GLP-3RT 5 mg"}>
@@ -3917,7 +3915,7 @@ const Home = ({ go, cur, openProduct, lang }) => {
           <div className="row-head">
             <div>
               <div className="eyebrow">{FR ? "Les plus demandés" : "Most requested"}</div>
-              <h2 className="h2" style={{ fontSize: "clamp(26px,4vw,38px)", marginTop: 8 }}>{FR ? "Commencez par l'essentiel." : "Start with the essentials."}</h2>
+              <h2 className="h2" style={{ fontSize: "clamp(26px,4vw,38px)", marginTop: 8 }}>{FR ? "La sélection." : "The selection."}</h2>
             </div>
             <PageLink className="link" to={ROUTES.products} onGo={() => go("products", "All")}>{FR ? "Tout le catalogue" : "Full catalogue"} →</PageLink>
           </div>
@@ -3934,8 +3932,8 @@ const Home = ({ go, cur, openProduct, lang }) => {
             <div className="btc-callout">
               <div>
                 <div className="eyebrow" style={{ color: "var(--green)" }}>{FR ? "Paiement Bitcoin" : "Bitcoin payment"}</div>
-                <h2 className="h2" style={{ fontSize: "clamp(26px,4vw,38px)", margin: "8px 0 10px" }}>{FR ? "Payer en Bitcoin, plus simple qu'il n'y paraît." : "Paying with Bitcoin is easier than it sounds."}</h2>
-                <p className="muted" style={{ fontSize: 15, lineHeight: 1.6, maxWidth: 560 }}>{FR ? "Si vous savez faire un achat en ligne, vous savez payer en Bitcoin : 10 minutes la première fois, 2 minutes ensuite. Le montant est toujours calculé en euros." : "If you can shop online, you can pay with Bitcoin: 10 minutes the first time, 2 minutes after that. The amount is always calculated in euros."}</p>
+                <h2 className="h2" style={{ fontSize: "clamp(26px,4vw,38px)", margin: "8px 0 10px" }}>{FR ? "Payer en Bitcoin." : "Pay with Bitcoin."}</h2>
+                <p className="muted" style={{ fontSize: 15, lineHeight: 1.6, maxWidth: 560 }}>{FR ? "10 minutes la première fois, 2 minutes ensuite. Montant calculé en euros." : "10 minutes the first time, 2 after. Amount calculated in euros."}</p>
               </div>
               <ol className="btc-mini">
                 {(FR ? [["01", "Achetez du Bitcoin", "Revolut, Kraken ou Coinbase"], ["02", "Passez commande", "une facture avec QR code s'affiche"], ["03", "Envoyez le paiement", "scannez, vérifiez, validez"]]
@@ -3952,8 +3950,8 @@ const Home = ({ go, cur, openProduct, lang }) => {
       {/* METHOD */}
       <section className="sec">
         <div className="wrap">
-          <SecHead n="01" label={FR ? "Méthode" : "Method"} title={FR ? "Quatre étapes, aucune zone d'ombre." : "Four steps, nothing hidden."}>
-            {FR ? "La confiance ne se décrète pas, elle se documente. Voici exactement ce qui se passe entre la production et votre laboratoire." : "Trust isn't claimed, it's documented. Here is exactly what happens between production and your laboratory."}
+          <SecHead n="01" label={FR ? "Méthode" : "Method"} title={FR ? "Notre méthode." : "Our method."}>
+            {FR ? "Avant votre laboratoire, chaque lot passe par un autre." : "Before your laboratory, every batch goes through another."}
           </SecHead>
           <div className="steps">
             {(FR ? [
@@ -4012,8 +4010,8 @@ const Home = ({ go, cur, openProduct, lang }) => {
       <section className="band sec">
         <div className="wrap" style={{ display: "grid", gap: 30 }}>
           <div className="eyebrow">§ 04 — {FR ? "Professionnels" : "Professionals"}</div>
-          <h2 className="h2" style={{ maxWidth: 760 }}>{FR ? "Laboratoires et revendeurs : tarifs dégressifs, rapports inclus." : "Laboratories and resellers: volume pricing, reports included."}</h2>
-          <p className="lead">{FR ? "Pour les commandes en volume, les approvisionnements réguliers ou une demande de document spécifique, écrivez-nous. Réponse sous un jour ouvré." : "For volume orders, recurring supply or a specific document request, write to us. Reply within one business day."}</p>
+          <h2 className="h2" style={{ maxWidth: 760 }}>{FR ? "Laboratoires et revendeurs." : "Laboratories and resellers."}</h2>
+          <p className="lead">{FR ? "Tarifs dégressifs, rapports inclus. Réponse sous un jour ouvré." : "Volume pricing, reports included. Reply within one business day."}</p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
             <a className="btn btn-light" style={{ background: "#fff", color: "var(--ink)" }} href={`mailto:${CONFIG.EMAIL}?subject=${encodeURIComponent("Demande tarifs professionnels - Novalyx Research")}`}>{FR ? "Demander un tarif" : "Request pricing"}</a>
             <a className="btn btn-light" href={FR ? "/novalyx-catalogue.pdf" : "/novalyx-catalogue-en.pdf"} download>{FR ? "Catalogue PDF" : "PDF catalogue"}</a>
@@ -6106,6 +6104,23 @@ export default function App({ initialPath } = {}) {
 /* ─── DICTIONNAIRES DE TRADUCTION (clé = texte anglais affiché) ─── */
 /* Dictionnaire allemand : clé = texte anglais affiché (nombres → {#}, noms de produits → {N}). */
 const XL_DE = {
+"Every batch.": "Jede Charge.",
+"Analysed.": "Analysiert.",
+"Published.": "Veröffentlicht.",
+"Lyophilised research peptides, analysed by an independent laboratory.": "Lyophilisierte Forschungspeptide, analysiert von einem unabhängigen Labor.",
+"The catalogue": "Der Katalog",
+"The analyses": "Die Analysen",
+"Independent laboratory": "Unabhängiges Labor",
+"Report verifiable by key": "Bericht per Schlüssel überprüfbar",
+"Shipped from Paris within {#} h": "Versand aus Paris innerhalb von {#} h",
+"The selection.": "Die Auswahl.",
+"Our method.": "Unsere Methode.",
+"Before your laboratory, every batch goes through another.": "Bevor sie Ihr Labor erreicht, durchläuft jede Charge ein anderes.",
+"Pay with Bitcoin.": "Mit Bitcoin bezahlen.",
+"{#} minutes the first time, {#} after. Amount calculated in euros.": "{#} Minuten beim ersten Mal, danach {#}. Betrag in Euro berechnet.",
+"Laboratories and resellers.": "Labore und Wiederverkäufer.",
+"Volume pricing, reports included. Reply within one business day.": "Staffelpreise, Berichte inklusive. Antwort innerhalb eines Werktags.",
+"Notify me": "Benachrichtigen",
 "Kit of 10 vials · batch analysed and published": "Kit mit 10 Fläschchen · Charge analysiert und veröffentlicht",
 "Kit of 10 Novalyx GLP-3RT 5 mg vials, batch NLR-2026-002": "Kit mit 10 Novalyx GLP-3RT 5 mg Fläschchen, Charge NLR-2026-002",
 "10 in a row": "10 in einer Reihe",
@@ -7014,6 +7029,23 @@ const XL_DE = {
 };
 /* Dictionnaire néerlandais : même principe que XL_DE. */
 const XL_NL = {
+"Every batch.": "Elke batch.",
+"Analysed.": "Geanalyseerd.",
+"Published.": "Gepubliceerd.",
+"Lyophilised research peptides, analysed by an independent laboratory.": "Gevriesdroogde onderzoekspeptiden, geanalyseerd door een onafhankelijk laboratorium.",
+"The catalogue": "De catalogus",
+"The analyses": "De analyses",
+"Independent laboratory": "Onafhankelijk laboratorium",
+"Report verifiable by key": "Rapport controleerbaar met sleutel",
+"Shipped from Paris within {#} h": "Verzonden vanuit Parijs binnen {#} u",
+"The selection.": "De selectie.",
+"Our method.": "Onze methode.",
+"Before your laboratory, every batch goes through another.": "Voordat ze uw laboratorium bereikt, gaat elke batch langs een ander.",
+"Pay with Bitcoin.": "Betalen met Bitcoin.",
+"{#} minutes the first time, {#} after. Amount calculated in euros.": "{#} minuten de eerste keer, daarna {#}. Bedrag berekend in euro.",
+"Laboratories and resellers.": "Laboratoria en wederverkopers.",
+"Volume pricing, reports included. Reply within one business day.": "Staffelprijzen, rapporten inbegrepen. Antwoord binnen één werkdag.",
+"Notify me": "Laat het me weten",
 "Kit of 10 vials · batch analysed and published": "Kit van 10 flesjes · batch geanalyseerd en gepubliceerd",
 "Kit of 10 Novalyx GLP-3RT 5 mg vials, batch NLR-2026-002": "Kit van 10 Novalyx GLP-3RT 5 mg flesjes, batch NLR-2026-002",
 "10 in a row": "10 op een rij",

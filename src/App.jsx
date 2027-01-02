@@ -2372,6 +2372,24 @@ thead th{background:#1A0D15;color:var(--ink)}
 tbody tr:nth-child(even){background:rgba(247,243,240,.03)}
 details,summary{border-color:var(--line)}
 .rule{border-top-color:var(--line)}
+/* Après une navigation dans le site, React réécrit les styles directs en rgb() :
+   mêmes règles que ci-dessus, version rgb, sinon les blocs repassent en rose pâle. */
+[style*="rgb(251, 237, 236)"],[style*="rgb(251, 233, 240)"],[style*="rgb(251, 243, 228)"],[style*="rgb(250, 237, 235)"],[style*="rgb(251, 250, 247)"],[style*="rgb(245, 243, 238)"]{
+  background:#2A1420!important;color:var(--ink)!important;border-color:#4A2335!important}
+[style*="background: rgb(42, 15, 28)"]{background:#1A0D15!important;color:var(--ink)!important}
+/* Textes sombres posés en style direct (illisibles sur fond foncé) */
+[style*=";color:#2A0F1C"],[style^="color:#2A0F1C"],[style*="; color: rgb(42, 15, 28)"],[style^="color: rgb(42, 15, 28)"],[style*="color:#4A2A38"],[style*="color: rgb(74, 42, 56)"]{color:var(--ink2)!important}
+[style*="color:#7F2F51"],[style*="color: rgb(127, 47, 81)"]{color:#E59CBB!important}
+[style*="color:#7A4E0E"],[style*="color: rgb(122, 78, 14)"]{color:#F0C987!important}
+[style*="color:#9B2C2C"],[style*="color: rgb(155, 44, 44)"],[style*="color:#B3261E"],[style*="color: rgb(179, 38, 30)"]{color:#FF9A94!important}
+/* Boutons clairs : texte toujours foncé, quel que soit le bloc parent */
+.btn-ink,.btn-ink *{color:#0E0509!important}
+.btn-light[style*="#fff"],.btn-light[style*="rgb(255, 255, 255)"]{background:transparent!important;color:var(--ink)!important}
+.bot-fab{background:#F7F3F0;color:#0E0509;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.bot-fab:hover{background:#CE6F96;color:#0E0509}
+input[type=checkbox]{accent-color:#CE6F96}
+/* Bande défilante du haut : --ink est clair ici, on garde une bande foncée */
+.notice{background:#1A0D15!important;color:var(--ink2)!important;border-bottom:1px solid var(--line2)}
 `;
 
 const CSS = `

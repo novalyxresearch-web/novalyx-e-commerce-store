@@ -79,15 +79,17 @@ def label_art(name, dose, kind, lot):
     spaced(d, (L + 23 * S, 52 * S), "RESEARCH · PARIS", font("Medium", 6.8), MUTE, 1.5)
     # QR vers le lot (ou la page Analyses)
     url = "https://novalyxresearch.com/analyses" + (f"?lot={lot}" if lot else "")
-    q = qr(url, 38 * S)
-    tile = Image.new("RGBA", (42 * S, 42 * S), (246, 238, 241, 255))
-    tile.paste(Image.merge("RGBA", [q, q, q, Image.new("L", q.size, 255)]), (2 * S, 2 * S))
-    art.alpha_composite(tile, (int(Rr - 42 * S), int(26 * S)))
+    # QR à la taille réelle de l'étiquette imprimée (environ un tiers de la hauteur)
+    QS = 92
+    q = qr(url, (QS - 6) * S)
+    tile = Image.new("RGBA", (QS * S, QS * S), (246, 238, 241, 255))
+    tile.paste(Image.merge("RGBA", [q, q, q, Image.new("L", q.size, 255)]), (3 * S, 3 * S))
+    art.alpha_composite(tile, (int(Rr - QS * S), int(22 * S)))
     # nom + dosage
     size = 44
     while size > 24:
         fN = font("ExtraLight", size)
-        if d.textlength(name, font=fN) + 8 * S + d.textlength(dose, font=font("Light", 13)) <= Rr - L:
+        if d.textlength(name, font=fN) + 8 * S + d.textlength(dose, font=font("Light", 13)) <= Rr - L - (QS + 10) * S:
             break
         size -= 1
     d.text((L, 98 * S), name, font=fN, fill=INK)

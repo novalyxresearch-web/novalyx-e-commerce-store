@@ -2469,7 +2469,7 @@ body{background:radial-gradient(70% 520px at 72% 0,rgba(206,111,150,.10),transpa
 .ticker .ticker-track{display:none!important}
 .ticker .ticker-static{display:block!important;text-align:center;font-size:10px;letter-spacing:.2em;font-weight:500}
 @media(max-width:700px){.ticker .ticker-static{font-size:8px!important;letter-spacing:.06em!important;line-height:1.5}}
-@media(max-width:700px){.lux-band img{height:320px!important;object-fit:cover;object-position:50% 45%}.lux-band figcaption{position:static;padding:12px 16px 16px}}
+@media(max-width:700px){.lux-band img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:2400/760;object-fit:cover;object-position:50% 62%}.lux-band figcaption{position:static;padding:6px 16px 16px}}
 /* Bande défilante du haut : --ink est clair ici, on garde une bande foncée */
 .notice{background:#1A0D15!important;color:var(--ink2)!important;border-bottom:1px solid var(--line2)}
 `;

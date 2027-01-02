@@ -97,7 +97,6 @@ def label_art(name, dose, kind, lot):
     spaced(d, (L, 186 * S), "FOR RESEARCH USE ONLY · NOT FOR HUMAN OR VETERINARY USE", font("Medium", 6.9), INK, 0.15)
     if lot:
         spaced(d, (L, 204 * S), f"LOT {lot}", font("Medium", 8.4), MUTE, 0.9)
-    d.text((L, (220 if lot else 204) * S), "Verify this batch · novalyxresearch.com/analyses", font=font("Regular", 7.2), fill=MUTE)
     return art
 
 

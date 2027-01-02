@@ -109,8 +109,6 @@ def label(name, dose, kind, lot, t, with_qr=False):
     spaced(d, L, y + 2.9 * MM, "FOR RESEARCH USE ONLY · NOT FOR HUMAN OR VETERINARY USE", font("Medium", 2.9), t["ink"], 0.05)
     if lot:
         spaced(d, L, y + 4.8 * MM, f"LOT {lot}", font("Medium", 3.1), t["mute"], 0.12)
-    if not with_qr:
-        d.text((R, y + 4.8 * MM), "Verify · novalyxresearch.com/analyses", font=font("Regular", 2.8), fill=t["mute"], anchor="ra")
     return im
 
 

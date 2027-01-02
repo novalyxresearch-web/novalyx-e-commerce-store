@@ -92,13 +92,13 @@ def label(name, dose, kind, lot, t, with_qr=False):
         d.text((R - tile.width / 2, 1.9 * MM + tile.height + 0.5 * MM), "COA", font=font("Medium", 2.6), fill=t["mute"], anchor="mt")
     # nom + dosage (Poppins ExtraLight)
     maxw = R - (tile.width + 1.5 * MM if tile else 0) - L
-    pt = 17
+    pt = 15
     while pt > 8:
         fN = font("ExtraLight", pt)
         if d.textlength(name, font=fN) + 1.4 * MM + d.textlength(dose, font=font("Light", 5.4)) <= maxw:
             break
         pt -= 0.5
-    y_name = 8.1 * MM
+    y_name = 6.9 * MM
     base = y_name + fN.getmetrics()[0]
     d.text((L, base), name, font=fN, fill=t["ink"], anchor="ls")
     d.text((L + d.textlength(name, font=fN) + 1.4 * MM, base), dose, font=font("Light", 5.4), fill=t["mute"], anchor="ls")
@@ -108,7 +108,7 @@ def label(name, dose, kind, lot, t, with_qr=False):
     d.text((L, y + 0.9 * MM), f"{kind} · Store dry, away from light · 2–8 °C after reconstitution", font=font("Regular", 3.0), fill=t["mute"])
     spaced(d, L, y + 2.9 * MM, "FOR RESEARCH USE ONLY · NOT FOR HUMAN OR VETERINARY USE", font("Medium", 2.9), t["ink"], 0.05)
     if lot:
-        spaced(d, L, y + 4.8 * MM, f"LOT {lot}", font("Medium", 3.1), t["mute"], 0.12)
+        spaced(d, L, y + 4.8 * MM, f"BATCH: {lot}", font("Medium", 3.1), t["mute"], 0.12)
     return im
 
 

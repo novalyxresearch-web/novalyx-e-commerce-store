@@ -96,7 +96,7 @@ def label_art(name, dose, kind, lot):
     d.text((L, 168 * S), f"{kind} · Store dry, away from light", font=fs, fill=MUTE)
     spaced(d, (L, 186 * S), "FOR RESEARCH USE ONLY · NOT FOR HUMAN OR VETERINARY USE", font("Medium", 6.9), INK, 0.15)
     if lot:
-        spaced(d, (L, 204 * S), f"LOT {lot}", font("Medium", 8.4), MUTE, 0.9)
+        spaced(d, (L, 204 * S), f"BATCH: {lot}", font("Medium", 8.4), MUTE, 0.9)
     return art
 
 

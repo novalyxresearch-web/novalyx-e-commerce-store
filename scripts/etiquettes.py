@@ -96,7 +96,7 @@ def label(name, dose, kind, lot, t):
     d.text((L + d.textlength(name, font=fN) + 1.4 * MM, base), dose, font=font("Light", 5.4), fill=t["mute"], anchor="ls")
     # filet + mentions
     y = 15.0 * MM
-    d.line([(L, y), (R, y)], fill=t["pink"], width=max(2, int(0.18 * MM)))
+    d.line([(L, y), (R, y)], fill=t["pink"], width=max(1, int(0.09 * MM)))
     d.text((L, y + 0.9 * MM), f"{kind} · Store dry, away from light · 2–8 °C after reconstitution", font=font("Regular", 3.0), fill=t["mute"])
     spaced(d, L, y + 2.9 * MM, "FOR RESEARCH USE ONLY · NOT FOR HUMAN OR VETERINARY USE", font("Medium", 2.9), t["ink"], 0.05)
     if lot:

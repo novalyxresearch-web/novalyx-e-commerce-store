@@ -6,7 +6,7 @@ Usage : python3 scripts/photos-fond-noir.py [dossier_sortie]   (par défaut publ
 """
 import math, os, sys
 import numpy as np, cv2
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(ROOT, "docs/photos-fond-noir/base-flacon-etiquette-vierge.png")
@@ -94,7 +94,7 @@ def label_art(name, dose, kind, lot):
     nx = L + d.textlength(name, font=fN) + 8 * S
     d.text((nx, 98 * S + (size - 13) * S * 0.78), dose, font=font("Light", 13), fill=MUTE)
     # filet rose
-    d.line([(L, 160 * S), (Rr, 160 * S)], fill=PINK, width=int(1.4 * S))
+    d.line([(L, 160 * S), (Rr, 160 * S)], fill=PINK, width=int(0.7 * S))
     # mentions
     fs = font("Regular", 8.2)
     d.text((L, 168 * S), f"{kind} · Store dry, away from light", font=fs, fill=MUTE)
@@ -175,18 +175,38 @@ def kit(single, mask):
     canvas = Image.fromarray(np.clip(bg * vig[..., None], 0, 255).astype(np.uint8))
     crop = single.crop((318, 40, 706, 1000))
     mcrop = mask.crop((318, 40, 706, 1000))
+    # zone opaque = la forme exacte de l'étiquette (bords haut et bas en ellipse)
+    o = np.zeros((crop.height, crop.width), np.uint8)
+    for x in range(int(CX - R) + 2, int(CX + R) - 2):
+        t = TOP + CURVE * math.cos(math.asin(max(-0.999, min(0.999, (x - CX) / R))))
+        o[int(t - 40 + 1):int(t + H - 40 - 1), x - 318] = 255
+    # capsule + sertissage opaques (pixels clairs du haut du flacon)
+    lum = np.asarray(crop.convert("L"))
+    capm = np.zeros_like(o)
+    capm[8:285] = np.where(lum[8:285] > 30, 255, 0)
+    capm = cv2.morphologyEx(capm, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    o = np.maximum(o, capm)
+    opq = Image.fromarray(o).filter(ImageFilter.GaussianBlur(1.0))
+
+    def put(canvas, v, mk, op, box):
+        w, h = v.size
+        under = canvas.crop((box[0], box[1], box[0] + w, box[1] + h))
+        lit = ImageChops.lighter(under, v)
+        canvas.paste(lit, box, mk)      # verre transparent
+        canvas.paste(v, box, op)        # étiquette et capsule opaques
+
     n, step = 5, (W - 150) / 5
-    # rangée du fond : plus petite, décalée d'un demi-flacon, floue (profondeur de champ) et plus sombre
-    sc = 0.40
+    # rangée du fond : 5 flacons juste au-dessus, un peu plus petits, légèrement flous (profondeur de champ).
+    # Fusion « éclaircir » : le verre reste transparent sur le fond, comme sur une vraie photo.
+    sc = 0.43
     w, h = int(crop.width * sc), int(crop.height * sc)
-    v = crop.resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(2.2))
-    v = Image.blend(Image.new("RGB", v.size, (14, 5, 9)), v, 0.72)
-    mk = mcrop.resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(2.2))
-    for i in range(n - 1):
-        cx = 75 + step * (i + 1)
-        canvas.paste(v, (int(cx - w / 2), 250), mk)
-    for cx in (75 + step * 0.0 + 40, 75 + step * 5 - 40):        # deux flacons du fond sur les bords, à demi visibles
-        canvas.paste(v, (int(cx - w / 2), 250), mk)
+    v = crop.resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.6))
+    v = Image.blend(Image.new("RGB", v.size, (0, 0, 0)), v, 0.82)
+    mk = mcrop.resize((w, h), Image.LANCZOS)
+    op = opq.resize((w, h), Image.LANCZOS)
+    for i in range(n):
+        cx = 75 + step * (i + 0.5)
+        put(canvas, v, mk, op, (int(cx - w / 2), 215))
     # ombre de contact au sol
     sh = Image.new("L", (W, W), 0)
     ImageDraw.Draw(sh).ellipse([40, 930, W - 40, 990], fill=140)
@@ -196,6 +216,7 @@ def kit(single, mask):
     w, h = int(crop.width * sc), int(crop.height * sc)
     v = crop.resize((w, h), Image.LANCZOS)
     mk = mcrop.resize((w, h), Image.LANCZOS)
+    op = opq.resize((w, h), Image.LANCZOS)
     y = 520
     body = int(h * 0.905)
     for i in range(n):
@@ -204,7 +225,7 @@ def kit(single, mask):
         fade = Image.linear_gradient("L").resize(ref.size).point(lambda t: int((255 - t) * 0.20))
         rm = Image.composite(fade, Image.new("L", ref.size, 0), mk.crop((0, int(body * 0.6), w, body)).transpose(Image.FLIP_TOP_BOTTOM))
         canvas.paste(ref.filter(ImageFilter.GaussianBlur(1.5)), (int(cx - w / 2), y + body), rm)
-        canvas.paste(v, (int(cx - w / 2), y), mk)
+        put(canvas, v, mk, op, (int(cx - w / 2), y))
     # grain photo léger
     a = np.asarray(canvas).astype(np.float32)
     a += np.random.default_rng(7).normal(0, 2.2, a.shape[:2])[..., None]

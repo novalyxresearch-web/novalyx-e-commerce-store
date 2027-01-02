@@ -2459,6 +2459,7 @@ body{background:radial-gradient(70% 520px at 72% 0,rgba(206,111,150,.10),transpa
 [style*="color:#7A4E0E"],[style*="color: rgb(122, 78, 14)"]{color:#E59CBB!important}
 .ws-band{background:transparent!important;border:1px solid rgba(206,111,150,.28)!important;border-radius:6px!important;color:var(--ink2)!important}
 .ws-band b{color:var(--ink)!important;font-weight:500}
+.pcard-top{min-height:0!important;flex-wrap:nowrap!important}
 /* bandeau du haut fixe (pas de défilement : plus sobre, plus luxe) */
 .ticker .ticker-track{display:none!important}
 .ticker .ticker-static{display:block!important;text-align:center;font-size:10px;letter-spacing:.2em;font-weight:500}
@@ -3227,12 +3228,11 @@ const ProductCard = ({ p, cur, onClick, lang }) => {
     <div className="pcard" role="link" tabIndex={0} onClick={onClick} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } }}>
       <div className="pcard-top">
         <span className="tag">{tp(lang, p.category)}</span>
-        {coa ? <span className="chip-coa">COA {coa.size}{coa.purity ? ` · ${pct(coa.purity, lang)}` : ""}</span> : !inStock(p, main.size) && <span className="chip-soon">{canBuy(p) ? (FR ? "Précommande" : "Pre-order") : (FR ? "À venir" : "Coming soon")}</span>}
+        {!inStock(p, main.size) && <span className="chip-soon">{canBuy(p) ? (FR ? "Précommande" : "Pre-order") : (FR ? "À venir" : "Coming soon")}</span>}
       </div>
       <div className="pcard-vial"><Tilt max={6}><ProductPhoto p={p} size={main.size} h={190} /></Tilt></div>
       <a className="pcard-name" href={prodHref(p)} tabIndex={-1} onClick={(e) => e.preventDefault()}>{pn(p)}</a>
       <div className="pcard-sizes">{WS ? <>{FR ? "Kit de 10 flacons" : "Kit of 10 vials"} · {visVariants(p).map(v => v.size).join(" · ")}</> : isKit(p.id) ? (FR ? "GLP-3RT 5 mg + eau bactériostatique · 2 formats" : "GLP-3RT 5 mg + bacteriostatic water · 2 formats") : <>{visVariants(p).map(v => v.size).join(" · ")} · {FR ? "lyophilisé" : "lyophilised"}</>}</div>
-      {coa && coa.batch && <div className="pcard-lot">{FR ? "Lot" : "Batch"} {coa.batch} · {FR ? "analysé par Janoshik" : "analysed by Janoshik"}</div>}
       <div className="pcard-foot">
         <div>
           <div className="pcard-plabel">{WS ? (FR ? "Prix du kit" : "Kit price") : (FR ? "À partir de" : "From")}</div>
@@ -3240,7 +3240,7 @@ const ProductCard = ({ p, cur, onClick, lang }) => {
           {WS && <div className="pcard-btc">{(() => { const v1 = visVariants(p).find(v => inStock(p, v.size)); if (!v1 && !canBuy(p)) return soonLabel(p, FR); return v1 ? (FR ? `${lowStock(p, v1.size, true) || "En stock"} · ${priceShort(Math.round(v1.price / KIT_SIZE * 100) / 100, cur, lang)} le flacon` : `${lowStock(p, v1.size, false) || "In stock"} · ${priceShort(Math.round(v1.price / KIT_SIZE * 100) / 100, cur, lang)} per vial`) : (FR ? `Précommande · soit ${price(Math.round(min / KIT_SIZE * 100) / 100, cur, lang)} par flacon · vendu par kit de 10` : `Pre-order · i.e. ${price(Math.round(min / KIT_SIZE * 100) / 100, cur, lang)} per vial · sold by kit of 10`); })()}</div>}
           {!WS && CONFIG.BTC_ON && canBuy(p) && <div className="pcard-deal">{isKit(p.id) ? (FR ? "Moins cher qu'en achetant séparément" : "Cheaper than buying separately") : (FR ? "Jusqu'à −20 % dès 2 flacons" : "Up to −20% from 2 vials")}</div>}
         </div>
-        <span className="link">{FR ? "Détails" : "Details"}</span>
+
       </div>
       <QuickAdd p={p} cur={cur} lang={lang} />
     </div>
